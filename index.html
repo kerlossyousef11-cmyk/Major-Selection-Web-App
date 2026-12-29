@@ -1,0 +1,2345 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career & Major Exploration Platform</title>
+    <!-- Google Fonts: Inter & Cairo for crisp bilingual typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-navy: #1e3a8a;
+            --accent-indigo: #4f46e5;
+            --bg-surface: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+        }
+        body {
+            background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 45%, #f1f5f9 100%);
+            font-family: 'Inter', 'Cairo', sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+        html[lang="ar"] body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+
+        /* ================= LANDING PAGE BEFORE ASSESSMENT ================= */
+        .landing-wrapper {
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+        .landing-card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(30, 58, 138, 0.14);
+            border: 1px solid #e2e8f0;
+            max-width: 980px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .landing-hero-top {
+            background: linear-gradient(125deg, #1e3a8a 0%, #3730a3 55%, #4f46e5 100%);
+            color: #ffffff;
+            padding: 42px 38px;
+        }
+        .counter-circle-outer {
+            width: 205px;
+            height: 205px;
+            border-radius: 50%;
+            background: conic-gradient(#10b981 0% 85%, rgba(255,255,255,0.2) 85% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 14px 32px rgba(16, 185, 129, 0.3);
+            animation: pulseRing 3s infinite ease-in-out;
+        }
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .counter-circle-inner {
+            width: 176px;
+            height: 176px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #1e3a8a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px;
+        }
+        .counter-number {
+            font-size: 2.75rem;
+            font-weight: 800;
+            line-height: 1;
+            color: #1e3a8a;
+        }
+        .feature-pill {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px;
+            height: 100%;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .feature-pill:hover {
+            transform: translateY(-3px);
+            border-color: #818cf8;
+        }
+
+        /* ================= MAIN ASSESSMENT STYLES ================= */
+        .hero-banner {
+            background: linear-gradient(120deg, #1e3a8a 0%, #3730a3 60%, #4f46e5 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 28px 32px;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.25);
+            margin-bottom: 24px;
+        }
+        .test-header-title {
+            font-weight: 800;
+            font-size: 1.95rem;
+            letter-spacing: -0.4px;
+            margin: 0;
+        }
+        .instruction-box {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: #1e40af;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .card-custom {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 22px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+        .part-header-banner {
+            background: linear-gradient(90deg, #1e3a8a, #3730a3);
+            color: white;
+            font-weight: 700;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+        .section-title {
+            font-weight: 700;
+            color: var(--primary-navy);
+            font-size: 1.08rem;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .q-title {
+            font-weight: 600;
+            color: #0f172a;
+            margin-top: 18px;
+            margin-bottom: 10px;
+            font-size: 0.96rem;
+        }
+        .line-input {
+            border: none;
+            border-bottom: 1.5px solid #94a3b8;
+            border-radius: 0;
+            padding: 3px 6px;
+            background: transparent;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .line-input:focus {
+            border-bottom-color: var(--accent-indigo);
+        }
+        /* Top Stepper Pills */
+        .nav-pills .nav-link {
+            color: #475569;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 0.88rem;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .nav-pills .nav-link:hover {
+            background-color: #eef2ff;
+            color: var(--accent-indigo);
+        }
+        .nav-pills .nav-link.active {
+            background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+        }
+        /* 11-Point Scale Grid */
+        .scale-11-grid {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            text-align: center;
+            gap: 4px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .scale-11-grid label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        /* Matrix Tables */
+        .matrix-table { font-size: 0.9rem; }
+        .matrix-table th { background-color: #f8fafc; text-align: center; font-weight: 700; color: #1e293b; }
+        .matrix-table td { vertical-align: middle; }
+        .matrix-table input[type="radio"] { cursor: pointer; width: 17px; height: 17px; accent-color: var(--accent-indigo); }
+        /* Options Grid */
+        .options-grid { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; gap: 10px; margin-bottom: 16px; }
+        @media (max-width: 768px) { .options-grid { grid-template-columns: repeat(2, 1fr); } }
+        .options-grid label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.15s;
+        }
+        .options-grid label:hover {
+            background: #eef2ff;
+            border-color: #a5b4fc;
+        }
+        /* Interactive Simulation Cards */
+        .kiosk-sim-card {
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 16px;
+            border: 1px solid #334155;
+        }
+        .shape-piece { cursor: grab; transition: stroke 0.15s, filter 0.15s; }
+        .shape-piece:active { cursor: grabbing; }
+        .shape-piece.selected { filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.9)); }
+        .game-canvas { background-color: #0f172a; border-radius: 10px; display: block; margin: 0 auto; touch-action: none; width: 100%; }
+        /* Fixed Bottom Navigation Bar */
+        .bottom-stepper-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid #e2e8f0;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+        }
+        /* Certificate Print Styling */
+        .certificate-frame {
+            border: 8px double #1e3a8a;
+            background: #fffdf9;
+            padding: 32px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .lang-pill-group {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px;
+            border-radius: 999px;
+            display: inline-flex;
+            gap: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .lang-pill-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        @media print {
+            .nav-pills, .bottom-stepper-bar, .no-print, .btn, form, .lang-pill-group { display: none !important; }
+            #resultsView { display: block !important; }
+            .certificate-frame { border: 4px double #000; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== 1. LANDING PAGE BEFORE THE ASSESSMENT ==================== -->
+<div id="landingPage" class="landing-wrapper">
+    <div class="landing-card">
+        <div class="landing-hero-top">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                <span class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold">
+                    <i class="bi bi-shield-check me-1"></i> Zero-Storage Client-Side Suite
+                </span>
+                <div class="lang-pill-group" role="group" aria-label="Landing Language Switcher">
+                    <button type="button" class="lang-pill-btn" id="btnLandEn" onclick="setAppLanguage('en')">English</button>
+                    <button type="button" class="lang-pill-btn" id="btnLandAr" onclick="setAppLanguage('ar')">العربية</button>
+                </div>
+            </div>
+
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <h1 class="fw-extrabold mb-3" style="font-size: 2.25rem; line-height: 1.25;">
+                        Discover Your Ideal University Major & Future Career
+                    </h1>
+                    <p class="opacity-90 mb-4" style="font-size: 1.05rem; line-height: 1.7;">
+                        Complete an interactive 8-part scientific exploration suite combining <strong>RIASEC Interests</strong>, <strong>Cognitive Ability Tests</strong>, <strong>Hands-On Simulators (T1–T8)</strong>, and <strong>O*NET Occupational Standards</strong> — running 100% locally in your browser with zero data stored.
+                    </p>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <button type="button" class="btn btn-warning btn-lg fw-bold px-4 py-3 text-dark shadow" onclick="enterAssessmentSuite()">
+                            <i class="bi bi-rocket-takeoff-fill me-2"></i>Start Assessment Now
+                        </button>
+                        <span class="d-inline-flex align-items-center text-white small opacity-90">
+                            <i class="bi bi-wifi-off me-2 fs-5"></i> Works Online & Offline
+                        </span>
+                    </div>
+                </div>
+
+                <!-- CIRCULAR USER COUNTER (STARTS AT 400, ONLINE & OFFLINE) -->
+                <div class="col-lg-5 text-center">
+                    <div class="counter-circle-outer">
+                        <div class="counter-circle-inner">
+                            <span class="badge bg-success-subtle text-success mb-1 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                                <i class="bi bi-people-fill me-1"></i>Online & Offline
+                            </span>
+                            <div class="counter-number" id="usersCounterDisplay">400</div>
+                            <small class="text-muted fw-bold mt-1" style="font-size: 0.78rem;">Total Users Tried</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 p-md-5 bg-white">
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="feature-pill">
+                        <div class="text-primary fs-3 mb-2"><i class="bi bi-compass"></i></div>
+                        <h6 class="fw-bold">RIASEC & Work Values</h6>
+                        <p class="text-muted small mb-0">62 activities, 24 academic fields, and 20 core work values mapped to your personality profile.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-pill">
+                        <div class="text-success fs-3 mb-2"><i class="bi bi-cpu"></i></div>
+                        <h6 class="fw-bold">Cognitive & Practical Tasks</h6>
+                        <p class="text-muted small mb-0">30 quantitative, verbal, and logical items plus 8 interactive hands-on simulators (T1–T8).</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-pill">
+                        <div class="fs-3 mb-2" style="color:#4f46e5;"><i class="bi bi-award"></i></div>
+                        <h6 class="fw-bold">Instant O*NET Report</h6>
+                        <p class="text-muted small mb-0">Immediate printable major recommendations and certificate — zero personal data ever leaves your device.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-muted small">
+                <i class="bi bi-lock-fill text-success me-1"></i> No database or server storage is used. All responses are evaluated directly in your browser and cleared upon exit.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== 2. ASSESSMENT CONTAINER ==================== -->
+<div id="assessmentMainWrapper" class="container py-4" style="max-width: 1040px; display: none; padding-bottom: 90px;">
+
+    <!-- HERO HEADER & BILINGUAL SWITCHER -->
+    <div class="hero-banner">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-2">
+            <div>
+                <h1 class="test-header-title"><i class="bi bi-compass-fill me-2"></i>Major & Career Exploration Suite</h1>
+                <p class="mb-0 opacity-75 small mt-1">AI-Powered Academic Major Alignment & O*NET Career Discovery</p>
+            </div>
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <button type="button" class="btn btn-sm btn-outline-light fw-semibold no-print" onclick="returnToLandingPage()">
+                    <i class="bi bi-house-door me-1"></i>Home (<span id="miniCounterBadge">400</span>)
+                </button>
+                <div class="lang-pill-group no-print" role="group" aria-label="Language Switcher">
+                    <button type="button" class="lang-pill-btn" id="btnLangEn" onclick="setAppLanguage('en')">English</button>
+                    <button type="button" class="lang-pill-btn" id="btnLangAr" onclick="setAppLanguage('ar')">العربية</button>
+                </div>
+                <span class="badge bg-white text-primary fs-6 px-3 py-2 rounded-pill fw-bold" id="global-progress-badge">Part 1 of 8</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- STUDENT METADATA CARD -->
+    <div class="card-custom py-3 mb-4">
+        <div class="row g-3 mb-3 align-items-center">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <span class="input-group-text fw-semibold bg-light"><i class="bi bi-person me-1"></i> Name / code:</span>
+                    <input type="text" id="student_code_input" class="form-control" placeholder="Enter your name or code" required>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="input-group">
+                    <span class="input-group-text fw-semibold bg-light"><i class="bi bi-bookmark me-1"></i> Grade:</span>
+                    <select id="grade_select" class="form-select" required>
+                        <option value="" disabled selected>-- Select Grade --</option>
+                        <option value="Grade 10">Grade 10</option>
+                        <option value="Grade 11">Grade 11</option>
+                        <option value="Grade 12">Grade 12</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <span class="input-group-text fw-semibold bg-light"><i class="bi bi-calendar-event me-1"></i> Date:</span>
+                    <input type="date" id="test_date_input" class="form-control" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="instruction-box d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span><i class="bi bi-info-circle-fill me-1"></i> There are no right or wrong answers in Parts 1–5 and 7–8; answer in the way that truly describes you. Part 6 (ability tests) has correct answers with no penalty for guessing. Results are strictly for career guidance and nothing is stored on any server.</span>
+            <button type="button" class="btn btn-sm btn-outline-danger no-print" onclick="resetCurrentForm()"><i class="bi bi-trash me-1"></i>Clear Form</button>
+        </div>
+    </div>
+
+    <!-- MAIN TABS FOR ALL 8 PARTS -->
+    <ul class="nav nav-pills nav-fill mb-4 card-custom p-2 flex-nowrap overflow-x-auto no-print" id="mainTabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active" id="tab-p1" data-bs-toggle="pill" data-bs-target="#p1" onclick="setActiveTab(1)"><i class="bi bi-person me-1"></i>Part 1: About You</button></li>
+        <li class="nav-item"><button class="nav-link" id="tab-p2" data-bs-toggle="pill" data-bs-target="#p2" onclick="setActiveTab(2)"><i class="bi bi-grid-3x3 me-1"></i>Part 2: Activities</button></li>
+        <li class="nav-item"><button class="nav-link" id="tab-p3" data-bs-toggle="pill" data-bs-target="#p3" onclick="setActiveTab(3)"><i class="bi bi-heart me-1"></i>Part 3: Values</button></li>
+        <li class="nav-item"><button class="nav-link" id="tab-p4" data-bs-toggle="pill" data-bs-target="#p4" onclick="setActiveTab(4)"><i class="bi bi-sliders me-1"></i>Part 4: Style</button></li>
+        <li class="nav-item"><button class="nav-link" id="tab-p5" data-bs-toggle="pill" data-bs-target="#p5" onclick="setActiveTab(5)"><i class="bi bi-journal-check me-1"></i>Part 5: Record</button></li>
+        <li class="nav-item"><button class="nav-link" id="tab-p6" data-bs-toggle="pill" data-bs-target="#p6" onclick="setActiveTab(6)"><i class="bi bi-lightbulb me-1"></i>Part 6: Ability</button></li>
+        <li class="nav-item"><button class="nav-link" id="tab-p7" data-bs-toggle="pill" data-bs-target="#p7" onclick="setActiveTab(7)"><i class="bi bi-cpu me-1"></i>Part 7: Tasks</button></li>
+        <li class="nav-item"><button class="nav-link" id="tab-p8" data-bs-toggle="pill" data-bs-target="#p8" onclick="setActiveTab(8)"><i class="bi bi-award me-1"></i>Part 8: Results</button></li>
+    </ul>
+
+    <form id="capstoneForm" onsubmit="event.preventDefault(); runMLAssessment();">
+        <div class="tab-content" id="mainTabsContent">
+
+            <!-- ================= PART 1: ABOUT YOU AND YOUR DECISION ================= -->
+            <div class="tab-pane fade show active" id="p1" role="tabpanel">
+                <div class="card-custom">
+                    <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
+                        <span>Part 1 — About you and your decision</span>
+                        <span class="fs-6 fw-normal opacity-75">Session A</span>
+                    </div>
+
+                    <div class="section-title">1) Consent</div>
+                    <p class="text-secondary small mb-3">
+                        This activity is part of a research project to help students explore majors. There are no right or wrong answers, and the results will not be used for any grading or admission. No personal data is stored on any external server.
+                    </p>
+                    <div class="mb-2">
+                        <label class="form-check-label">
+                            <input class="form-check-input me-2" type="checkbox" name="consent_student">
+                            Student consent — name and signature: <input type="text" class="line-input" name="sig_student" style="width: 300px;" placeholder="Type student signature">
+                        </label>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-check-label">
+                            <input class="form-check-input me-2" type="checkbox" name="consent_guardian">
+                            Guardian consent — name and signature: <input type="text" class="line-input" name="sig_guardian" style="width: 290px;" placeholder="Type guardian signature">
+                        </label>
+                    </div>
+
+                    <div class="section-title">2) Basic information</div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+                            <span class="fw-bold me-2">Grade:</span>
+                            <label><input type="radio" name="p1_grade" value="10"> Grade 10</label>
+                            <label><input type="radio" name="p1_grade" value="11"> Grade 11</label>
+                            <label><input type="radio" name="p1_grade" value="12"> Grade 12</label>
+                        </div>
+                        <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+                            <span class="fw-bold me-2">Track:</span>
+                            <label><input type="radio" name="p1_track" value="Science"> Science</label>
+                            <label><input type="radio" name="p1_track" value="Mathematics"> Mathematics</label>
+                            <label><input type="radio" name="p1_track" value="Humanities"> Humanities</label>
+                            <label><input type="radio" name="p1_track" value="Other"> Other</label>
+                        </div>
+                        <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+                            <span class="fw-bold me-2">Sex (optional):</span>
+                            <label><input type="radio" name="p1_sex" value="Male"> Male</label>
+                            <label><input type="radio" name="p1_sex" value="Female"> Female</label>
+                        </div>
+                        <div class="col-12 d-flex align-items-center">
+                            <span class="fw-bold me-2">Governorate:</span>
+                            <input type="text" class="line-input" name="p1_gov" style="width: 250px;" placeholder="e.g. Cairo, Giza">
+                        </div>
+                        <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+                            <span class="fw-bold me-2">School type:</span>
+                            <label><input type="radio" name="p1_school" value="Public"> Public</label>
+                            <label><input type="radio" name="p1_school" value="Experimental"> Experimental</label>
+                            <label><input type="radio" name="p1_school" value="STEM"> STEM</label>
+                            <label><input type="radio" name="p1_school" value="International"> International</label>
+                            <label><input type="radio" name="p1_school" value="Private"> Private</label>
+                            <label><input type="radio" name="p1_school" value="Other"> Other</label>
+                        </div>
+                    </div>
+
+                    <div class="section-title">3) Your decision right now</div>
+                    <div class="q-title">Q1. Choose up to three majors or faculties you are considering now (tick the boxes).</div>
+                    <div class="row g-2 mb-4">
+                        <div class="col-md-6">
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_med"> Human Medicine</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_pharm"> Pharmacy</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_nurs"> Nursing</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_eng"> Engineering (branch: <input type="text" class="line-input" name="c_eng_branch" style="width: 120px;" placeholder="Branch">)</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_cs"> Computer Science and AI</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_sci"> Basic Sciences (physics, chemistry, biology, math, geology)</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_econ"> Economics and Political Science</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_law"> Law</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_arts"> Arts and Humanities</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_edu"> Education</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_arch"> Archaeology and Tourism</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_dent"> Dentistry</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_pt"> Physical Therapy</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_vet"> Veterinary Medicine</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_arch_design"> Architecture and Design</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_is"> Information Systems</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_agri"> Agriculture</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_bus"> Commerce and Business Administration</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_media"> Media</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_lang"> Languages (Al-Alsun)</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_fine"> Fine and Applied Arts</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="c_other"> Other: <input type="text" class="line-input" name="c_other_text" style="width: 120px;"></div>
+                        </div>
+                    </div>
+
+                    <div class="q-title">Q2. Distribute 100 points over your choices according to how likely you are to actually study each one (total = 100).</div>
+                    <div class="mb-3" style="max-width: 600px;">
+                        <div class="d-flex align-items-center mb-2">Choice 1: <input type="text" class="line-input flex-grow-1 mx-2" id="p1_c1_name" name="p1_c1_name" placeholder="First choice"> Points: <input type="number" class="form-control ms-2" style="width: 90px;" id="p1_c1_pts" name="p1_c1_pts" placeholder="0" onchange="calcP1PointsSum()"></div>
+                        <div class="d-flex align-items-center mb-2">Choice 2: <input type="text" class="line-input flex-grow-1 mx-2" id="p1_c2_name" name="p1_c2_name" placeholder="Second choice"> Points: <input type="number" class="form-control ms-2" style="width: 90px;" id="p1_c2_pts" name="p1_c2_pts" placeholder="0" onchange="calcP1PointsSum()"></div>
+                        <div class="d-flex align-items-center mb-2">Choice 3: <input type="text" class="line-input flex-grow-1 mx-2" id="p1_c3_name" name="p1_c3_name" placeholder="Third choice"> Points: <input type="number" class="form-control ms-2" style="width: 90px;" id="p1_c3_pts" name="p1_c3_pts" placeholder="0" onchange="calcP1PointsSum()"></div>
+                        <div class="fw-bold text-end mt-1 me-2">Total Points: <span id="p1_pts_total_badge" class="badge bg-secondary fs-6">0</span> / 100</div>
+                    </div>
+
+                    <div class="q-title">Q3. How clear is your decision now? (0 = not clear at all ... 10 = completely clear)</div>
+                    <div class="scale-11-grid mb-3">
+                        <div>0<br><input type="radio" name="clarity" value="0"></div>
+                        <div>1<br><input type="radio" name="clarity" value="1"></div>
+                        <div>2<br><input type="radio" name="clarity" value="2"></div>
+                        <div>3<br><input type="radio" name="clarity" value="3"></div>
+                        <div>4<br><input type="radio" name="clarity" value="4"></div>
+                        <div>5<br><input type="radio" name="clarity" value="5"></div>
+                        <div>6<br><input type="radio" name="clarity" value="6"></div>
+                        <div>7<br><input type="radio" name="clarity" value="7"></div>
+                        <div>8<br><input type="radio" name="clarity" value="8"></div>
+                        <div>9<br><input type="radio" name="clarity" value="9"></div>
+                        <div>10<br><input type="radio" name="clarity" value="10"></div>
+                    </div>
+                    <div class="mb-4">
+                        How confident are you that your first choice is suitable? (0 to 100): <input type="number" name="q3_conf" class="line-input text-center fw-bold text-primary" style="width: 80px;" placeholder="0-100"> / 100
+                    </div>
+
+                    <div class="q-title">Q4. For each choice: how well do you know what its study involves and the work that follows? (1 = I know nothing ... 5 = I know it well)</div>
+                    <table class="table table-bordered text-center align-middle mb-4 matrix-table">
+                        <thead class="table-light">
+                            <tr><th>Choice</th><th style="width: 80px;">1</th><th style="width: 80px;">2</th><th style="width: 80px;">3</th><th style="width: 80px;">4</th><th style="width: 80px;">5</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-start">Choice 1</td>
+                                <td><input type="radio" name="q4_c1" value="1"></td><td><input type="radio" name="q4_c1" value="2"></td><td><input type="radio" name="q4_c1" value="3"></td><td><input type="radio" name="q4_c1" value="4"></td><td><input type="radio" name="q4_c1" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-start">Choice 2</td>
+                                <td><input type="radio" name="q4_c2" value="1"></td><td><input type="radio" name="q4_c2" value="2"></td><td><input type="radio" name="q4_c2" value="3"></td><td><input type="radio" name="q4_c2" value="4"></td><td><input type="radio" name="q4_c2" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-start">Choice 3</td>
+                                <td><input type="radio" name="q4_c3" value="1"></td><td><input type="radio" name="q4_c3" value="2"></td><td><input type="radio" name="q4_c3" value="3"></td><td><input type="radio" name="q4_c3" value="4"></td><td><input type="radio" name="q4_c3" value="5"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="q-title">Q5. Distribute 100 points over the sources of influence on your decision (total = 100).</div>
+                    <div class="row g-2 mb-4" style="max-width: 400px;">
+                        <div class="col-8">Me</div><div class="col-4"><input type="number" name="inf_me" class="form-control form-control-sm" placeholder="0"></div>
+                        <div class="col-8">Family</div><div class="col-4"><input type="number" name="inf_fam" class="form-control form-control-sm" placeholder="0"></div>
+                        <div class="col-8">Teachers</div><div class="col-4"><input type="number" name="inf_teach" class="form-control form-control-sm" placeholder="0"></div>
+                        <div class="col-8">Friends</div><div class="col-4"><input type="number" name="inf_friend" class="form-control form-control-sm" placeholder="0"></div>
+                        <div class="col-8">High-school total</div><div class="col-4"><input type="number" name="inf_score" class="form-control form-control-sm" placeholder="0"></div>
+                        <div class="col-8">Expected income</div><div class="col-4"><input type="number" name="inf_inc" class="form-control form-control-sm" placeholder="0"></div>
+                    </div>
+
+                    <div class="section-title">4) Family and your decision</div>
+                    <div class="instruction-box small mb-3">1 = strongly disagree · 2 = disagree · 3 = neutral · 4 = agree · 5 = strongly agree</div>
+                    <table class="table table-bordered align-middle text-center mb-4 matrix-table">
+                        <thead class="table-light">
+                            <tr><th class="text-start">Statement</th><th style="width: 50px;">1</th><th style="width: 50px;">2</th><th style="width: 50px;">3</th><th style="width: 50px;">4</th><th style="width: 50px;">5</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="text-start">1. My family prefers a particular major for me.</td><td><input type="radio" name="fam_1" value="1"></td><td><input type="radio" name="fam_1" value="2"></td><td><input type="radio" name="fam_1" value="3"></td><td><input type="radio" name="fam_1" value="4"></td><td><input type="radio" name="fam_1" value="5"></td></tr>
+                            <tr><td class="text-start">2. I feel that choosing something other than what my family wants would cause a major conflict.</td><td><input type="radio" name="fam_2" value="1"></td><td><input type="radio" name="fam_2" value="2"></td><td><input type="radio" name="fam_2" value="3"></td><td><input type="radio" name="fam_2" value="4"></td><td><input type="radio" name="fam_2" value="5"></td></tr>
+                            <tr><td class="text-start">3. I prefer my parents to decide for me because they know better than I do.</td><td><input type="radio" name="fam_3" value="1"></td><td><input type="radio" name="fam_3" value="2"></td><td><input type="radio" name="fam_3" value="3"></td><td><input type="radio" name="fam_3" value="4"></td><td><input type="radio" name="fam_3" value="5"></td></tr>
+                            <tr><td class="text-start">4. I can explain to my family my reasons for choosing my major.</td><td><input type="radio" name="fam_4" value="1"></td><td><input type="radio" name="fam_4" value="2"></td><td><input type="radio" name="fam_4" value="3"></td><td><input type="radio" name="fam_4" value="4"></td><td><input type="radio" name="fam_4" value="5"></td></tr>
+                            <tr><td class="text-start">5. I will make my final decision myself after gathering information.</td><td><input type="radio" name="fam_5" value="1"></td><td><input type="radio" name="fam_5" value="2"></td><td><input type="radio" name="fam_5" value="3"></td><td><input type="radio" name="fam_5" value="4"></td><td><input type="radio" name="fam_5" value="5"></td></tr>
+                            <tr><td class="text-start">6. I fear letting my family down if I choose a different path.</td><td><input type="radio" name="fam_6" value="1"></td><td><input type="radio" name="fam_6" value="2"></td><td><input type="radio" name="fam_6" value="3"></td><td><input type="radio" name="fam_6" value="4"></td><td><input type="radio" name="fam_6" value="5"></td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="section-title">5) Your previous experience (tick all that apply)</div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-md-6">
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="exp_1"> Programming or robotics</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="exp_2"> Health volunteering</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="exp_3"> School writing or journalism</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="exp_4"> Debating</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="exp_5"> Science competitions or Olympiads</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="exp_6"> A small business project</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="exp_7"> Drawing or design</div>
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="exp_8"> Repair and electrical workshops</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PART 2: ACTIVITIES AND FIELDS ================= -->
+            <div class="tab-pane fade" id="p2" role="tabpanel">
+                <div class="card-custom">
+                    <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
+                        <span>Part 2 — Activities and fields</span>
+                        <span class="fs-6 fw-normal opacity-75">Session A</span>
+                    </div>
+
+                    <p class="text-secondary small mb-3">
+                        Imagine you have the chance to try each of the following activities. Rate how much you would like it, regardless of how good you are at it, the income it brings, or what your family thinks of it.
+                    </p>
+
+                    <div class="instruction-box small mb-4">
+                        1 = I strongly dislike it · 2 = I dislike it · 3 = neutral · 4 = I like it · 5 = I strongly like it
+                    </div>
+
+                    <div class="section-title text-dark">A) Activities (62 Items)</div>
+                    <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+                        <table class="table table-bordered table-hover matrix-table align-middle">
+                            <thead class="sticky-top table-light">
+                                <tr>
+                                    <th style="width: 40px;">#</th>
+                                    <th>Activity Description</th>
+                                    <th style="width: 45px;">1</th>
+                                    <th style="width: 45px;">2</th>
+                                    <th style="width: 45px;">3</th>
+                                    <th style="width: 45px;">4</th>
+                                    <th style="width: 45px;">5</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activitiesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-title text-dark mt-5">B) Fields of study (24 Fields)</div>
+                    <p class="text-secondary small mb-3">How much would you like to study, and then work in...</p>
+                    <div class="instruction-box small mb-4">
+                        1 = I strongly dislike it · 2 = I dislike it · 3 = neutral · 4 = I like it · 5 = I strongly like it
+                    </div>
+
+                    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                        <table class="table table-bordered table-hover matrix-table align-middle">
+                            <thead class="sticky-top table-light">
+                                <tr>
+                                    <th style="width: 40px;">#</th>
+                                    <th>Field of Study</th>
+                                    <th style="width: 45px;">1</th>
+                                    <th style="width: 45px;">2</th>
+                                    <th style="width: 45px;">3</th>
+                                    <th style="width: 45px;">4</th>
+                                    <th style="width: 45px;">5</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fieldsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PART 3: WHAT MATTERS TO YOU IN WORK ================= -->
+            <div class="tab-pane fade" id="p3" role="tabpanel">
+                <div class="card-custom">
+                    <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
+                        <span>Part 3 — What matters to you in work</span>
+                        <span class="fs-6 fw-normal opacity-75">Session A</span>
+                    </div>
+
+                    <p class="text-secondary small mb-3">
+                        Imagine you are looking for your future job. How important is each of the following in your choice? It is important to me to...
+                    </p>
+
+                    <div class="instruction-box small mb-4">
+                        1 = not important at all · 2 = slightly important · 3 = moderately important · 4 = important · 5 = very important
+                    </div>
+
+                    <div class="table-responsive mb-5">
+                        <table class="table table-bordered table-hover matrix-table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 40px;">#</th>
+                                    <th>Work Value Statement</th>
+                                    <th style="width: 45px;">1</th>
+                                    <th style="width: 45px;">2</th>
+                                    <th style="width: 45px;">3</th>
+                                    <th style="width: 45px;">4</th>
+                                    <th style="width: 45px;">5</th>
+                                </tr>
+                            </thead>
+                            <tbody id="workValuesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-title text-dark">Rank your top five core values</div>
+                    <p class="text-secondary small mb-3">
+                        Choose five items from the list and rank them from the most important (1) to the fifth, writing the item number.
+                    </p>
+
+                    <div class="mb-3" style="max-width: 500px;">
+                        <div class="d-flex align-items-center mb-2"><span style="width: 90px;" class="fw-bold">Rank 1</span>Item number: <input type="text" class="line-input text-center ms-2" style="width: 120px;" name="rank_1" placeholder="#"></div>
+                        <div class="d-flex align-items-center mb-2"><span style="width: 90px;" class="fw-bold">Rank 2</span>Item number: <input type="text" class="line-input text-center ms-2" style="width: 120px;" name="rank_2" placeholder="#"></div>
+                        <div class="d-flex align-items-center mb-2"><span style="width: 90px;" class="fw-bold">Rank 3</span>Item number: <input type="text" class="line-input text-center ms-2" style="width: 120px;" name="rank_3" placeholder="#"></div>
+                        <div class="d-flex align-items-center mb-2"><span style="width: 90px;" class="fw-bold">Rank 4</span>Item number: <input type="text" class="line-input text-center ms-2" style="width: 120px;" name="rank_4" placeholder="#"></div>
+                        <div class="d-flex align-items-center mb-2"><span style="width: 90px;" class="fw-bold">Rank 5</span>Item number: <input type="text" class="line-input text-center ms-2" style="width: 120px;" name="rank_5" placeholder="#"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PART 4: YOUR STYLE AND EXPECTATIONS ================= -->
+            <div class="tab-pane fade" id="p4" role="tabpanel">
+                <div class="card-custom">
+                    <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
+                        <span>Part 4 — Your style and expectations</span>
+                        <span class="fs-6 fw-normal opacity-75">Session A</span>
+                    </div>
+
+                    <div class="section-title text-dark">A) How you prefer to work and study (8 Bipolar Pairs)</div>
+                    <p class="text-secondary small mb-3">
+                        Mark the circle that describes you between the two statements (1 = I lean completely to the first statement, 7 = I lean completely to the second statement).
+                    </p>
+
+                    <div class="table-responsive mb-5">
+                        <table class="table table-bordered table-hover matrix-table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 35px;">#</th>
+                                    <th class="text-start" style="width: 35%;">Statement 1</th>
+                                    <th style="width: 35px;">1</th><th style="width: 35px;">2</th><th style="width: 35px;">3</th><th style="width: 35px;">4</th><th style="width: 35px;">5</th><th style="width: 35px;">6</th><th style="width: 35px;">7</th>
+                                    <th class="text-start" style="width: 35%;">Statement 2</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stylePairsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-title text-dark">B) Statements about your style (11 Items)</div>
+                    <div class="instruction-box small mb-3">
+                        1 = strongly disagree · 2 = disagree · 3 = neutral · 4 = agree · 5 = strongly agree
+                    </div>
+
+                    <div class="table-responsive mb-5">
+                        <table class="table table-bordered table-hover matrix-table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 35px;">#</th>
+                                    <th class="text-start">Statement</th>
+                                    <th style="width: 45px;">1</th><th style="width: 45px;">2</th><th style="width: 45px;">3</th><th style="width: 45px;">4</th><th style="width: 45px;">5</th>
+                                </tr>
+                            </thead>
+                            <tbody id="styleStatementsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-title text-dark">C) Your grade expectations</div>
+                    <p class="text-secondary small mb-3">What percentage score do you expect to get in the Thanaweya Amma in each subject?</p>
+                    <div class="row g-3 mb-5" style="max-width: 650px;">
+                        <div class="col-md-6 d-flex align-items-center"><span style="width: 120px;" class="fw-semibold">Mathematics</span><input type="number" class="line-input text-center ms-2 me-1 fw-bold text-primary" style="width: 90px;" name="exp_math" placeholder="%"> %</div>
+                        <div class="col-md-6 d-flex align-items-center"><span style="width: 120px;" class="fw-semibold">Physics</span><input type="number" class="line-input text-center ms-2 me-1 fw-bold text-primary" style="width: 90px;" name="exp_physics" placeholder="%"> %</div>
+                        <div class="col-md-6 d-flex align-items-center"><span style="width: 120px;" class="fw-semibold">Chemistry</span><input type="number" class="line-input text-center ms-2 me-1 fw-bold text-primary" style="width: 90px;" name="exp_chem" placeholder="%"> %</div>
+                        <div class="col-md-6 d-flex align-items-center"><span style="width: 120px;" class="fw-semibold">Biology</span><input type="number" class="line-input text-center ms-2 me-1 fw-bold text-primary" style="width: 90px;" name="exp_bio" placeholder="%"> %</div>
+                        <div class="col-md-6 d-flex align-items-center"><span style="width: 120px;" class="fw-semibold">Arabic</span><input type="number" class="line-input text-center ms-2 me-1 fw-bold text-primary" style="width: 90px;" name="exp_arabic" placeholder="%"> %</div>
+                        <div class="col-md-6 d-flex align-items-center"><span style="width: 120px;" class="fw-semibold">English</span><input type="number" class="line-input text-center ms-2 me-1 fw-bold text-primary" style="width: 90px;" name="exp_english" placeholder="%"> %</div>
+                    </div>
+
+                    <div class="section-title text-dark">D) Your confidence in each field (12 Fields)</div>
+                    <p class="text-secondary small mb-3">
+                        If you enrolled in the study of this field, how confident are you (0 to 100) that you would succeed in it and finish it?
+                    </p>
+                    <div class="row g-3 mb-3" style="max-width: 750px;" id="fieldConfidenceContainer"></div>
+                </div>
+            </div>
+
+            <!-- ================= PART 5: YOUR ACADEMIC RECORD ================= -->
+            <div class="tab-pane fade" id="p5" role="tabpanel">
+                <div class="card-custom">
+                    <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
+                        <span>Part 5 — Your academic record</span>
+                        <span class="fs-6 fw-normal opacity-75">Session A</span>
+                    </div>
+
+                    <p class="text-secondary small mb-3">Enter your details as they appear in your latest school record.</p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+                            <span class="fw-bold me-2">Track:</span>
+                            <label><input type="radio" name="p5_track" value="Science"> Science</label>
+                            <label><input type="radio" name="p5_track" value="Mathematics"> Mathematics</label>
+                            <label><input type="radio" name="p5_track" value="Humanities"> Humanities</label>
+                            <label><input type="radio" name="p5_track" value="Other"> Other</label>
+                        </div>
+                        <div class="col-12 d-flex align-items-center mt-3">
+                            <span class="fw-bold me-2">Total or percentage in the last official school year:</span>
+                            <input type="number" class="line-input text-center ms-1 me-1 fw-bold text-primary" style="width: 80px;" name="last_year_total" placeholder="%"> %
+                        </div>
+                    </div>
+
+                    <div class="section-title text-dark">Score in each subject (percent of the maximum)</div>
+                    <div class="row g-3 mb-4" style="max-width: 550px;">
+                        <div class="col-12 d-flex align-items-center justify-content-between border-bottom pb-2"><span class="fw-semibold">Mathematics</span><div><input type="number" class="line-input text-center me-1 fw-bold text-primary" style="width: 80px;" name="rec_math" placeholder="%"> %</div></div>
+                        <div class="col-12 d-flex align-items-center justify-content-between border-bottom pb-2"><span class="fw-semibold">Physics</span><div><input type="number" class="line-input text-center me-1 fw-bold text-primary" style="width: 80px;" name="rec_physics" placeholder="%"> %</div></div>
+                        <div class="col-12 d-flex align-items-center justify-content-between border-bottom pb-2"><span class="fw-semibold">Chemistry</span><div><input type="number" class="line-input text-center me-1 fw-bold text-primary" style="width: 80px;" name="rec_chem" placeholder="%"> %</div></div>
+                        <div class="col-12 d-flex align-items-center justify-content-between border-bottom pb-2"><span class="fw-semibold">Biology</span><div><input type="number" class="line-input text-center me-1 fw-bold text-primary" style="width: 80px;" name="rec_bio" placeholder="%"> %</div></div>
+                        <div class="col-12 d-flex align-items-center justify-content-between border-bottom pb-2"><span class="fw-semibold">Arabic</span><div><input type="number" class="line-input text-center me-1 fw-bold text-primary" style="width: 80px;" name="rec_arabic" placeholder="%"> %</div></div>
+                        <div class="col-12 d-flex align-items-center justify-content-between border-bottom pb-2"><span class="fw-semibold">English</span><div><input type="number" class="line-input text-center me-1 fw-bold text-primary" style="width: 80px;" name="rec_english" placeholder="%"> %</div></div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+                            <span class="fw-bold me-2">Your approximate rank in the class:</span>
+                            <label><input type="radio" name="class_rank" value="Top 10%"> Top 10%</label>
+                            <label><input type="radio" name="class_rank" value="10–25%"> 10–25%</label>
+                            <label><input type="radio" name="class_rank" value="25–50%"> 25–50%</label>
+                            <label><input type="radio" name="class_rank" value="Below 50%"> Below 50%</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PART 6: ABILITY TESTS ================= -->
+            <div class="tab-pane fade" id="p6" role="tabpanel">
+                <div class="card-custom">
+                    <h5 class="text-primary fw-bold mb-3"><i class="bi bi-patch-check me-2"></i>Part 6 — Official Cognitive Ability Tests (30 Questions)</h5>
+
+                    <ul class="nav nav-tabs" id="cognitiveSubTabs" role="tablist">
+                        <li class="nav-item"><button class="nav-link active" id="sub-q-tab" data-bs-toggle="tab" data-bs-target="#sub-q" type="button">Quantitative (10 Qs)</button></li>
+                        <li class="nav-item"><button class="nav-link" id="sub-v-tab" data-bs-toggle="tab" data-bs-target="#sub-v" type="button">Verbal (10 Qs)</button></li>
+                        <li class="nav-item"><button class="nav-link" id="sub-l-tab" data-bs-toggle="tab" data-bs-target="#sub-l" type="button">Logical (10 Qs)</button></li>
+                    </ul>
+
+                    <div class="tab-content pt-3">
+                        <!-- QUANTITATIVE -->
+                        <div class="tab-pane fade show active" id="sub-q" role="tabpanel">
+                            <div class="q-title">1. 3 notebooks cost 18 EGP. Price of 8 notebooks?</div>
+                            <div class="options-grid"><label><input type="radio" name="q1" value="A"> (A) 42</label><label><input type="radio" name="q1" value="B"> (B) 48</label><label><input type="radio" name="q1" value="C"> (C) 54</label><label><input type="radio" name="q1" value="D"> (D) 144</label></div>
+                            <div class="q-title">2. Price rose 25% to 150 EGP. Original price?</div>
+                            <div class="options-grid"><label><input type="radio" name="q2" value="A"> (A) 120</label><label><input type="radio" name="q2" value="B"> (B) 112.5</label><label><input type="radio" name="q2" value="C"> (C) 125</label><label><input type="radio" name="q2" value="D"> (D) 187.5</label></div>
+                            <div class="q-title">3. Train covers 180 km in 2.5 hours. Distance in 4 hours?</div>
+                            <div class="options-grid"><label><input type="radio" name="q3" value="A"> (A) 240</label><label><input type="radio" name="q3" value="B"> (B) 270</label><label><input type="radio" name="q3" value="C"> (C) 288</label><label><input type="radio" name="q3" value="D"> (D) 300</label></div>
+                            <div class="q-title">4. 3 consecutive integers sum to 72. Largest integer?</div>
+                            <div class="options-grid"><label><input type="radio" name="q4" value="A"> (A) 23</label><label><input type="radio" name="q4" value="B"> (B) 24</label><label><input type="radio" name="q4" value="C"> (C) 25</label><label><input type="radio" name="q4" value="D"> (D) 26</label></div>
+                            <div class="q-title">5. Boys:girls ratio is 3:5 in a class of 40. Number of girls?</div>
+                            <div class="options-grid"><label><input type="radio" name="q5" value="A"> (A) 15</label><label><input type="radio" name="q5" value="B"> (B) 20</label><label><input type="radio" name="q5" value="C"> (C) 24</label><label><input type="radio" name="q5" value="D"> (D) 25</label></div>
+                            <div class="q-title">6. Sequence: 2, 5, 11, 23, ... Next term?</div>
+                            <div class="options-grid"><label><input type="radio" name="q6" value="A"> (A) 35</label><label><input type="radio" name="q6" value="B"> (B) 41</label><label><input type="radio" name="q6" value="C"> (C) 46</label><label><input type="radio" name="q6" value="D"> (D) 47</label></div>
+                            <div class="q-title">7. Tap A fills tank in 6h, Tap B in 3h. Both together?</div>
+                            <div class="options-grid"><label><input type="radio" name="q7" value="A"> (A) 1.5</label><label><input type="radio" name="q7" value="B"> (B) 2</label><label><input type="radio" name="q7" value="C"> (C) 4.5</label><label><input type="radio" name="q7" value="D"> (D) 9</label></div>
+                            <div class="q-title">8. Price rose 20%, then fell 20%. Final relative to original?</div>
+                            <div class="options-grid"><label><input type="radio" name="q8" value="A"> (A) 4% lower</label><label><input type="radio" name="q8" value="B"> (B) Same</label><label><input type="radio" name="q8" value="C"> (C) 4% higher</label><label><input type="radio" name="q8" value="D"> (D) 2% lower</label></div>
+                            <div class="q-title">9. Mean of 5 numbers is 12. Remove one, mean of 4 is 10. Removed number?</div>
+                            <div class="options-grid"><label><input type="radio" name="q9" value="A"> (A) 2</label><label><input type="radio" name="q9" value="B"> (B) 10</label><label><input type="radio" name="q9" value="C"> (C) 20</label><label><input type="radio" name="q9" value="D"> (D) 22</label></div>
+                            <div class="q-title">10. 4 red, 6 blue balls. Draw 2 w/o replacement. Both red?</div>
+                            <div class="options-grid"><label><input type="radio" name="q10" value="A"> (A) 4/25</label><label><input type="radio" name="q10" value="B"> (B) 2/15</label><label><input type="radio" name="q10" value="C"> (C) 1/5</label><label><input type="radio" name="q10" value="D"> (D) 2/5</label></div>
+                        </div>
+
+                        <!-- VERBAL -->
+                        <div class="tab-pane fade" id="sub-v" role="tabpanel">
+                            <div class="q-title">1. pen : writing :: scissors : ?</div>
+                            <div class="options-grid"><label><input type="radio" name="v1" value="A"> (A) paper</label><label><input type="radio" name="v1" value="B"> (B) sewing</label><label><input type="radio" name="v1" value="C"> (C) cutting</label><label><input type="radio" name="v1" value="D"> (D) hand</label></div>
+                            <div class="q-title">2. ruler : length :: scale : ?</div>
+                            <div class="options-grid"><label><input type="radio" name="v2" value="A"> (A) weight</label><label><input type="radio" name="v2" value="B"> (B) gold</label><label><input type="radio" name="v2" value="C"> (C) justice</label><label><input type="radio" name="v2" value="D"> (D) price</label></div>
+                            <div class="q-title">3. neglect : failure :: diligence : ?</div>
+                            <div class="options-grid"><label><input type="radio" name="v3" value="A"> (A) rest</label><label><input type="radio" name="v3" value="B"> (B) laziness</label><label><input type="radio" name="v3" value="C"> (C) the exam</label><label><input type="radio" name="v3" value="D"> (D) success</label></div>
+                            <div class="q-title">4. wheel : car :: window : ?</div>
+                            <div class="options-grid"><label><input type="radio" name="v4" value="A"> (A) glass</label><label><input type="radio" name="v4" value="B"> (B) house</label><label><input type="radio" name="v4" value="C"> (C) air</label><label><input type="radio" name="v4" value="D"> (D) curtain</label></div>
+                            <div class="q-title">5. Although initial results seemed ___, careful examination showed error.</div>
+                            <div class="options-grid"><label><input type="radio" name="v5" value="A"> (A) impossible</label><label><input type="radio" name="v5" value="B"> (B) old</label><label><input type="radio" name="v5" value="C"> (C) expensive</label><label><input type="radio" name="v5" value="D"> (D) promising</label></div>
+                            <div class="q-title">6. His decision was not ___; came after long study.</div>
+                            <div class="options-grid"><label><input type="radio" name="v6" value="A"> (A) hasty</label><label><input type="radio" name="v6" value="B"> (B) well-considered</label><label><input type="radio" name="v6" value="C"> (C) correct</label><label><input type="radio" name="v6" value="D"> (D) final</label></div>
+                            <div class="q-title">7. The more a person's ___ grows, the less they hesitate.</div>
+                            <div class="options-grid"><label><input type="radio" name="v7" value="A"> (A) doubts</label><label><input type="radio" name="v7" value="B"> (B) fears</label><label><input type="radio" name="v7" value="C"> (C) confidence</label><label><input type="radio" name="v7" value="D"> (D) mistakes</label></div>
+                            <div class="q-title">8. Active students get higher grades; study doesn't prove cause. Reason?</div>
+                            <div class="options-grid" style="grid-template-columns: repeat(3, 1fr);"><label><input type="radio" name="v8" value="A"> (A) Large sample</label><label><input type="radio" name="v8" value="B"> (B) Correlation != causation</label><label><input type="radio" name="v8" value="C"> (C) Exercise harms study</label></div>
+                            <div class="q-title">9. Device "saves up to 40%". Which conclusion CANNOT be confirmed?</div>
+                            <div class="options-grid" style="grid-template-columns: repeat(3, 1fr);"><label><input type="radio" name="v9" value="A"> (A) May save under 40%</label><label><input type="radio" name="v9" value="B"> (B) 40% is max</label><label><input type="radio" name="v9" value="C"> (C) Will save 40% for everyone</label></div>
+                            <div class="q-title">10. Only those scoring 70%+ qualify. Layla qualified. True statement?</div>
+                            <div class="options-grid"><label><input type="radio" name="v10" value="A"> (A) Layla came first</label><label><input type="radio" name="v10" value="B"> (B) Everyone qualified</label><label><input type="radio" name="v10" value="C"> (C) Took second test only</label><label><input type="radio" name="v10" value="D"> (D) Layla scored 70%+</label></div>
+                        </div>
+
+                        <!-- LOGICAL -->
+                        <div class="tab-pane fade" id="sub-l" role="tabpanel">
+                            <div class="q-title">1. Sequence: 3, 4, 6, 10, 18, ?</div>
+                            <div class="options-grid"><label><input type="radio" name="l1" value="A"> (A) 26</label><label><input type="radio" name="l1" value="B"> (B) 30</label><label><input type="radio" name="l1" value="C"> (C) 36</label><label><input type="radio" name="l1" value="D"> (D) 34</label></div>
+                            <div class="q-title">2. Sequence: 2, 10, 4, 8, 6, 6, 8, ?</div>
+                            <div class="options-grid"><label><input type="radio" name="l2" value="A"> (A) 4</label><label><input type="radio" name="l2" value="B"> (B) 6</label><label><input type="radio" name="l2" value="C"> (C) 8</label><label><input type="radio" name="l2" value="D"> (D) 10</label></div>
+                            <div class="q-title">3. All engineers good at math. Some good at math like physics. Conclusion?</div>
+                            <div class="options-grid" style="grid-template-columns: repeat(3, 1fr);"><label><input type="radio" name="l3" value="A"> (A) All engineers like physics</label><label><input type="radio" name="l3" value="B"> (B) None necessarily follows</label><label><input type="radio" name="l3" value="C"> (C) Some engineers like physics</label></div>
+                            <div class="q-title">4. If Sami passes, he travels. Sami did not travel. Conclusion?</div>
+                            <div class="options-grid" style="grid-template-columns: repeat(3, 1fr);"><label><input type="radio" name="l4" value="A"> (A) Sami passed</label><label><input type="radio" name="l4" value="B"> (B) Sami travels later</label><label><input type="radio" name="l4" value="C"> (C) Sami did not pass</label></div>
+                            <div class="q-title">5. Layla > Mona, Hind &lt; Mona, Nour > Layla. Correct order (Oldest to Youngest)?</div>
+                            <div class="options-grid" style="grid-template-columns: repeat(2, 1fr);"><label><input type="radio" name="l5" value="A"> (A) Layla, Nour, Mona, Hind</label><label><input type="radio" name="l5" value="B"> (B) Nour, Layla, Mona, Hind</label></div>
+                            <div class="q-title">6. 3 : 27 :: 4 : ?</div>
+                            <div class="options-grid"><label><input type="radio" name="l6" value="A"> (A) 12</label><label><input type="radio" name="l6" value="B"> (B) 16</label><label><input type="radio" name="l6" value="C"> (C) 48</label><label><input type="radio" name="l6" value="D"> (D) 64</label></div>
+                            <div class="q-title">7. Rule: "If Vowel -> Even Number". Cards: E, K, 4, 7. Minimum cards to flip?</div>
+                            <div class="options-grid"><label><input type="radio" name="l7" value="A"> (A) E only</label><label><input type="radio" name="l7" value="B"> (B) E and 4</label><label><input type="radio" name="l7" value="C"> (C) E and 7</label><label><input type="radio" name="l7" value="D"> (D) All</label></div>
+                            <div class="q-title">8. Matrix: R1 (2,6,12), R2 (3,9,?), R3 (4,12,24). Missing number?</div>
+                            <div class="options-grid"><label><input type="radio" name="l8" value="A"> (A) 18</label><label><input type="radio" name="l8" value="B"> (B) 12</label><label><input type="radio" name="l8" value="C"> (C) 15</label><label><input type="radio" name="l8" value="D"> (D) 27</label></div>
+                            <div class="q-title">9. Ahmed: "Bilal broke it", Bilal: "Jamal broke it", Jamal: "I didn't". 1 liar. Who broke it?</div>
+                            <div class="options-grid"><label><input type="radio" name="l9" value="A"> (A) Ahmed</label><label><input type="radio" name="l9" value="B"> (B) Jamal</label><label><input type="radio" name="l9" value="C"> (C) Undetermined</label><label><input type="radio" name="l9" value="D"> (D) Bilal</label></div>
+                            <div class="q-title">10. 30 total: 18 like Math, 15 Physics, 5 neither. How many like both?</div>
+                            <div class="options-grid"><label><input type="radio" name="l10" value="A"> (A) 3</label><label><input type="radio" name="l10" value="B"> (B) 8</label><label><input type="radio" name="l10" value="C"> (C) 5</label><label><input type="radio" name="l10" value="D"> (D) 10</label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PART 7: PRACTICAL INTERACTIVE TASKS (T1 TO T8) ================= -->
+            <div class="tab-pane fade" id="p7" role="tabpanel">
+                <div class="card-custom">
+                    <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
+                        <span>Part 7 — Interactive Practical Tasks (Simulators T1 to T8)</span>
+                        <span class="fs-6 fw-normal opacity-75">Session C</span>
+                    </div>
+
+                    <p class="text-secondary small mb-4">
+                        Complete these short interactive simulations in your browser to evaluate your hands-on technical, spatial, analytical, and creative problem-solving skills.
+                    </p>
+
+                    <ul class="nav nav-pills nav-fill mb-4 bg-light p-2 rounded border" id="kioskSubTabs">
+                        <li class="nav-item"><button type="button" class="nav-link active py-2" data-bs-toggle="pill" data-bs-target="#ktab-t1">T1: Tune Mechanism</button></li>
+                        <li class="nav-item"><button type="button" class="nav-link py-2" data-bs-toggle="pill" data-bs-target="#ktab-t2">T2: Assemble Tangram</button></li>
+                        <li class="nav-item"><button type="button" class="nav-link py-2" data-bs-toggle="pill" data-bs-target="#ktab-t3">T3: Algo & Debug</button></li>
+                        <li class="nav-item"><button type="button" class="nav-link py-2" data-bs-toggle="pill" data-bs-target="#ktab-t4">T4: Shop Sim</button></li>
+                        <li class="nav-item"><button type="button" class="nav-link py-2" data-bs-toggle="pill" data-bs-target="#ktab-t5">T5: Explain Aloud</button></li>
+                        <li class="nav-item"><button type="button" class="nav-link py-2" data-bs-toggle="pill" data-bs-target="#ktab-t6">T6: Diagnosis Sim</button></li>
+                        <li class="nav-item"><button type="button" class="nav-link py-2" data-bs-toggle="pill" data-bs-target="#ktab-t7">T7: Design Challenge</button></li>
+                        <li class="nav-item"><button type="button" class="nav-link py-2" data-bs-toggle="pill" data-bs-target="#ktab-t8">T8: Steady Hand</button></li>
+                    </ul>
+
+                    <div class="tab-content" id="kioskSubTabsContent">
+                        <!-- T1 -->
+                        <div class="tab-pane fade show active" id="ktab-t1" role="tabpanel">
+                            <div class="kiosk-sim-card">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 class="h5 fw-bold text-white mb-0"><i class="fa-solid fa-sliders text-warning me-2"></i>T1 — Tune the Mechanism (Gear Ratio Calibration)</h4>
+                                    <div class="btn-group btn-group-sm">
+                                        <button type="button" class="btn btn-outline-light active" onclick="setT1DialLvl(1)">Level 1 (1:1)</button>
+                                        <button type="button" class="btn btn-outline-light" onclick="setT1DialLvl(2)">Level 2 (1:2)</button>
+                                        <button type="button" class="btn btn-outline-light" onclick="setT1DialLvl(3)">Level 3 (Variable)</button>
+                                    </div>
+                                </div>
+                                <p class="text-light opacity-75 small mb-3">Adjust the slider to align the orange pointer with the green target marker.</p>
+                                <div class="row align-items-center">
+                                    <div class="col-md-6 text-center py-3">
+                                        <div class="mb-3">
+                                            <label class="form-label text-light small fw-bold">Control Angle: <span id="t1-angle-val" class="text-warning">0°</span></label>
+                                            <input type="range" min="0" max="360" value="0" class="form-range" id="t1-dial-input" oninput="updateT1Dial(this.value)">
+                                        </div>
+                                        <svg width="200" height="200" viewBox="0 0 200 200" class="mx-auto">
+                                            <circle cx="100" cy="100" r="85" fill="#1e293b" stroke="#475569" stroke-width="4"/>
+                                            <line id="t1-target-line" x1="100" y1="100" x2="35" y2="137" stroke="#10b981" stroke-width="4" stroke-dasharray="4,4"/>
+                                            <line id="t1-pointer-line" x1="100" y1="100" x2="100" y2="25" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                                            <circle cx="100" cy="100" r="14" fill="#3b82f6"/>
+                                        </svg>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="bg-dark p-3 rounded border border-secondary mb-2">
+                                            <span class="text-secondary d-block small">Target Output Angle:</span>
+                                            <span id="t1-target-val" class="text-success fw-bold fs-5">240°</span>
+                                        </div>
+                                        <div class="bg-dark p-3 rounded border border-secondary mb-3">
+                                            <span class="text-secondary d-block small">Current Output Angle:</span>
+                                            <span id="t1-current-val" class="text-warning fw-bold fs-5">0°</span>
+                                        </div>
+                                        <button type="button" onclick="verifyT1Dial()" class="btn btn-success w-100 fw-bold py-2">
+                                            <i class="bi bi-check-circle me-1"></i> Verify Calibration
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- T2 -->
+                        <div class="tab-pane fade" id="ktab-t2" role="tabpanel">
+                            <div class="kiosk-sim-card">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <h4 class="h5 fw-bold text-white mb-0"><i class="fa-solid fa-shapes text-info me-2"></i>T2 — Assemble the Shape (Tangram Puzzle)</h4>
+                                        <p class="text-light opacity-75 small mb-0">Drag and rotate the geometric shapes into the target silhouette.</p>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="small text-light">Moves: <span id="t2-moves" class="text-white fw-bold">0</span></span>
+                                        <button type="button" class="btn btn-sm btn-outline-light" onclick="resetT2()">Reset</button>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="bg-dark p-3 rounded border border-secondary small mb-3">
+                                            <span class="text-secondary">Selected Piece:</span>
+                                            <span id="t2-selected-piece" class="text-info fw-bold d-block mt-1">None</span>
+                                        </div>
+                                        <div class="d-grid gap-2 mb-3">
+                                            <button type="button" class="btn btn-sm btn-secondary fw-bold" onclick="rotateT2(-45)">Rotate -45°</button>
+                                            <button type="button" class="btn btn-sm btn-secondary fw-bold" onclick="rotateT2(45)">Rotate +45°</button>
+                                        </div>
+                                        <button type="button" class="btn btn-primary w-100 fw-bold py-2" onclick="verifyT2()">Check Tangram Alignment</button>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="bg-dark rounded border border-secondary p-2" style="min-height: 380px;">
+                                            <svg id="t2-svg" width="100%" height="360" viewBox="0 0 650 400">
+                                                <path d="M 400 80 L 560 80 L 560 240 L 400 240 Z" fill="#1e293b" stroke="#475569" stroke-width="2" stroke-dasharray="4,4"/>
+                                                <g id="t2-pieces-group"></g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- T3 -->
+                        <div class="tab-pane fade" id="ktab-t3" role="tabpanel">
+                            <div class="kiosk-sim-card">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 class="h5 fw-bold text-white mb-0"><i class="fa-solid fa-code text-info me-2"></i>T3 — Algorithm & Robot Pathing</h4>
+                                    <span class="badge bg-primary px-3 py-2">Interactive Logic</span>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-5">
+                                        <div class="bg-dark p-3 rounded border border-secondary">
+                                            <span class="small fw-bold text-light d-block mb-2">Navigation Commands</span>
+                                            <div class="d-grid gap-2 mb-3">
+                                                <button type="button" class="btn btn-sm btn-outline-primary fw-bold text-start" onclick="addT3Cmd('FORWARD')"><i class="bi bi-arrow-up me-2"></i> FORWARD</button>
+                                                <button type="button" class="btn btn-sm btn-outline-info fw-bold text-start" onclick="addT3Cmd('TURN_RIGHT')"><i class="bi bi-arrow-return-right me-2"></i> TURN RIGHT</button>
+                                                <button type="button" class="btn btn-sm btn-outline-warning fw-bold text-start" onclick="addT3Cmd('TURN_LEFT')"><i class="bi bi-arrow-return-left me-2"></i> TURN LEFT</button>
+                                            </div>
+                                            <div id="t3-queue" class="bg-black p-2 rounded border border-secondary small text-light mb-3" style="min-height: 90px;">
+                                                <span class="text-secondary d-block text-center py-3">// Command Queue...</span>
+                                            </div>
+                                            <div class="d-flex gap-2">
+                                                <button type="button" class="btn btn-success btn-sm flex-fill fw-bold" onclick="runT3Robot()"><i class="bi bi-play-fill me-1"></i> Run Program</button>
+                                                <button type="button" class="btn btn-secondary btn-sm" onclick="resetT3Robot()">Reset</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="bg-dark p-3 rounded border border-secondary d-flex align-items-center justify-content-center" style="min-height: 280px;">
+                                            <div id="t3-grid" class="d-grid gap-1 bg-black p-2 rounded border border-secondary" style="grid-template-columns: repeat(5, 50px);"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- T4 -->
+                        <div class="tab-pane fade" id="ktab-t4" role="tabpanel">
+                            <div class="kiosk-sim-card">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 class="h5 fw-bold text-white mb-0"><i class="fa-solid fa-chart-line text-success me-2"></i>T4 — Decision by Numbers (Virtual Shop)</h4>
+                                    <span class="badge bg-success px-3 py-2">Round <span id="t4-round-num" class="fw-bold">1</span> of 6</span>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-5">
+                                        <div class="bg-dark p-3 rounded border border-secondary">
+                                            <div class="mb-3">
+                                                <label class="form-label text-light small fw-bold">Selling Price ($):</label>
+                                                <input type="number" class="form-control form-control-sm fw-bold bg-black text-white border-secondary" id="t4-price-input" placeholder="e.g. 25" min="5" max="100">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label text-light small fw-bold">Production Quantity (Units):</label>
+                                                <input type="number" class="form-control form-control-sm fw-bold bg-black text-white border-secondary" id="t4-qty-input" placeholder="e.g. 100" min="10" max="300">
+                                            </div>
+                                            <button type="button" class="btn btn-success btn-sm w-100 fw-bold py-2" onclick="runT4Round()">Execute Decisions</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="bg-dark p-3 rounded border border-secondary text-white small">
+                                            <div class="d-flex justify-content-between border-bottom border-secondary pb-1 mb-2"><span class="text-secondary">Market Demanded Units:</span><span id="t4-demand-val" class="fw-bold">0</span></div>
+                                            <div class="d-flex justify-content-between border-bottom border-secondary pb-1 mb-2"><span class="text-secondary">Units Sold:</span><span id="t4-sold-val" class="fw-bold">0</span></div>
+                                            <div class="d-flex justify-content-between border-bottom border-secondary pb-1 mb-2"><span class="text-secondary">Round Net Profit:</span><span id="t4-profit-val" class="fw-bold text-success">$0</span></div>
+                                            <div class="d-flex justify-content-between pt-1"><span class="text-secondary fw-bold">Cumulative Bank Balance:</span><span id="t4-cum-profit" class="fw-bold text-warning fs-6">$1,000</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- T5 -->
+                        <div class="tab-pane fade" id="ktab-t5" role="tabpanel">
+                            <div class="kiosk-sim-card">
+                                <h4 class="h5 fw-bold text-white mb-2"><i class="bi bi-mic-fill text-info me-2"></i>T5 — Explain Aloud & Communication</h4>
+                                <p class="text-light opacity-75 small mb-3">Explain a technical concept or everyday phenomenon clearly in 1 minute.</p>
+                                <div class="bg-dark p-3 rounded border border-secondary text-center mb-3">
+                                    <div class="d-flex justify-content-center align-items-center gap-3 mb-2">
+                                        <button type="button" class="btn btn-danger fw-bold px-4" id="t5-record-btn" onclick="toggleT5MicRecording()"><i class="bi bi-record-circle me-1"></i> Record Audio</button>
+                                        <span id="t5-mic-timer" class="fw-bold text-warning fs-5">01:00</span>
+                                    </div>
+                                    <audio id="t5-audio-preview" controls class="w-100 d-none mt-2"></audio>
+                                </div>
+                                <textarea id="t5-written-summary" name="t5_written_summary" class="form-control bg-dark text-white border-secondary" rows="3" placeholder="Or type your summary explanation here..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- T6 -->
+                        <div class="tab-pane fade" id="ktab-t6" role="tabpanel">
+                            <div class="kiosk-sim-card">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <h4 class="h5 fw-bold text-white mb-0"><i class="bi bi-heart-pulse-fill text-danger me-2"></i>T6 — Clinical Diagnosis Case</h4>
+                                    </div>
+                                    <div class="bg-dark px-3 py-2 rounded border border-secondary text-end">
+                                        <div class="small text-secondary">Diagnostic Budget</div>
+                                        <div class="fw-bold text-warning" id="t6-budget-val">$100 Remaining</div>
+                                    </div>
+                                </div>
+                                <div class="bg-dark p-3 rounded border border-secondary mb-3 small text-light">
+                                    <strong>Patient Case:</strong> 45-year-old male presenting with sudden chest pain and shortness of breath. Reveal tests strategically.
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-4"><button type="button" class="btn btn-sm btn-outline-info w-100 fw-bold py-2" id="t6-b-history" onclick="revealT6Info('history', 10)">Patient History ($10)</button></div>
+                                    <div class="col-md-4"><button type="button" class="btn btn-sm btn-outline-info w-100 fw-bold py-2" id="t6-b-vitals" onclick="revealT6Info('vitals', 10)">Vital Signs ($10)</button></div>
+                                    <div class="col-md-4"><button type="button" class="btn btn-sm btn-outline-info w-100 fw-bold py-2" id="t6-b-ecg" onclick="revealT6Info('ecg', 25)">12-Lead ECG ($25)</button></div>
+                                </div>
+                                <div id="t6-revealed-log" class="bg-dark p-3 rounded border border-secondary small text-light mb-3" style="min-height: 70px;">
+                                    <em>Click a diagnostic test above to reveal patient data...</em>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label text-light small fw-bold">Select Most Probable Diagnosis:</label>
+                                    <select id="t6-diag-select" name="t6_diag_select" class="form-select form-select-sm bg-dark text-white border-secondary">
+                                        <option value="" disabled selected>-- Select Diagnosis --</option>
+                                        <option value="A">Acute Coronary Syndrome (STEMI)</option>
+                                        <option value="B">Gastroesophageal Reflux (GERD)</option>
+                                        <option value="C">Acute Pericarditis</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm fw-bold w-100 py-2" onclick="submitT6Diagnosis()">Submit Diagnostic Decision</button>
+                            </div>
+                        </div>
+
+                        <!-- T7 -->
+                        <div class="tab-pane fade" id="ktab-t7" role="tabpanel">
+                            <div class="kiosk-sim-card">
+                                <h4 class="h5 fw-bold text-white mb-3"><i class="bi bi-diagram-3-fill text-warning me-2"></i>T7 — Spatial & Resource Design Challenge</h4>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-3"><div class="bg-dark p-2 rounded border border-secondary text-center"><small class="text-secondary d-block">Budget ($)</small><span id="t7-val-budget" class="fw-bold text-warning">$0</span> / <span id="t7-max-budget">$1,500</span><div class="progress mt-1" style="height:6px;"><div id="t7-bar-budget" class="progress-bar bg-warning" style="width:0%"></div></div></div></div>
+                                    <div class="col-md-3"><div class="bg-dark p-2 rounded border border-secondary text-center"><small class="text-secondary d-block">Area (m²)</small><span id="t7-val-area" class="fw-bold text-info">0 m²</span> / <span id="t7-max-area">30 m²</span><div class="progress mt-1" style="height:6px;"><div id="t7-bar-area" class="progress-bar bg-info" style="width:0%"></div></div></div></div>
+                                    <div class="col-md-3"><div class="bg-dark p-2 rounded border border-secondary text-center"><small class="text-secondary d-block">Lighting Units</small><span id="t7-val-light" class="fw-bold text-success">0</span> / <span id="t7-min-light">4 Min</span><div class="progress mt-1" style="height:6px;"><div id="t7-bar-light" class="progress-bar bg-success" style="width:0%"></div></div></div></div>
+                                    <div class="col-md-3"><div class="bg-dark p-2 rounded border border-secondary text-center d-flex flex-column justify-content-center"><small class="text-secondary d-block">Status</small><span id="t7-status-badge" class="badge bg-success mt-1">Within Constraints</span></div></div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6"><div class="d-grid gap-2" id="t7-component-palette"></div></div>
+                                    <div class="col-md-6"><div id="t7-inventory-list" class="bg-dark p-2 rounded border border-secondary small text-light" style="min-height: 170px;"></div></div>
+                                </div>
+                                <button type="button" class="btn btn-warning btn-sm fw-bold text-dark w-100 py-2" onclick="submitT7DesignChallenge()">Submit Design Challenge</button>
+                            </div>
+                        </div>
+
+                        <!-- T8 -->
+                        <div class="tab-pane fade" id="ktab-t8" role="tabpanel">
+                            <div class="kiosk-sim-card">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 class="h5 fw-bold text-white mb-0"><i class="bi bi-hand-index-thumb text-success me-2"></i>T8 — Steady Hand & Precision Tracking</h4>
+                                    <span id="t8-attempt-badge" class="badge bg-primary">Attempt 1 of 2</span>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-4"><div class="bg-dark p-2 rounded border border-secondary text-center"><small class="text-secondary d-block">Time Remaining</small><span id="t8-hud-timer" class="fw-bold text-warning fs-4">10.0s</span></div></div>
+                                    <div class="col-md-4"><div class="bg-dark p-2 rounded border border-secondary text-center"><small class="text-secondary d-block">Live Precision</small><span id="t8-hud-acc" class="fw-bold text-info fs-4">100%</span></div></div>
+                                    <div class="col-md-4"><div class="bg-dark p-2 rounded border border-secondary text-center d-flex flex-column justify-content-center"><small class="text-secondary d-block">Status</small><span id="t8-hud-status" class="badge bg-secondary mt-1">Ready</span></div></div>
+                                </div>
+                                <div class="text-center mb-3">
+                                    <button type="button" class="btn btn-success fw-bold px-4 py-2 me-2" id="t8-force-pad"><i class="bi bi-fingerprint me-1"></i> PRESS & HOLD FORCE PAD</button>
+                                    <button type="button" class="btn btn-primary fw-bold px-4 py-2" id="t8-start-test-btn" onclick="startT8Test()"><i class="bi bi-play-circle me-1"></i> Start 10s Test</button>
+                                </div>
+                                <canvas id="steady-canvas" width="600" height="220" class="game-canvas border border-secondary"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PART 8: FINAL REVIEW & SUBMIT ================= -->
+            <div class="tab-pane fade" id="p8" role="tabpanel">
+                <div class="card-custom">
+                    <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
+                        <span>Part 8 — Final Reflection & AI Career Diagnosis</span>
+                        <span class="fs-6 fw-normal opacity-75"><i class="bi bi-stars me-1"></i>Final Step</span>
+                    </div>
+
+                    <div class="section-title text-dark">1) Your choices now (Post-Assessment Update)</div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-4">1. <input type="text" class="line-input" style="width: 80%;" id="p8_c1_post" name="p8_c1_post" placeholder="First choice"></div>
+                        <div class="col-md-4">2. <input type="text" class="line-input" style="width: 80%;" id="p8_c2_post" name="p8_c2_post" placeholder="Second choice"></div>
+                        <div class="col-md-4">3. <input type="text" class="line-input" style="width: 80%;" id="p8_c3_post" name="p8_c3_post" placeholder="Third choice"></div>
+                    </div>
+
+                    <div class="q-title">Q2. How clear is your decision now? (0 = not clear at all ... 10 = completely clear)</div>
+                    <div class="scale-11-grid mb-3">
+                        <div>0<br><input type="radio" name="post_clarity" value="0"></div><div>1<br><input type="radio" name="post_clarity" value="1"></div><div>2<br><input type="radio" name="post_clarity" value="2"></div><div>3<br><input type="radio" name="post_clarity" value="3"></div><div>4<br><input type="radio" name="post_clarity" value="4"></div><div>5<br><input type="radio" name="post_clarity" value="5"></div><div>6<br><input type="radio" name="post_clarity" value="6"></div><div>7<br><input type="radio" name="post_clarity" value="7"></div><div>8<br><input type="radio" name="post_clarity" value="8"></div><div>9<br><input type="radio" name="post_clarity" value="9"></div><div>10<br><input type="radio" name="post_clarity" value="10"></div>
+                    </div>
+
+                    <div class="section-title text-dark">2) Your evaluation of the assessment experience</div>
+                    <div class="instruction-box small mb-3">1 = strongly disagree · 2 = disagree · 3 = neutral · 4 = agree · 5 = strongly agree</div>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered table-hover matrix-table align-middle">
+                            <thead class="table-light"><tr><th style="width: 35px;">#</th><th class="text-start">Statement</th><th style="width: 45px;">1</th><th style="width: 45px;">2</th><th style="width: 45px;">3</th><th style="width: 45px;">4</th><th style="width: 45px;">5</th></tr></thead>
+                            <tbody id="postEvaluationTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-title text-dark">3) Remaining difficulties</div>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered table-hover matrix-table align-middle">
+                            <thead class="table-light"><tr><th style="width: 35px;">#</th><th class="text-start">Statement</th><th style="width: 45px;">1</th><th style="width: 45px;">2</th><th style="width: 45px;">3</th><th style="width: 45px;">4</th><th style="width: 45px;">5</th></tr></thead>
+                            <tbody id="postDifficultiesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-title text-dark">4) Open Feedback</div>
+                    <textarea class="form-control mb-4" name="p8_feedback" rows="3" placeholder="Write any thoughts or questions here..."></textarea>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm mb-3 py-3"><i class="bi bi-stars me-2"></i>Generate AI & O*NET Career Recommendation Report</button>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+    <!-- RESULTS VIEW -->
+    <div id="resultsView" class="mt-4" style="display:none;">
+        <div class="card-custom border-primary mb-4">
+            <div class="part-header-banner d-flex justify-content-between align-items-center mb-3">
+                <span>Recommended Majors & O*NET Career Assessment Report</span>
+                <span class="fs-6 fw-normal opacity-75"><i class="bi bi-stars me-1"></i>Official Report</span>
+            </div>
+
+            <div id="reportOutput" class="p-2"></div>
+
+            <div class="certificate-frame mt-4" id="certificate-area">
+                <div class="text-uppercase text-primary fw-bold mb-2">Career Exploration Completion Certificate</div>
+                <h2 class="fw-bold mb-3" style="color: #1e3a8a;" id="cert-student-name">Student Name</h2>
+                <p class="lead mb-4 fs-6">Has completed the 8-Part <strong>Major & Career Exploration Assessment</strong>, evaluated through RIASEC interest profiling, cognitive testing, and O*NET occupational standards.</p>
+                <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                    <div class="text-start"><small class="text-muted d-block">Assessment Date</small><strong id="cert-date"></strong></div>
+                    <div class="text-center"><i class="bi bi-award-fill fs-2 text-primary"></i></div>
+                    <div class="text-end"><small class="text-muted d-block">Platform</small><strong>AI & O*NET Career Suite</strong></div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4 no-print">
+                <button type="button" class="btn btn-success btn-lg fw-bold me-2" onclick="window.print()"><i class="bi bi-printer me-1"></i> Print / Export PDF</button>
+                <button type="button" class="btn btn-outline-primary btn-lg" onclick="startFreshAssessment()"><i class="bi bi-arrow-clockwise me-1"></i> Start New Assessment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIXED BOTTOM NAVIGATION STEPPER BAR -->
+    <div class="bottom-stepper-bar no-print">
+        <button type="button" class="btn btn-outline-secondary fw-semibold" id="prevStepBtn" onclick="navigateStep(-1)" disabled><i class="bi bi-arrow-left me-1"></i> Previous Part</button>
+        <span class="text-muted small fw-bold" id="stepIndicator">Part 1 of 8</span>
+        <button type="button" class="btn btn-primary fw-semibold px-4" id="nextStepBtn" onclick="navigateStep(1)">Next Part <i class="bi bi-arrow-right ms-1"></i></button>
+    </div>
+
+</div>
+
+<!-- CUSTOM BOOTSTRAP MODAL POPUP -->
+<div class="modal fade" id="customModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white py-2">
+                <h5 class="modal-title fs-6 fw-bold" id="modalTitle">Notification</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body fs-6" id="modalBody">...</div>
+            <div class="modal-footer py-1"><button type="button" class="btn btn-primary btn-sm px-4" data-bs-dismiss="modal">OK</button></div>
+        </div>
+    </div>
+</div>
+
+<!-- BOOTSTRAP JS BUNDLE -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // ================= LANDING PAGE GATE & USER COUNTER (INITIAL = 400, ONLINE & OFFLINE) =================
+    const INITIAL_USERS_COUNT = 400;
+    const USER_COUNTER_STORAGE_KEY = 'career_suite_total_tries_offset';
+
+    function getTotalUsersCount() {
+        let extra = 0;
+        try {
+            extra = parseInt(localStorage.getItem(USER_COUNTER_STORAGE_KEY) || '0', 10) || 0;
+        } catch (e) {
+            extra = 0;
+        }
+        return INITIAL_USERS_COUNT + extra;
+    }
+
+    function incrementTotalUsersCount() {
+        try {
+            const currentExtra = parseInt(localStorage.getItem(USER_COUNTER_STORAGE_KEY) || '0', 10) || 0;
+            localStorage.setItem(USER_COUNTER_STORAGE_KEY, String(currentExtra + 1));
+        } catch (e) {}
+        renderUsersCounterCircle(false);
+    }
+
+    function renderUsersCounterCircle(animate = true) {
+        const target = getTotalUsersCount();
+        const displayEl = document.getElementById('usersCounterDisplay');
+        const miniBadge = document.getElementById('miniCounterBadge');
+        if (miniBadge) miniBadge.innerText = target;
+        if (!displayEl) return;
+
+        if (!animate) {
+            displayEl.innerText = target;
+            return;
+        }
+
+        let current = 0;
+        const step = Math.ceil(target / 35);
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            displayEl.innerText = current;
+        }, 25);
+    }
+
+    function enterAssessmentSuite() {
+        incrementTotalUsersCount();
+        document.getElementById('landingPage').style.display = 'none';
+        document.getElementById('assessmentMainWrapper').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToLandingPage() {
+        document.getElementById('assessmentMainWrapper').style.display = 'none';
+        document.getElementById('landingPage').style.display = 'flex';
+        renderUsersCounterCircle(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================= FULL BILINGUAL ENGINE (ENGLISH / ARABIC) =================
+    window.APP_LANG = 'en';
+
+    const AR_TRANSLATIONS = [
+        ["Discover Your Ideal University Major & Future Career", "اكتشف تخصصك الجامعي المثالي ومسارك المهني المستقبلي"],
+        ["Start Assessment Now", "ابدأ التقييم الآن"],
+        ["Works Online & Offline", "يعمل أونلاين وأوفلاين بدون إنترنت"],
+        ["Online & Offline", "أونلاين وأوفلاين"],
+        ["Total Users Tried", "إجمالي من جربوا التقييم"],
+        ["Major & Career Exploration Suite", "منصة استكشاف التخصصات الجامعية والمسارات المهنية"],
+        ["AI-Powered Academic Major Alignment & O*NET Career Discovery", "تحديد التخصص الجامعي الأنسب باستخدام الذكاء الاصطناعي ومعايير O*NET"],
+        ["Name / code:", "الاسم أو الكود:"],
+        ["Grade:", "الصف:"],
+        ["Date:", "التاريخ:"],
+        ["-- Select Grade --", "-- اختر الصف الدراسي --"],
+        ["Grade 10", "الصف الأول الثانوي"],
+        ["Grade 11", "الصف الثاني الثانوي"],
+        ["Grade 12", "الصف الثالث الثانوي"],
+        ["There are no right or wrong answers in Parts 1–5 and 7–8; answer in the way that truly describes you. Part 6 (ability tests) has correct answers with no penalty for guessing. Results are strictly for career guidance and nothing is stored on any server.", "لا توجد إجابات صحيحة أو خاطئة في الأجزاء 1–5 و 7–8؛ أجب بما يعبر عن شخصيتك الحقيقية. الجزء السادس (اختبارات القدرات) له إجابات محددة ولا يوجد خصم على التخمين. النتائج مخصصة للإرشاد الأكاديمي فقط ولا يتم تخزين أي بيانات على أي سيرفر."],
+        ["Clear Form", "مسح الإجابات"],
+        ["Part 1: About You", "الجزء 1: بياناتك"],
+        ["Part 2: Activities", "الجزء 2: الأنشطة"],
+        ["Part 3: Values", "الجزء 3: القيم"],
+        ["Part 4: Style", "الجزء 4: أسلوبك"],
+        ["Part 5: Record", "الجزء 5: سجلك"],
+        ["Part 6: Ability", "الجزء 6: القدرات"],
+        ["Part 7: Tasks", "الجزء 7: المهام"],
+        ["Part 8: Results", "الجزء 8: النتائج"],
+        ["Part 1 — About you and your decision", "الجزء الأول — بياناتك وقرارك الدراسي الحالي"],
+        ["1) Consent", "1) الموافقة على المشاركة"],
+        ["This activity is part of a research project to help students explore majors. There are no right or wrong answers, and the results will not be used for any grading or admission. No personal data is stored on any external server.", "هذا النشاط جزء من مشروع بحثي لمساعدة الطلاب على استكشاف التخصصات الجامعية. لا توجد إجابات صحيحة أو خاطئة، ولن تُستخدم النتائج في التقييم الدراسي أو القبول الجامعي، ولا يتم تخزين أي بيانات شخصية على أي سيرفر خارجي."],
+        ["Student consent — name and signature:", "موافقة الطالب — الاسم والتوقيع:"],
+        ["Guardian consent — name and signature:", "موافقة ولي الأمر — الاسم والتوقيع:"],
+        ["2) Basic information", "2) البيانات الأساسية"],
+        ["Track:", "الشعبة:"],
+        ["Science", "علمي علوم"],
+        ["Mathematics", "علمي رياضة"],
+        ["Humanities", "أدبي"],
+        ["Other", "أخرى"],
+        ["Sex (optional):", "النوع (اختياري):"],
+        ["Male", "ذكر"],
+        ["Female", "أنثى"],
+        ["Governorate:", "المحافظة:"],
+        ["School type:", "نوع المدرسة:"],
+        ["Public", "حكومي"],
+        ["Experimental", "تجريبي"],
+        ["STEM", "مدارس المتفوقين STEM"],
+        ["International", "دولي"],
+        ["Private", "خاص"],
+        ["3) Your decision right now", "3) قرارك الجامعي في الوقت الحالي"],
+        ["Q1. Choose up to three majors or faculties you are considering now (tick the boxes).", "س1. اختر حتى ثلاثة تخصصات أو كليات تفكر فيها حالياً:"],
+        ["Human Medicine", "الطب البشري"],
+        ["Pharmacy", "الصيدلة"],
+        ["Nursing", "التمريض"],
+        ["Computer Science and AI", "علوم الحاسب والذكاء الاصطناعي"],
+        ["Basic Sciences (physics, chemistry, biology, math, geology)", "العلوم الأساسية (فيزياء، كيمياء، أحياء، رياضيات، جيولوجيا)"],
+        ["Economics and Political Science", "الاقتصاد والعلوم السياسية"],
+        ["Law", "الحقوق"],
+        ["Arts and Humanities", "الآداب والعلوم الإنسانية"],
+        ["Education", "التربية"],
+        ["Archaeology and Tourism", "الآثار والسياحة"],
+        ["Dentistry", "طب الأسنان"],
+        ["Physical Therapy", "العلاج الطبيعي"],
+        ["Veterinary Medicine", "الطب البيطري"],
+        ["Architecture and Design", "الهندسة المعمارية والتصميم"],
+        ["Information Systems", "نظم المعلومات"],
+        ["Agriculture", "الزراعة"],
+        ["Commerce and Business Administration", "التجارة وإدارة الأعمال"],
+        ["Media", "الإعلام"],
+        ["Languages (Al-Alsun)", "الألسن واللغات"],
+        ["Fine and Applied Arts", "الفنون الجميلة والتطبيقية"],
+        ["Q2. Distribute 100 points over your choices according to how likely you are to actually study each one (total = 100).", "س2. وزّع 100 نقطة على اختياراتك حسب احتمالية دراستك الفعلية لكل تخصص (المجموع = 100):"],
+        ["Choice 1:", "الاختيار الأول:"],
+        ["Choice 2:", "الاختيار الثاني:"],
+        ["Choice 3:", "الاختيار الثالث:"],
+        ["Points:", "النقاط:"],
+        ["Total Points:", "مجموع النقاط:"],
+        ["Q3. How clear is your decision now? (0 = not clear at all ... 10 = completely clear)", "س3. ما مدى وضوح قرارك الجامعي الآن؟ (0 = غير واضح إطلاقاً ... 10 = واضح تماماً)"],
+        ["How confident are you that your first choice is suitable? (0 to 100):", "ما مدى ثقتك بأن اختيارك الأول مناسب لك؟ (من 0 إلى 100):"],
+        ["4) Family and your decision", "4) الأسرة وقرارك الدراسي"],
+        ["1 = strongly disagree · 2 = disagree · 3 = neutral · 4 = agree · 5 = strongly agree", "1 = أعارض بشدة · 2 = أعارض · 3 = محايد · 4 = أوافق · 5 = أوافق بشدة"],
+        ["1. My family prefers a particular major for me.", "1. تفضل عائلتي تخصصاً جامعياً معيناً لي."],
+        ["2. I feel that choosing something other than what my family wants would cause a major conflict.", "2. أشعر أن اختيار تخصص غير الذي تريده عائلتي قد يسبب خلافاً كبيراً."],
+        ["3. I prefer my parents to decide for me because they know better than I do.", "3. أفضل أن يختار والداي التخصص لي لأنهما أدرى بمصلحتي."],
+        ["4. I can explain to my family my reasons for choosing my major.", "4. أستطيع أن أشرح لعائلتي أسباب اختياري لتخصصي الجامعي."],
+        ["5. I will make my final decision myself after gathering information.", "5. سأتخذ قراري النهائي بنفسي بعد جمع المعلومات الكافية."],
+        ["6. I fear letting my family down if I choose a different path.", "6. أخشى أن أخيب ظن عائلتي إذا اخترت مساراً مختلفاً."],
+        ["5) Your previous experience (tick all that apply)", "5) خبراتك السابقة (اختر كل ما ينطبق عليك)"],
+        ["Programming or robotics", "البرمجة أو الروبوتات"],
+        ["Health volunteering", "التطوع الصحي"],
+        ["School writing or journalism", "الكتابة أو الصحافة المدرسية"],
+        ["Debating", "المناظرات الطلابية"],
+        ["Science competitions or Olympiads", "المسابقات العلمية أو الأولمبياد"],
+        ["A small business project", "مشروع تجاري صغير"],
+        ["Drawing or design", "الرسم أو التصميم"],
+        ["Repair and electrical workshops", "ورش الصيانة والكهرباء"],
+        ["Part 2 — Activities and fields", "الجزء الثاني — الأنشطة والمجالات الدراسية"],
+        ["A) Activities (62 Items)", "أ) الأنشطة (62 نشاطاً)"],
+        ["B) Fields of study (24 Fields)", "ب) مجالات الدراسة والعمل (24 مجالاً)"],
+        ["Part 3 — What matters to you in work", "الجزء الثالث — القيم المهمة لك في العمل"],
+        ["Part 4 — Your style and expectations", "الجزء الرابع — أسلوبك وتوقعاتك الدراسية"],
+        ["Part 5 — Your academic record", "الجزء الخامس — سجلك الأكاديمي"],
+        ["Part 6 — Official Cognitive Ability Tests (30 Questions)", "الجزء السادس — اختبارات القدرات المعرفية (30 سؤالاً)"],
+        ["Quantitative (10 Qs)", "القدرات الكمية (10 أسئلة)"],
+        ["Verbal (10 Qs)", "القدرات اللفظية (10 أسئلة)"],
+        ["Logical (10 Qs)", "الاستدلال المنطقي (10 أسئلة)"],
+        ["Part 7 — Interactive Practical Tasks (Simulators T1 to T8)", "الجزء السابع — المهام العملية التفاعلية (T1 إلى T8)"],
+        ["Part 8 — Final Reflection & AI Career Diagnosis", "الجزء الثامن — التقييم النهائي والتشخيص المهني بالذكاء الاصطناعي"],
+        ["Generate AI & O*NET Career Recommendation Report", "إصدار تقرير الترشيح الجامعي والمهني (AI & O*NET)"],
+        ["Previous Part", "الجزء السابق"],
+        ["Next Part", "الجزء التالي"],
+        ["Submit Assessment", "إرسال التقييم والحصول على التوصيات"]
+    ];
+
+    function translateString(text, toAr) {
+        let result = text;
+        for (const [en, ar] of AR_TRANSLATIONS) {
+            if (toAr && result.includes(en)) result = result.replaceAll(en, ar);
+            else if (!toAr && result.includes(ar)) result = result.replaceAll(ar, en);
+        }
+        return result;
+    }
+
+    function setAppLanguage(lang) {
+        window.APP_LANG = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.lang = lang;
+
+        [['btnLangEn', 'btnLangAr'], ['btnLandEn', 'btnLandAr']].forEach(([enId, arId]) => {
+            const btnEn = document.getElementById(enId);
+            const btnAr = document.getElementById(arId);
+            if (btnEn && btnAr) {
+                btnEn.style.background = lang === 'en' ? '#ffffff' : 'transparent';
+                btnEn.style.color = lang === 'en' ? '#1e3a8a' : '#ffffff';
+                btnAr.style.background = lang === 'ar' ? '#ffffff' : 'transparent';
+                btnAr.style.color = lang === 'ar' ? '#1e3a8a' : '#ffffff';
+            }
+        });
+
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        while ((node = walker.nextNode())) {
+            if (!node.parentElement || ['SCRIPT', 'STYLE'].includes(node.parentElement.tagName)) continue;
+            if (!node._origText) node._origText = node.nodeValue;
+            node.nodeValue = lang === 'ar' ? translateString(node._origText, true) : node._origText;
+        }
+        setActiveTab(currentActivePart, false);
+    }
+
+    function resetCurrentForm() {
+        document.getElementById('capstoneForm').reset();
+        document.getElementById('student_code_input').value = '';
+        document.getElementById('grade_select').value = '';
+        calcP1PointsSum();
+    }
+
+    function startFreshAssessment() {
+        resetCurrentForm();
+        document.getElementById('resultsView').style.display = 'none';
+        document.getElementById('capstoneForm').style.display = 'block';
+        document.getElementById('mainTabs').style.display = 'flex';
+        const btn = document.getElementById('tab-p1');
+        if (btn) new bootstrap.Tab(btn).show();
+        setActiveTab(1);
+    }
+
+    // ================= NAVIGATION & STEPPER =================
+    let currentActivePart = 1;
+
+    function setActiveTab(partNum, shouldScroll = true) {
+        currentActivePart = partNum;
+        const isAr = window.APP_LANG === 'ar';
+        const label = isAr ? `الجزء ${partNum} من 8` : `Part ${partNum} of 8`;
+        document.getElementById('global-progress-badge').innerText = label;
+        document.getElementById('stepIndicator').innerText = label;
+
+        document.getElementById('prevStepBtn').disabled = (partNum === 1);
+        document.getElementById('nextStepBtn').innerText = (partNum === 8)
+            ? (isAr ? 'إرسال التقييم والحصول على التوصيات' : 'Submit Assessment')
+            : (isAr ? 'الجزء التالي' : 'Next Part');
+
+        if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateStep(direction) {
+        let newPart = currentActivePart + direction;
+        if (newPart >= 1 && newPart <= 8) {
+            const btn = document.getElementById(`tab-p${newPart}`);
+            if (btn) {
+                const tab = new bootstrap.Tab(btn);
+                tab.show();
+                setActiveTab(newPart);
+            }
+        } else if (newPart > 8) {
+            runMLAssessment();
+        }
+    }
+
+    function showModal(title, text) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalBody').innerHTML = text;
+        const modal = new bootstrap.Modal(document.getElementById('customModal'));
+        modal.show();
+    }
+
+    function calcP1PointsSum() {
+        const p1 = parseInt(document.getElementById('p1_c1_pts').value) || 0;
+        const p2 = parseInt(document.getElementById('p1_c2_pts').value) || 0;
+        const p3 = parseInt(document.getElementById('p1_c3_pts').value) || 0;
+        const sum = p1 + p2 + p3;
+        const badge = document.getElementById('p1_pts_total_badge');
+        badge.innerText = sum;
+        badge.className = (sum === 100) ? "badge bg-success fs-6" : "badge bg-danger fs-6";
+    }
+
+    // ================= DATA TABLES (BLANK DEFAULTS) =================
+    const activitiesData = [
+        { id: 1, text: 'Leading a student-union election campaign or an initiative' },
+        { id: 2, text: 'Building professional relationships with influential people' },
+        { id: 3, text: 'Assembling a piece of furniture or a model from separate parts' },
+        { id: 4, text: 'Curating an art exhibition or a visual display' },
+        { id: 5, text: 'Writing reports in a set template' },
+        { id: 6, text: 'Working outdoors (farming, field projects)' },
+        { id: 7, text: 'Caring for children, the elderly, or the sick' },
+        { id: 8, text: 'Starting a small business and selling a product' },
+        { id: 9, text: 'Training a group in a new skill' },
+        { id: 10, text: 'Taking apart an engine or a bicycle to understand how its parts work' },
+        { id: 11, text: 'Negotiating a price or an agreement' },
+        { id: 12, text: 'Designing a game or cartoon characters' },
+        { id: 13, text: 'Taking photos or videos and editing them' },
+        { id: 14, text: 'Tracing the cause of a fault or an error systematically' },
+        { id: 15, text: 'Following a precise schedule and appointments' },
+        { id: 16, text: 'Designing the decor of a room or the facade of a building' },
+        { id: 17, text: 'Maintaining a car or household tools' },
+        { id: 18, text: 'Competing in debates or contests' },
+        { id: 19, text: 'Writing a program that solves a complex problem' },
+        { id: 20, text: 'Writing a story, an article, or a poem' },
+        { id: 21, text: 'To show that you are reading the items, choose option 2 for this item.' },
+        { id: 22, text: 'Running a scientific experiment and recording the results precisely' },
+        { id: 23, text: 'Using workshop tools and machines (such as a drill and a saw)' },
+        { id: 24, text: 'Using spreadsheet software to organize information' },
+        { id: 25, text: 'Studying astronomy, geology, or chemistry' },
+        { id: 26, text: 'Composing music, or playing or singing' },
+        { id: 27, text: 'Explaining a lesson to classmates who did not understand it' },
+        { id: 28, text: 'Acting or directing in theater' },
+        { id: 29, text: 'Making decisions that involve calculated risk for profit' },
+        { id: 30, text: 'Studying how organs and cells work' },
+        { id: 31, text: 'Building a robot or a mechanical model that moves' },
+        { id: 32, text: 'Analyzing data to find a pattern or an explanation' },
+        { id: 33, text: 'Solving hard math problems that take time and thought' },
+        { id: 34, text: 'Keeping records and updating them regularly' },
+        { id: 35, text: 'Managing a team and assigning tasks to it' },
+        { id: 36, text: 'Reviewing documents to make sure they are free of errors' },
+        { id: 37, text: 'Organizing a marketing or advertising campaign' },
+        { id: 38, text: 'Managing a budget or accounts' },
+        { id: 39, text: 'Designing a study to test a hypothesis (does factor X affect Y?)' },
+        { id: 40, text: 'Arranging a library or a warehouse according to a classification system' },
+        { id: 41, text: 'Making a part with a 3D printer or hand tools' },
+        { id: 42, text: 'Checking numbers and calculations to make sure they are right' },
+        { id: 43, text: 'Repairing a broken electrical or electronic device' },
+        { id: 44, text: 'Finding the cause of a puzzling phenomenon (why did an experiment fail?)' },
+        { id: 45, text: 'Editing or translating texts in a literary style' },
+        { id: 46, text: 'Giving first aid in an emergency' },
+        { id: 47, text: 'Choose option 5 for this item.' },
+        { id: 48, text: 'Listening to someone who is upset and helping them think of a solution' },
+        { id: 49, text: 'Giving a presentation to persuade a committee or investors' },
+        { id: 50, text: 'Organizing files and data in tidy tables' },
+        { id: 51, text: 'Helping new students settle in' },
+        { id: 52, text: 'Inventing new designs for products or clothes' },
+        { id: 53, text: 'Mediating to settle a dispute between two people' },
+        { id: 54, text: 'Mentoring a student younger than you in their studies' },
+        { id: 55, text: 'Working with different kinds of people to solve a community problem' },
+        { id: 56, text: 'Reading new scientific research and discussing its results' },
+        { id: 57, text: 'Wiring a simple electric circuit or lighting network' },
+        { id: 58, text: 'Persuading a group of your idea and leading it toward a goal' },
+        { id: 59, text: 'Following set procedures and rules precisely to get a job done' },
+        { id: 60, text: 'Volunteering in an initiative that serves people' },
+        { id: 61, text: 'Drawing or designing logos and posters' },
+        { id: 62, text: 'Operating equipment or vehicles (such as a drone or a small crane)' }
+    ];
+
+    const fieldsData = [
+        "Planning and carrying out construction projects (bridges, roads, plants)",
+        "Launching a new product and marketing it",
+        "Analyzing legal texts and defending a position with arguments",
+        "Working in a testing lab or a molecular biology lab",
+        "Journalistic writing and creating media content",
+        "Proving mathematical theorems or solving abstract problems",
+        "Studying the human body and diagnosing and treating diseases",
+        "Training AI systems to learn from data",
+        "Studying the laws of motion, energy, light and the universe",
+        "Developing materials that are stronger, lighter, or cleaner for the environment",
+        "Working in a hospital or clinic with patients every day",
+        "Studying how drugs affect the body and developing new treatments",
+        "Designing machines, electrical circuits, or control systems",
+        "Building mathematical and statistical models to explain real-world data",
+        "Designing programs and applications and solving problems with code",
+        "Drawing plans and building 3D models",
+        "Designing physics experiments to test a theory",
+        "Studying how materials react and preparing new compounds",
+        "Managing an organization and organizing a team",
+        "Analyzing prices, markets, and the decisions of states and companies",
+        "Studying political systems and international relations",
+        "Teaching a subject, simplifying it for pupils and following their progress",
+        "Studying investment, banking, and securities",
+        "Designing buildings and architectural spaces"
+    ];
+
+    const workValuesData = [
+        "decide for myself how I do my work", "take on leadership responsibilities and advance", "work without close supervision",
+        "try new ideas and innovate", "be treated fairly and respectfully by my boss", "have enough time for my family and personal life",
+        "work in a comfortable environment with flexible place and time", "see a tangible result of what I do", "face hard problems that challenge my thinking",
+        "earn a high income", "work with friendly, cooperative colleagues", "keep learning new skills",
+        "work in a field with a big impact on society", "have my work appreciated by others", "be supported and trained by my employer",
+        "use the best of my abilities and skills", "have a stable and secure job", "help people directly",
+        "have a respected social standing", "have opportunities to work or study outside Egypt"
+    ];
+
+    const stylePairsData = [
+        { s1: "I prefer working with things, devices and tools", s2: "I prefer working with people (patients, students, clients)" },
+        { s1: "I prefer dealing with data, numbers and set procedures", s2: "I prefer dealing with ideas, theories and abstractions" },
+        { s1: "I prefer theoretical and analytical study", s2: "I prefer practical and applied study" },
+        { s1: "I prefer to work alone", s2: "I prefer to work in a team" },
+        { s1: "I prefer an environment with clear rules and steps", s2: "I prefer an open, ambiguous environment that allows innovation" },
+        { s1: "I prefer a stable, guaranteed income", s2: "I prefer a big opportunity with risk" },
+        { s1: "I prefer my work to be inside an office or lab", s2: "I prefer my work to be in the field and between sites" },
+        { s1: "I prefer a fixed routine", s2: "I prefer constant variety and change" }
+    ];
+
+    const styleStatementsData = [
+        "I make a plan before starting a big task.", "I forget my appointments or lose my tools and papers.", "I enjoy thinking about problems that take mental effort.",
+        "I finish my assignments on time without being reminded.", "I feel relieved when I avoid thinking about complicated matters.", "I leave many tasks unfinished.",
+        "I prefer complex tasks to simple ones.", "I review my work to make sure it has no mistakes.", "Thinking deeply about a new topic is enjoyable for me.",
+        "I prefer someone to tell me the answer rather than think about it for long.", "I keep going with a hard task even when I feel bored."
+    ];
+
+    const confidenceFieldsData = [
+        "Medicine and health care", "Pharmacy and life sciences", "Physics and astronomy",
+        "Chemistry and materials", "Mathematics and statistics", "Computing and AI",
+        "Engineering", "Architecture and design", "Economics and finance",
+        "Business and entrepreneurship", "Law and political science", "Languages, media and education"
+    ];
+
+    const postEvaluationData = [
+        "I now know more about what studying the options I am considering involves.", "I understand my interests, abilities and values more clearly.",
+        "I feel more confident in my ability to make a suitable decision.", "The result I saw was understandable.",
+        "I understood why the system suggested these paths.", "I trust that the recommendations suit me.",
+        "The results changed the order of my choices.", "I will discuss the result with my family or teacher."
+    ];
+
+    const postDifficultiesData = [
+        "I still do not know what studying these majors involves.", "I still do not know how to compare my options.",
+        "I feel my decision will be affected by other people's opinions more than by my own.", "I have contradictory information about the same major."
+    ];
+
+    window.addEventListener('DOMContentLoaded', () => {
+        renderUsersCounterCircle(true);
+
+        const actTbody = document.getElementById('activitiesTableBody');
+        activitiesData.forEach(act => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="text-center text-muted fw-bold">${act.id}</td>
+                <td>${act.text}</td>
+                <td class="text-center"><input type="radio" name="act_${act.id}" value="1"></td>
+                <td class="text-center"><input type="radio" name="act_${act.id}" value="2"></td>
+                <td class="text-center"><input type="radio" name="act_${act.id}" value="3"></td>
+                <td class="text-center"><input type="radio" name="act_${act.id}" value="4"></td>
+                <td class="text-center"><input type="radio" name="act_${act.id}" value="5"></td>
+            `;
+            actTbody.appendChild(tr);
+        });
+
+        const fldTbody = document.getElementById('fieldsTableBody');
+        fieldsData.forEach((fld, idx) => {
+            const id = idx + 1;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="text-center text-muted fw-bold">${id}</td><td>${fld}</td>
+                <td class="text-center"><input type="radio" name="fld_${id}" value="1"></td><td class="text-center"><input type="radio" name="fld_${id}" value="2"></td>
+                <td class="text-center"><input type="radio" name="fld_${id}" value="3"></td><td class="text-center"><input type="radio" name="fld_${id}" value="4"></td>
+                <td class="text-center"><input type="radio" name="fld_${id}" value="5"></td>
+            `;
+            fldTbody.appendChild(tr);
+        });
+
+        const wvTbody = document.getElementById('workValuesTableBody');
+        workValuesData.forEach((val, idx) => {
+            const id = idx + 1;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="text-center text-muted fw-bold">${id}</td><td>${val}</td>
+                <td class="text-center"><input type="radio" name="wv_${id}" value="1"></td><td class="text-center"><input type="radio" name="wv_${id}" value="2"></td>
+                <td class="text-center"><input type="radio" name="wv_${id}" value="3"></td><td class="text-center"><input type="radio" name="wv_${id}" value="4"></td>
+                <td class="text-center"><input type="radio" name="wv_${id}" value="5"></td>
+            `;
+            wvTbody.appendChild(tr);
+        });
+
+        const spTbody = document.getElementById('stylePairsTableBody');
+        stylePairsData.forEach((pair, idx) => {
+            const id = idx + 1;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="text-center text-muted fw-bold">${id}</td><td class="text-start">${pair.s1}</td>
+                <td class="text-center"><input type="radio" name="sp_${id}" value="1"></td><td class="text-center"><input type="radio" name="sp_${id}" value="2"></td>
+                <td class="text-center"><input type="radio" name="sp_${id}" value="3"></td><td class="text-center"><input type="radio" name="sp_${id}" value="4"></td>
+                <td class="text-center"><input type="radio" name="sp_${id}" value="5"></td><td class="text-center"><input type="radio" name="sp_${id}" value="6"></td>
+                <td class="text-center"><input type="radio" name="sp_${id}" value="7"></td><td class="text-start">${pair.s2}</td>
+            `;
+            spTbody.appendChild(tr);
+        });
+
+        const stTbody = document.getElementById('styleStatementsTableBody');
+        styleStatementsData.forEach((stmt, idx) => {
+            const id = idx + 1;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="text-center text-muted fw-bold">${id}</td><td class="text-start">${stmt}</td>
+                <td class="text-center"><input type="radio" name="st_${id}" value="1"></td><td class="text-center"><input type="radio" name="st_${id}" value="2"></td>
+                <td class="text-center"><input type="radio" name="st_${id}" value="3"></td><td class="text-center"><input type="radio" name="st_${id}" value="4"></td>
+                <td class="text-center"><input type="radio" name="st_${id}" value="5"></td>
+            `;
+            stTbody.appendChild(tr);
+        });
+
+        const confContainer = document.getElementById('fieldConfidenceContainer');
+        confidenceFieldsData.forEach((fName, idx) => {
+            const div = document.createElement('div');
+            div.className = 'col-md-6 d-flex align-items-center mb-1';
+            div.innerHTML = `<span class="flex-grow-1 fw-semibold small">${fName}</span><input type="number" name="conf_fld_${idx+1}" class="line-input text-center ms-2 me-1 fw-bold text-primary" style="width: 70px;" placeholder="0-100"> / 100`;
+            confContainer.appendChild(div);
+        });
+
+        const postEvalTbody = document.getElementById('postEvaluationTableBody');
+        postEvaluationData.forEach((stmt, idx) => {
+            const id = idx + 1;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="text-center text-muted fw-bold">${id}</td><td class="text-start">${stmt}</td>
+                <td class="text-center"><input type="radio" name="p8_eval_${id}" value="1"></td><td class="text-center"><input type="radio" name="p8_eval_${id}" value="2"></td>
+                <td class="text-center"><input type="radio" name="p8_eval_${id}" value="3"></td><td class="text-center"><input type="radio" name="p8_eval_${id}" value="4"></td>
+                <td class="text-center"><input type="radio" name="p8_eval_${id}" value="5"></td>
+            `;
+            postEvalTbody.appendChild(tr);
+        });
+
+        const postDiffTbody = document.getElementById('postDifficultiesTableBody');
+        postDifficultiesData.forEach((stmt, idx) => {
+            const id = idx + 1;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="text-center text-muted fw-bold">${id}</td><td class="text-start">${stmt}</td>
+                <td class="text-center"><input type="radio" name="p8_diff_${id}" value="1"></td><td class="text-center"><input type="radio" name="p8_diff_${id}" value="2"></td>
+                <td class="text-center"><input type="radio" name="p8_diff_${id}" value="3"></td><td class="text-center"><input type="radio" name="p8_diff_${id}" value="4"></td>
+                <td class="text-center"><input type="radio" name="p8_diff_${id}" value="5"></td>
+            `;
+            postDiffTbody.appendChild(tr);
+        });
+
+        initT2Tangram();
+        initT3RobotGrid();
+        initT8Canvas();
+        initT7Studio();
+        setAppLanguage('en');
+    });
+
+    // ================= SIMULATORS (T1 - T8) =================
+    let t1Level = 1, t1TargetAngle = 240;
+    function setT1DialLvl(lvl) {
+        t1Level = lvl;
+        t1TargetAngle = lvl === 1 ? 240 : (lvl === 2 ? 120 : 300);
+        document.getElementById('t1-target-val').innerText = `${t1TargetAngle}°`;
+        const rad = (t1TargetAngle - 90) * Math.PI / 180;
+        document.getElementById('t1-target-line').setAttribute('x2', 100 + 75 * Math.cos(rad));
+        document.getElementById('t1-target-line').setAttribute('y2', 100 + 75 * Math.sin(rad));
+    }
+    function updateT1Dial(angle) {
+        document.getElementById('t1-angle-val').innerText = `${angle}°`;
+        let outputAngle = t1Level === 2 ? (angle * 0.5) : angle;
+        document.getElementById('t1-current-val').innerText = `${Math.round(outputAngle)}°`;
+        const rad = (outputAngle - 90) * Math.PI / 180;
+        document.getElementById('t1-pointer-line').setAttribute('x2', 100 + 75 * Math.cos(rad));
+        document.getElementById('t1-pointer-line').setAttribute('y2', 100 + 75 * Math.sin(rad));
+    }
+    function verifyT1Dial() {
+        const cur = parseInt(document.getElementById('t1-current-val').innerText);
+        if (Math.abs(cur - t1TargetAngle) <= 8) showModal('Calibration Success', 'Mechanism calibrated accurately to target angle.');
+        else showModal('Calibration Offset', 'Adjust the slider to align the orange pointer with the green target.');
+    }
+
+    const tangramPieces = [
+        { id: 'p1', name: 'Large Triangle 1', color: '#ef4444', path: 'M 0 0 L 120 0 L 60 60 Z', x: 40, y: 50, rot: 0 },
+        { id: 'p2', name: 'Large Triangle 2', color: '#3b82f6', path: 'M 0 0 L 120 0 L 60 60 Z', x: 180, y: 50, rot: 90 },
+        { id: 'p3', name: 'Medium Triangle', color: '#10b981', path: 'M 0 0 L 85 0 L 0 85 Z', x: 50, y: 150, rot: 45 },
+        { id: 'p4', name: 'Small Triangle 1', color: '#f59e0b', path: 'M 0 0 L 60 0 L 30 30 Z', x: 160, y: 160, rot: 0 },
+        { id: 'p5', name: 'Small Triangle 2', color: '#8b5cf6', path: 'M 0 0 L 60 0 L 30 30 Z', x: 240, y: 160, rot: 180 },
+        { id: 'p6', name: 'Square', color: '#ec4899', path: 'M 0 0 L 42 42 L 0 84 L -42 42 Z', x: 60, y: 260, rot: 0 },
+        { id: 'p7', name: 'Parallelogram', color: '#06b6d4', path: 'M 0 0 L 60 0 L 90 30 L 30 30 Z', x: 170, y: 260, rot: 0 }
+    ];
+    let selectedT2Id = null, t2MovesCount = 0;
+    function initT2Tangram() {
+        const group = document.getElementById('t2-pieces-group');
+        if (!group) return;
+        group.innerHTML = '';
+        tangramPieces.forEach(piece => {
+            const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            g.setAttribute("id", `t2-g-${piece.id}`);
+            g.setAttribute("class", "shape-piece");
+            g.setAttribute("transform", `translate(${piece.x}, ${piece.y}) rotate(${piece.rot})`);
+            g.onclick = (e) => { e.stopPropagation(); selectT2Piece(piece.id); };
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", piece.path);
+            path.setAttribute("fill", piece.color);
+            path.setAttribute("stroke", "#ffffff");
+            path.setAttribute("stroke-width", "2");
+            g.appendChild(path);
+            group.appendChild(g);
+            makeT2Draggable(g, piece);
+        });
+    }
+    function selectT2Piece(id) {
+        selectedT2Id = id;
+        document.querySelectorAll('.shape-piece').forEach(el => el.classList.remove('selected'));
+        const g = document.getElementById(`t2-g-${id}`);
+        if (g) g.classList.add('selected');
+        const p = tangramPieces.find(item => item.id === id);
+        document.getElementById('t2-selected-piece').innerText = p ? p.name : 'None';
+    }
+    function rotateT2(deg) {
+        if (!selectedT2Id) return;
+        const p = tangramPieces.find(item => item.id === selectedT2Id);
+        if (p) {
+            p.rot = (p.rot + deg) % 360;
+            document.getElementById(`t2-g-${p.id}`).setAttribute("transform", `translate(${p.x}, ${p.y}) rotate(${p.rot})`);
+            document.getElementById('t2-moves').innerText = ++t2MovesCount;
+        }
+    }
+    function makeT2Draggable(el, p) {
+        let dragging = false, sx, sy;
+        el.addEventListener('pointerdown', (e) => { dragging = true; sx = e.clientX; sy = e.clientY; el.setPointerCapture(e.pointerId); });
+        el.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            p.x += (e.clientX - sx); p.y += (e.clientY - sy); sx = e.clientX; sy = e.clientY;
+            el.setAttribute("transform", `translate(${p.x}, ${p.y}) rotate(${p.rot})`);
+        });
+        el.addEventListener('pointerup', (e) => {
+            if (dragging) { dragging = false; el.releasePointerCapture(e.pointerId); document.getElementById('t2-moves').innerText = ++t2MovesCount; }
+        });
+    }
+    function resetT2() { t2MovesCount = 0; document.getElementById('t2-moves').innerText = 0; initT2Tangram(); }
+    function verifyT2() { showModal('Tangram Verification', 'Tangram geometric configuration recorded.'); }
+
+    let t3Cmds = [], t3RobotPos = { x: 0, y: 0, dir: 0 }, t3IsRunning = false;
+    function initT3RobotGrid() {
+        const grid = document.getElementById('t3-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        for (let r = 0; r < 5; r++) {
+            for (let c = 0; c < 5; c++) {
+                const cell = document.createElement('div');
+                cell.className = 'bg-dark border border-secondary rounded d-flex align-items-center justify-content-center';
+                cell.style.width = '45px'; cell.style.height = '45px';
+                cell.id = `t3-c-${c}-${r}`;
+                if (c === 4 && r === 0) cell.innerHTML = '<i class="bi bi-bullseye text-success fs-5"></i>';
+                grid.appendChild(cell);
+            }
+        }
+        renderT3Robot();
+    }
+    function renderT3Robot() {
+        document.querySelectorAll('.t3-bot').forEach(el => el.remove());
+        const cell = document.getElementById(`t3-c-${t3RobotPos.x}-${t3RobotPos.y}`);
+        if (cell) {
+            const bot = document.createElement('div');
+            bot.className = 't3-bot text-info fs-4';
+            bot.style.transform = `rotate(${t3RobotPos.dir * 90}deg)`;
+            bot.innerHTML = '<i class="bi bi-robot"></i>';
+            cell.appendChild(bot);
+        }
+    }
+    function addT3Cmd(cmd) {
+        t3Cmds.push(cmd);
+        const q = document.getElementById('t3-queue');
+        q.innerHTML = t3Cmds.map((c, i) => `<div>${i+1}. ${c}</div>`).join('');
+    }
+    function runT3Robot() {
+        if (t3IsRunning || t3Cmds.length === 0) return;
+        t3IsRunning = true; t3RobotPos = { x: 0, y: 0, dir: 0 }; renderT3Robot();
+        let idx = 0;
+        const interval = setInterval(() => {
+            if (idx >= t3Cmds.length) {
+                clearInterval(interval); t3IsRunning = false;
+                showModal(t3RobotPos.x === 4 && t3RobotPos.y === 0 ? 'Puzzle Solved' : 'Run Completed', 'Robot program finished execution.');
+                return;
+            }
+            const cmd = t3Cmds[idx++];
+            if (cmd === 'FORWARD') {
+                t3RobotPos.x = Math.max(0, Math.min(4, t3RobotPos.x + [1, 0, -1, 0][t3RobotPos.dir]));
+                t3RobotPos.y = Math.max(0, Math.min(4, t3RobotPos.y + [0, 1, 0, -1][t3RobotPos.dir]));
+            } else if (cmd === 'TURN_RIGHT') t3RobotPos.dir = (t3RobotPos.dir + 1) % 4;
+            else if (cmd === 'TURN_LEFT') t3RobotPos.dir = (t3RobotPos.dir + 3) % 4;
+            renderT3Robot();
+        }, 350);
+    }
+    function resetT3Robot() {
+        t3IsRunning = false; t3Cmds = []; t3RobotPos = { x: 0, y: 0, dir: 0 };
+        document.getElementById('t3-queue').innerHTML = '<span class="text-secondary d-block text-center py-3">// Command Queue...</span>';
+        initT3RobotGrid();
+    }
+
+    let t4Round = 1, t4Balance = 1000;
+    function runT4Round() {
+        const price = parseFloat(document.getElementById('t4-price-input').value) || 25;
+        const qty = parseInt(document.getElementById('t4-qty-input').value) || 100;
+        const demand = Math.max(10, Math.round(180 - (price * 4.5)));
+        const sold = Math.min(qty, demand);
+        const profit = (sold * price) - (qty * 10);
+        t4Balance += profit;
+        document.getElementById('t4-demand-val').innerText = demand;
+        document.getElementById('t4-sold-val').innerText = sold;
+        document.getElementById('t4-profit-val').innerText = `$${profit}`;
+        document.getElementById('t4-cum-profit').innerText = `$${t4Balance}`;
+        t4Round = Math.min(6, t4Round + 1);
+        document.getElementById('t4-round-num').innerText = t4Round;
+    }
+
+    let isT5Recording = false, mediaRecorder = null, audioChunks = [];
+    async function toggleT5MicRecording() {
+        const btn = document.getElementById('t5-record-btn');
+        if (!isT5Recording) {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                mediaRecorder.onstop = () => {
+                    const player = document.getElementById('t5-audio-preview');
+                    player.src = URL.createObjectURL(new Blob(audioChunks, { type: 'audio/mp3' }));
+                    player.classList.remove('d-none');
+                };
+                mediaRecorder.start(); isT5Recording = true;
+                btn.className = "btn btn-dark fw-bold px-4";
+                btn.innerHTML = '<i class="bi bi-stop-circle me-1"></i> Stop Recording';
+            } catch (e) { showModal("Microphone Unavailable", "Please use the text box below to type your explanation."); }
+        } else {
+            if (mediaRecorder) mediaRecorder.stop();
+            isT5Recording = false; btn.className = "btn btn-danger fw-bold px-4";
+            btn.innerHTML = '<i class="bi bi-record-circle me-1"></i> Record Audio';
+        }
+    }
+
+    let t6Budget = 100;
+    const t6Data = {
+        history: "Patient has 2-hour onset retrosternal chest pressure radiating to jaw.",
+        vitals: "BP: 140/90 mmHg | HR: 96 bpm | SpO2: 97%",
+        ecg: "CRITICAL: ST-segment elevation in lead V2-V4 (Anterior STEMI)."
+    };
+    function revealT6Info(key, cost) {
+        if (t6Budget < cost) return showModal("Budget Limit", "Insufficient diagnostic budget.");
+        t6Budget -= cost;
+        document.getElementById('t6-budget-val').innerText = `$${t6Budget} Remaining`;
+        document.getElementById(`t6-b-${key}`).disabled = true;
+        document.getElementById('t6-revealed-log').innerHTML += `<div class="mb-1 text-warning">• <strong>${key.toUpperCase()}:</strong> ${t6Data[key]}</div>`;
+    }
+    function submitT6Diagnosis() { showModal('Diagnostic Decision', 'Clinical diagnostic decision recorded.'); }
+
+    const t7Components = [
+        { id: 'bunk', name: 'Folding Study Desk Unit', area: 4, cost: 250, light: 0 },
+        { id: 'skylight', name: 'Solar Skylight & Vent', area: 1, cost: 180, light: 2 },
+        { id: 'partition', name: 'Storage Partition Wall', area: 2, cost: 120, light: 0 },
+        { id: 'window', name: 'Window Unit', area: 2, cost: 150, light: 2 },
+        { id: 'kitchen', name: 'Water & Utility Station', area: 5, cost: 400, light: 0 }
+    ];
+    let t7Inventory = {};
+    function initT7Studio() {
+        const pal = document.getElementById('t7-component-palette');
+        if (!pal) return;
+        pal.innerHTML = t7Components.map(item => `
+            <button type="button" class="btn btn-sm btn-outline-secondary text-start text-white d-flex justify-content-between align-items-center py-2" onclick="addT7Component('${item.id}')">
+                <span><strong>${item.name}</strong> ($${item.cost} | ${item.area}m² | +${item.light} Light)</span>
+                <span class="badge bg-primary">+ Add</span>
+            </button>
+        `).join('');
+        updateT7Dashboard();
+    }
+    function addT7Component(id) { t7Inventory[id] = (t7Inventory[id] || 0) + 1; updateT7Dashboard(); }
+    function updateT7Dashboard() {
+        let cost = 0, area = 0, light = 0;
+        Object.entries(t7Inventory).forEach(([id, count]) => {
+            const c = t7Components.find(x => x.id === id);
+            if (c) { cost += c.cost * count; area += c.area * count; light += c.light * count; }
+        });
+        document.getElementById('t7-val-budget').innerText = `$${cost}`;
+        document.getElementById('t7-val-area').innerText = `${area} m²`;
+        document.getElementById('t7-val-light').innerText = `${light}`;
+        document.getElementById('t7-bar-budget').style.width = `${Math.min(100, (cost / 1500) * 100)}%`;
+        document.getElementById('t7-bar-area').style.width = `${Math.min(100, (area / 30) * 100)}%`;
+        document.getElementById('t7-bar-light').style.width = `${Math.min(100, (light / 4) * 100)}%`;
+        const ok = cost <= 1500 && area <= 30 && light >= 4;
+        const badge = document.getElementById('t7-status-badge');
+        badge.className = ok ? "badge bg-success mt-1" : "badge bg-warning text-dark mt-1";
+        badge.innerText = ok ? "Constraints Met" : "Adjust Design";
+        const keys = Object.keys(t7Inventory);
+        document.getElementById('t7-inventory-list').innerHTML = keys.length === 0
+            ? '<div class="text-secondary text-center py-4">// Click components to add...</div>'
+            : keys.map(id => {
+                const c = t7Components.find(x => x.id === id);
+                return `<div class="bg-black p-2 rounded mb-1 border border-secondary">${c.name} × ${t7Inventory[id]}</div>`;
+            }).join('');
+    }
+    function submitT7DesignChallenge() { showModal('Design Recorded', 'Spatial design metrics recorded for your profile.'); }
+
+    let t8IsRunning = false, t8Timer = null, t8AnimFrame = null, t8IsPressingForce = false, t8ForceLevel = 0, t8TotalFrames = 0, t8InTargetFrames = 0, t8Scores = { att1: { p1: null } };
+    function initT8Canvas() {
+        const pad = document.getElementById('t8-force-pad');
+        if (pad) {
+            pad.onmousedown = (e) => { e.preventDefault(); t8IsPressingForce = true; };
+            pad.onmouseup = pad.onmouseleave = () => { t8IsPressingForce = false; };
+            pad.ontouchstart = (e) => { e.preventDefault(); t8IsPressingForce = true; };
+            pad.ontouchend = () => { t8IsPressingForce = false; };
+        }
+        const canvas = document.getElementById('steady-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#64748b'; ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText("Click 'Start 10s Test' and hold the Force Pad inside the green zone", canvas.width / 2, canvas.height / 2);
+        }
+    }
+    function startT8Test() {
+        if (t8IsRunning) return;
+        t8IsRunning = true; t8TotalFrames = 0; t8InTargetFrames = 0; t8ForceLevel = 0;
+        const start = Date.now();
+        t8Timer = setInterval(() => {
+            const rem = Math.max(0, 10 - (Date.now() - start) / 1000);
+            document.getElementById('t8-hud-timer').innerText = `${rem.toFixed(1)}s`;
+            if (rem <= 0) {
+                clearInterval(t8Timer); cancelAnimationFrame(t8AnimFrame); t8IsRunning = false;
+                const acc = t8TotalFrames > 0 ? Math.round((t8InTargetFrames / t8TotalFrames) * 100) : 50;
+                t8Scores.att1.p1 = acc;
+                showModal('Steady Hand Completed', `Precision Score: <strong>${acc}%</strong>`);
+            }
+        }, 100);
+        const loop = () => {
+            if (!t8IsRunning) return;
+            t8TotalFrames++;
+            t8ForceLevel = t8IsPressingForce ? Math.min(100, t8ForceLevel + 2.8) : Math.max(0, t8ForceLevel - 3.2);
+            const canvas = document.getElementById('steady-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const minY = canvas.height * 0.2, maxY = canvas.height * 0.4;
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.25)'; ctx.fillRect(40, minY, canvas.width - 80, maxY - minY);
+            const curY = canvas.height * (1 - t8ForceLevel / 100);
+            const inside = t8ForceLevel >= 60 && t8ForceLevel <= 80;
+            if (inside) t8InTargetFrames++;
+            ctx.fillStyle = inside ? '#10b981' : '#f59e0b'; ctx.fillRect(80, curY, canvas.width - 160, 10);
+            const acc = Math.round((t8InTargetFrames / t8TotalFrames) * 100);
+            document.getElementById('t8-hud-acc').innerText = `${acc}%`;
+            const badge = document.getElementById('t8-hud-status');
+            badge.className = inside ? "badge bg-success mt-1" : "badge bg-warning text-dark mt-1";
+            badge.innerText = inside ? "In Target Zone" : "Adjust Force";
+            t8AnimFrame = requestAnimationFrame(loop);
+        };
+        loop();
+    }
+
+    // ================= 100% CLIENT-SIDE EVALUATION ENGINE (NO SERVER / NO DATABASE) =================
+    const COGNITIVE_KEYS = {
+        q1:'B', q2:'A', q3:'C', q4:'C', q5:'D', q6:'D', q7:'B', q8:'A', q9:'C', q10:'B',
+        v1:'C', v2:'A', v3:'D', v4:'B', v5:'D', v6:'A', v7:'C', v8:'B', v9:'C', v10:'D',
+        l1:'D', l2:'A', l3:'B', l4:'C', l5:'B', l6:'D', l7:'C', l8:'A', l9:'B', l10:'B'
+    };
+
+    const MAJOR_PATHWAYS = [
+        {
+            major: 'Computer Science & Artificial Intelligence',
+            majorAr: 'علوم الحاسب والذكاء الاصطناعي',
+            riasec: ['i', 'r', 'c'],
+            reasonEn: 'Strong investigative problem-solving, algorithmic thinking, and quantitative aptitude.',
+            reasonAr: 'توافق قوي بين ميولك التحليلية والبرمجية وقدراتك الكمية والمنطقية.',
+            onetCareers: [
+                { code: '15-2051.00', title: 'Data Scientists', onet_url: 'https://www.onetonline.org/link/summary/15-2051.00', bright_outlook: true },
+                { code: '15-1252.00', title: 'Software Developers', onet_url: 'https://www.onetonline.org/link/summary/15-1252.00', bright_outlook: true }
+            ]
+        },
+        {
+            major: 'Engineering & Robotics Systems',
+            majorAr: 'الهندسة وأنظمة الروبوتات',
+            riasec: ['r', 'i'],
+            reasonEn: 'High realistic technical affinity paired with applied physics, spatial design, and precision.',
+            reasonAr: 'تفوق في الميول التطبيقية والهندسية والتعامل مع الأجهزة والأنظمة الميكانيكية.',
+            onetCareers: [
+                { code: '17-2141.00', title: 'Mechanical Engineers', onet_url: 'https://www.onetonline.org/link/summary/17-2141.00', bright_outlook: false },
+                { code: '17-2071.00', title: 'Electrical Engineers', onet_url: 'https://www.onetonline.org/link/summary/17-2071.00', bright_outlook: true }
+            ]
+        },
+        {
+            major: 'Medicine, Pharmacy & Healthcare Sciences',
+            majorAr: 'الطب البشري والصيدلة والعلوم الصحية',
+            riasec: ['i', 's'],
+            reasonEn: 'Combination of life-science curiosity, diagnostic reasoning, and helping others directly.',
+            reasonAr: 'مزيج متميز من الاهتمام بالعلوم الطبية والتشخيص والرغبة في خدمة المرضى.',
+            onetCareers: [
+                { code: '29-1215.00', title: 'Family Medicine Physicians', onet_url: 'https://www.onetonline.org/link/summary/29-1215.00', bright_outlook: true },
+                { code: '29-1051.00', title: 'Pharmacists', onet_url: 'https://www.onetonline.org/link/summary/29-1051.00', bright_outlook: false }
+            ]
+        },
+        {
+            major: 'Economics, Finance & Business Administration',
+            majorAr: 'الاقتصاد والتمويل وإدارة الأعمال',
+            riasec: ['e', 'c'],
+            reasonEn: 'Leadership initiative, strategic decision-making, and structured financial organization.',
+            reasonAr: 'مهارات قيادية وتنظيمية واضحة مع اهتمام بالأسواق والاستثمار وإدارة المشاريع.',
+            onetCareers: [
+                { code: '13-2051.00', title: 'Financial & Investment Analysts', onet_url: 'https://www.onetonline.org/link/summary/13-2051.00', bright_outlook: true },
+                { code: '11-2021.00', title: 'Marketing Managers', onet_url: 'https://www.onetonline.org/link/summary/11-2021.00', bright_outlook: true }
+            ]
+        },
+        {
+            major: 'Architecture, Media & Applied Arts',
+            majorAr: 'العمارة والإعلام والفنون التطبيقية',
+            riasec: ['a', 'r', 'e'],
+            reasonEn: 'Creative visual expression blended with spatial planning and communication.',
+            reasonAr: 'قدرة إبداعية وبصرية واضحة مع شغف بالتصميم المعماري والفني والإعلامي.',
+            onetCareers: [
+                { code: '17-1011.00', title: 'Architects', onet_url: 'https://www.onetonline.org/link/summary/17-1011.00', bright_outlook: false },
+                { code: '27-1024.00', title: 'Graphic Designers', onet_url: 'https://www.onetonline.org/link/summary/27-1024.00', bright_outlook: false }
+            ]
+        },
+        {
+            major: 'Law, Political Science & Education',
+            majorAr: 'الحقوق والعلوم السياسية والتربية',
+            riasec: ['s', 'e', 'a'],
+            reasonEn: 'Strong verbal reasoning, persuasive argumentation, and social leadership.',
+            reasonAr: 'تفوق في المهارات اللغوية والإقناع والعمل الاجتماعي والقيادي.',
+            onetCareers: [
+                { code: '23-1011.00', title: 'Lawyers', onet_url: 'https://www.onetonline.org/link/summary/23-1011.00', bright_outlook: false },
+                { code: '25-2031.00', title: 'Secondary School Teachers', onet_url: 'https://www.onetonline.org/link/summary/25-2031.00', bright_outlook: false }
+            ]
+        }
+    ];
+
+    function runMLAssessment() {
+        const isAr = window.APP_LANG === 'ar';
+
+        // 1. Validate Student Metadata & Minimum Required Questions
+        const studentNameCheck = document.getElementById('student_code_input')?.value.trim();
+        const gradeCheck = document.getElementById('grade_select')?.value;
+        const activitiesAnswered = document.querySelectorAll('#activitiesTableBody input[type="radio"]:checked').length;
+        const fieldsAnswered = document.querySelectorAll('#fieldsTableBody input[type="radio"]:checked').length;
+        const cogAnswered = document.querySelectorAll('#p6 input[type="radio"]:checked').length;
+
+        if (!studentNameCheck || !gradeCheck) {
+            showModal(
+                isAr ? 'بيانات ناقصة' : 'Missing Information',
+                isAr
+                    ? 'يرجى إدخال الاسم أو الكود واختيار الصف الدراسي في أعلى الصفحة أولاً.'
+                    : 'Please enter your Name/Code and select your Grade at the top of the page first.'
+            );
+            return;
+        }
+
+        if (activitiesAnswered < 15 || fieldsAnswered < 5 || cogAnswered < 10) {
+            showModal(
+                isAr ? 'الاختبار غير مكتمل' : 'Incomplete Assessment',
+                isAr
+                    ? `يرجى الإجابة على المزيد من الأسئلة للحصول على نتيجة دقيقة:<br>• الأنشطة (الجزء 2): أجبت على <strong>${activitiesAnswered}</strong> من 15 على الأقل<br>• المجالات (الجزء 2): أجبت على <strong>${fieldsAnswered}</strong> من 5 على الأقل<br>• اختبارات القدرات (الجزء 6): أجبت على <strong>${cogAnswered}</strong> من 10 على الأقل`
+                    : `Please answer more questions for an accurate recommendation:<br>• Activities (Part 2): <strong>${activitiesAnswered}</strong> / 15 minimum<br>• Fields (Part 2): <strong>${fieldsAnswered}</strong> / 5 minimum<br>• Cognitive Tests (Part 6): <strong>${cogAnswered}</strong> / 10 minimum`
+            );
+            return;
+        }
+
+        document.getElementById('cert-student-name').innerText = studentNameCheck;
+        const certDateEl = document.getElementById('cert-date');
+        if (certDateEl) {
+            certDateEl.innerText = new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-US', {
+                month: 'long', day: 'numeric', year: 'numeric'
+            });
+        }
+
+        document.getElementById('capstoneForm').style.display = 'none';
+        document.getElementById('mainTabs').style.display = 'none';
+        document.getElementById('resultsView').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // 2. Compute RIASEC Profile directly in Browser
+        const buckets = { r: [], i: [], a: [], s: [], e: [], c: [] };
+        const classifyTextToRiasec = (text) => {
+            const t = text.toLowerCase();
+            const letters = new Set();
+            if (/assembl|furniture|outdoor|farm|engine|bicycle|maintaining|car|tools|workshop|drill|saw|robot|mechanical|construction|bridges|roads|machines|electrical|circuits|control systems|3d models/.test(t)) letters.add('r');
+            if (/fault|error|program|complex problem|scientific|experiment|astronomy|geology|chemistry|organs|cells|analyz|data|pattern|math|theorem|lab|molecular|biology|human body|diagnos|ai systems|laws of motion|physics|materials|compounds|statistical|code/.test(t)) letters.add('i');
+            if (/art|exhibition|visual|game|cartoon|photo|video|edit|decor|facade|story|article|poem|music|singing|acting|theater|journalis|media|drawing|architect/.test(t)) letters.add('a');
+            if (/caring|children|elderly|sick|training|explaining|lesson|classmates|hospital|clinic|patients|drugs|treatments|teaching|pupils|counsel|help/.test(t)) letters.add('s');
+            if (/leading|campaign|initiative|influential|business|selling|negotiat|price|agreement|debat|contest|risk|profit|managing|team|launching|marketing|legal|defending|markets|political|international/.test(t)) letters.add('e');
+            if (/template|schedule|appointment|spreadsheet|organiz|records|updating|statistical|investment|banking|securities|accounting|precise/.test(t)) letters.add('c');
+            return letters.size > 0 ? [...letters] : ['i'];
+        };
+
+        document.querySelectorAll('#activitiesTableBody tr, #fieldsTableBody tr').forEach((row) => {
+            const desc = row.children[1]?.innerText || '';
+            if (/to show that you are reading/i.test(desc)) return;
+            const checked = row.querySelector('input[type="radio"]:checked');
+            if (!checked) return;
+            const val = Number(checked.value);
+            if (!Number.isNaN(val)) classifyTextToRiasec(desc).forEach((letter) => buckets[letter].push(val));
+        });
+
+        const riasec = {};
+        ['r', 'i', 'a', 's', 'e', 'c'].forEach((letter) => {
+            const arr = buckets[letter];
+            riasec[letter] = arr.length > 0 ? Number((arr.reduce((sum, n) => sum + n, 0) / arr.length).toFixed(2)) : 3.0;
+        });
+
+        const riasecCode = Object.entries(riasec).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k.toUpperCase()).join('');
+
+        // 3. Score Cognitive Ability Tests (30 Qs)
+        let quantScore = 0, verbalScore = 0, logicScore = 0;
+        Object.entries(COGNITIVE_KEYS).forEach(([qName, correctAns]) => {
+            const selected = document.querySelector(`#capstoneForm input[name="${qName}"]:checked`)?.value?.toUpperCase();
+            if (selected === correctAns) {
+                if (qName.startsWith('q')) quantScore++;
+                else if (qName.startsWith('v')) verbalScore++;
+                else if (qName.startsWith('l')) logicScore++;
+            }
+        });
+        const totalCog = quantScore + verbalScore + logicScore;
+
+        // 4. Rank Top 3 Majors & O*NET Pathways
+        const recs = MAJOR_PATHWAYS.map(m => {
+            const riasecAvg = m.riasec.reduce((sum, l) => sum + (riasec[l] || 3), 0) / m.riasec.length;
+            const cogWeight = (totalCog / 30) * 16;
+            const confidence = Math.min(98.5, Number(((riasecAvg / 5) * 79 + cogWeight).toFixed(1)));
+            return { ...m, confidence };
+        }).sort((a, b) => b.confidence - a.confidence).slice(0, 3);
+
+        const topRec = recs[0];
+        const report = document.getElementById('reportOutput');
+
+        const rankedCardsHtml = recs.map((rec, idx) => {
+            const displayMajor = (isAr && rec.majorAr) ? `${rec.majorAr}<br><small class="text-muted">${rec.major}</small>` : rec.major;
+            const reasonText = isAr ? rec.reasonAr : rec.reasonEn;
+            const onetLinks = (rec.onetCareers || []).map((job) => `
+                <li class="mb-1">
+                    <a href="${job.onet_url}" target="_blank" rel="noopener" class="fw-semibold text-decoration-none">${job.title}</a>
+                    <span class="text-muted small">(${job.code})</span>
+                    ${job.bright_outlook ? `<span class="badge bg-warning text-dark ms-1">${isAr ? 'مستقبل واعد' : 'Bright Outlook'}</span>` : ''}
+                </li>
+            `).join('');
+
+            return `
+                <div class="col-md-4">
+                    <div class="border rounded-3 p-3 h-100 ${idx === 0 ? 'border-primary bg-primary bg-opacity-10' : 'bg-white'}">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge ${idx === 0 ? 'bg-primary' : 'bg-secondary'}">#${idx + 1}</span>
+                            <span class="fw-bold text-primary">${rec.confidence}%</span>
+                        </div>
+                        <h6 class="fw-bold mb-2">${displayMajor}</h6>
+                        <p class="small text-secondary mb-2">${reasonText}</p>
+                        <small class="text-muted d-block fw-semibold mb-1">${isAr ? 'الوظائف المرتبطة في O*NET:' : 'Matched O*NET Occupations:'}</small>
+                        <ul class="small ps-3 mb-0">${onetLinks}</ul>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        report.innerHTML = `
+            <div class="row g-3 mb-3 text-center">
+                <div class="col-md-3"><div class="bg-light p-3 rounded-3 border"><small class="text-muted d-block fw-bold">${isAr ? 'نسبة التوافق' : 'Overall Fit'}</small><span class="fs-3 fw-bold text-primary">${topRec.confidence}%</span></div></div>
+                <div class="col-md-3"><div class="bg-light p-3 rounded-3 border"><small class="text-muted d-block fw-bold">${isAr ? 'القدرات المعرفية' : 'Cognitive Score'}</small><span class="fs-3 fw-bold text-success">${totalCog} / 30</span><small class="text-muted d-block">M:${quantScore} | V:${verbalScore} | L:${logicScore}</small></div></div>
+                <div class="col-md-3"><div class="bg-light p-3 rounded-3 border"><small class="text-muted d-block fw-bold">${isAr ? 'كود الميول RIASEC' : 'RIASEC Code'}</small><span class="fs-3 fw-bold text-primary">${riasecCode}</span></div></div>
+                <div class="col-md-3"><div class="bg-light p-3 rounded-3 border"><small class="text-muted d-block fw-bold">${isAr ? 'التخصص الأنسب' : 'Top Major Match'}</small><span class="fs-6 fw-bold text-primary">${(isAr && topRec.majorAr) ? topRec.majorAr : topRec.major}</span></div></div>
+            </div>
+            <h5 class="fw-bold mt-4 mb-3">${isAr ? 'أفضل 3 تخصصات جامعية ومسارات مهنية (O*NET)' : 'Top 3 Recommended Majors & O*NET Career Pathways'}</h5>
+            <div class="row g-3">${rankedCardsHtml}</div>
+        `;
+    }
+</script>
+
+<!-- O*NET Attribution Footer -->
+<footer style="margin: 2.5rem auto 1.5rem; max-width: 900px; padding: 1rem; text-align: center; font-size: 0.85rem; color: #64748b; border-top: 1px solid #e2e8f0;">
+  This application incorporates information from
+  <a href="https://services.onetcenter.org/" target="_blank" rel="noopener" style="color: #2563eb; text-decoration: underline;">O*NET Web Services</a>
+  by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA).
+  O*NET&reg; is a trademark of USDOL/ETA.
+</footer>
+</body>
+</html>
