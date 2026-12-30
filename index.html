@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -14,22 +14,131 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
+        /* ================= LUXURIOUS 60-30-10 COLOR PALETTE =================
+           Light Mode:
+           - 60% Primary Surface: Warm Alabaster & Silk Ivory (#f8f7f4 / #ffffff)
+           - 30% Secondary Brand: Deep Royal Sapphire (#0f172a / #1e293b)
+           - 10% Luxury Accent: Burnished Champagne Gold (#c59b27 / #d4af37)
+
+           Dark Mode:
+           - 60% Primary Surface: Midnight Obsidian (#0b0f19 / #131926)
+           - 30% Secondary Brand: Rich Slate Navy (#1c2536 / #263147)
+           - 10% Luxury Accent: Luminous Champagne Gold (#e5c158 / #d4af37)
+        ==================================================================== */
         :root {
-            --primary-navy: #1e3a8a;
-            --accent-indigo: #4f46e5;
-            --bg-surface: #f1f5f9;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #475569;
+            /* 60% Primary Background & Surfaces */
+            --bg-primary: #f7f6f2;
+            --bg-primary-gradient: linear-gradient(135deg, #f7f6f2 0%, #efede6 50%, #f4f2ec 100%);
+            --surface-card: #ffffff;
+            --surface-subtle: #f2f0ea;
+            --border-subtle: #e2dfd5;
+
+            /* 30% Secondary Brand & Typography */
+            --brand-secondary: #131c31;
+            --brand-secondary-mid: #1e2b4a;
+            --brand-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #273654 100%);
+            --text-main: #131c31;
+            --text-muted: #525d73;
+            --text-on-brand: #f8f7f4;
+
+            /* 10% Luxury Accent (Champagne Gold) */
+            --accent-gold: #c59b27;
+            --accent-gold-hover: #b0881d;
+            --accent-gold-soft: rgba(197, 155, 39, 0.14);
+            --accent-gold-border: rgba(197, 155, 39, 0.45);
+            --shadow-luxury: 0 20px 50px rgba(15, 23, 42, 0.10);
+            --shadow-card: 0 4px 18px rgba(15, 23, 42, 0.04);
         }
+
+        [data-theme="dark"] {
+            /* 60% Primary Background & Surfaces */
+            --bg-primary: #0b0f19;
+            --bg-primary-gradient: linear-gradient(135deg, #090d16 0%, #0e1422 50%, #121a2b 100%);
+            --surface-card: #131b2e;
+            --surface-subtle: #19233c;
+            --border-subtle: #283552;
+
+            /* 30% Secondary Brand & Typography */
+            --brand-secondary: #1e293b;
+            --brand-secondary-mid: #28364f;
+            --brand-gradient: linear-gradient(135deg, #162038 0%, #1e2c4a 60%, #26385c 100%);
+            --text-main: #f3f1eb;
+            --text-muted: #9aa5bd;
+            --text-on-brand: #f8f7f4;
+
+            /* 10% Luxury Accent (Champagne Gold) */
+            --accent-gold: #e2be53;
+            --accent-gold-hover: #f0cf6b;
+            --accent-gold-soft: rgba(226, 190, 83, 0.15);
+            --accent-gold-border: rgba(226, 190, 83, 0.45);
+            --shadow-luxury: 0 24px 55px rgba(0, 0, 0, 0.55);
+            --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.30);
+        }
+
         body {
-            background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 45%, #f1f5f9 100%);
+            background: var(--bg-primary-gradient);
             font-family: 'Inter', 'Cairo', sans-serif;
             color: var(--text-main);
             min-height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
         }
         html[lang="ar"] body {
             font-family: 'Cairo', 'Inter', sans-serif;
+        }
+
+        /* Luxury Accent Buttons & Badges */
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #b88d1e 100%);
+            color: #0f172a !important;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #e2be53 0%, #c59b27 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(197, 155, 39, 0.35);
+        }
+        .btn-brand {
+            background: var(--brand-gradient);
+            color: #ffffff !important;
+            border: 1px solid var(--accent-gold-border);
+        }
+        .btn-brand:hover {
+            opacity: 0.94;
+            color: var(--accent-gold) !important;
+        }
+        .text-gold { color: var(--accent-gold) !important; }
+        .badge-gold {
+            background: var(--accent-gold-soft);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold-border);
+        }
+
+        /* Theme & Language Controls */
+        .control-pill-group {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 4px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+        .control-pill-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 5px 13px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: transparent;
+            color: #f8f7f4;
+        }
+        .control-pill-btn.active {
+            background: var(--accent-gold);
+            color: #0f172a;
         }
 
         /* ================= LANDING PAGE BEFORE ASSESSMENT ================= */
@@ -41,29 +150,35 @@
             padding: 24px 16px;
         }
         .landing-card {
-            background: #ffffff;
+            background: var(--surface-card);
             border-radius: 24px;
-            box-shadow: 0 20px 50px rgba(30, 58, 138, 0.14);
-            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-luxury);
+            border: 1px solid var(--border-subtle);
             max-width: 980px;
             width: 100%;
             overflow: hidden;
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
         .landing-hero-top {
-            background: linear-gradient(125deg, #1e3a8a 0%, #3730a3 55%, #4f46e5 100%);
-            color: #ffffff;
+            background: var(--brand-gradient);
+            color: var(--text-on-brand);
             padding: 42px 38px;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+        .landing-body-bottom {
+            background: var(--surface-card);
+            color: var(--text-main);
         }
         .counter-circle-outer {
             width: 205px;
             height: 205px;
             border-radius: 50%;
-            background: conic-gradient(#10b981 0% 85%, rgba(255,255,255,0.2) 85% 100%);
+            background: conic-gradient(var(--accent-gold) 0% 85%, rgba(255,255,255,0.16) 85% 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto;
-            box-shadow: 0 14px 32px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 14px 34px rgba(197, 155, 39, 0.28);
             animation: pulseRing 3s infinite ease-in-out;
         }
         @keyframes pulseRing {
@@ -74,105 +189,128 @@
             width: 176px;
             height: 176px;
             border-radius: 50%;
-            background: #ffffff;
-            color: #1e3a8a;
+            background: var(--surface-card);
+            color: var(--text-main);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             padding: 14px;
+            border: 1px solid var(--accent-gold-border);
         }
         .counter-number {
             font-size: 2.75rem;
             font-weight: 800;
             line-height: 1;
-            color: #1e3a8a;
+            color: var(--accent-gold);
         }
         .feature-pill {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 18px;
             height: 100%;
-            transition: transform 0.2s, border-color 0.2s;
+            transition: transform 0.2s, border-color 0.2s, background 0.3s;
         }
         .feature-pill:hover {
             transform: translateY(-3px);
-            border-color: #818cf8;
+            border-color: var(--accent-gold);
         }
 
         /* ================= MAIN ASSESSMENT STYLES ================= */
         .hero-banner {
-            background: linear-gradient(120deg, #1e3a8a 0%, #3730a3 60%, #4f46e5 100%);
-            color: #ffffff;
+            background: var(--brand-gradient);
+            color: var(--text-on-brand);
             border-radius: 16px;
-            padding: 28px 32px;
-            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.25);
+            padding: 26px 30px;
+            box-shadow: var(--shadow-luxury);
+            border-bottom: 2px solid var(--accent-gold);
             margin-bottom: 24px;
         }
         .test-header-title {
             font-weight: 800;
-            font-size: 1.95rem;
+            font-size: 1.9rem;
             letter-spacing: -0.4px;
             margin: 0;
         }
         .instruction-box {
-            background-color: #eff6ff;
-            border: 1px solid #bfdbfe;
+            background-color: var(--surface-subtle);
+            border: 1px solid var(--accent-gold-border);
+            border-left: 4px solid var(--accent-gold);
             border-radius: 10px;
             padding: 12px 16px;
-            color: #1e40af;
+            color: var(--text-main);
             font-size: 0.9rem;
             line-height: 1.6;
         }
         .card-custom {
-            background: var(--card-bg);
+            background: var(--surface-card);
             border-radius: 16px;
             padding: 28px;
             margin-bottom: 22px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
         .part-header-banner {
-            background: linear-gradient(90deg, #1e3a8a, #3730a3);
-            color: white;
+            background: var(--brand-gradient);
+            color: var(--text-on-brand);
             font-weight: 700;
             padding: 12px 20px;
             border-radius: 10px;
             font-size: 1.1rem;
+            border-left: 4px solid var(--accent-gold);
         }
         .section-title {
             font-weight: 700;
-            color: var(--primary-navy);
+            color: var(--text-main);
             font-size: 1.08rem;
             margin-top: 22px;
             margin-bottom: 12px;
             padding-bottom: 6px;
-            border-bottom: 2px solid #e2e8f0;
+            border-bottom: 2px solid var(--border-subtle);
         }
         .q-title {
             font-weight: 600;
-            color: #0f172a;
+            color: var(--text-main);
             margin-top: 18px;
             margin-bottom: 10px;
             font-size: 0.96rem;
         }
         .line-input {
             border: none;
-            border-bottom: 1.5px solid #94a3b8;
+            border-bottom: 1.5px solid var(--text-muted);
             border-radius: 0;
             padding: 3px 6px;
             background: transparent;
+            color: var(--text-main);
             outline: none;
             transition: border-color 0.2s;
         }
         .line-input:focus {
-            border-bottom-color: var(--accent-indigo);
+            border-bottom-color: var(--accent-gold);
         }
+
+        /* Form Inputs Dark/Light Adaptation */
+        .form-control, .form-select, .input-group-text {
+            background-color: var(--surface-subtle);
+            color: var(--text-main);
+            border-color: var(--border-subtle);
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: var(--surface-card);
+            color: var(--text-main);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 0.2rem var(--accent-gold-soft);
+        }
+        .text-muted, .text-secondary {
+            color: var(--text-muted) !important;
+        }
+
         /* Top Stepper Pills */
         .nav-pills .nav-link {
-            color: #475569;
+            color: var(--text-muted);
             font-weight: 600;
             border-radius: 10px;
             padding: 9px 14px;
@@ -181,35 +319,70 @@
             white-space: nowrap;
         }
         .nav-pills .nav-link:hover {
-            background-color: #eef2ff;
-            color: var(--accent-indigo);
+            background-color: var(--accent-gold-soft);
+            color: var(--text-main);
         }
         .nav-pills .nav-link.active {
-            background: linear-gradient(135deg, #1e3a8a, #4f46e5);
-            color: #ffffff;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+            background: var(--brand-gradient);
+            color: var(--accent-gold) !important;
+            border: 1px solid var(--accent-gold-border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
         }
+        .nav-tabs .nav-link {
+            color: var(--text-muted);
+        }
+        .nav-tabs .nav-link.active {
+            background-color: var(--surface-subtle);
+            color: var(--accent-gold);
+            border-color: var(--border-subtle) var(--border-subtle) transparent;
+            font-weight: 700;
+        }
+
         /* 11-Point Scale Grid */
         .scale-11-grid {
             display: grid;
             grid-template-columns: repeat(11, 1fr);
             text-align: center;
             gap: 4px;
-            background: #f8fafc;
+            background: var(--surface-subtle);
             padding: 12px;
             border-radius: 10px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border-subtle);
         }
         .scale-11-grid label {
             font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
         }
+
         /* Matrix Tables */
-        .matrix-table { font-size: 0.9rem; }
-        .matrix-table th { background-color: #f8fafc; text-align: center; font-weight: 700; color: #1e293b; }
-        .matrix-table td { vertical-align: middle; }
-        .matrix-table input[type="radio"] { cursor: pointer; width: 17px; height: 17px; accent-color: var(--accent-indigo); }
+        .matrix-table {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            border-color: var(--border-subtle);
+        }
+        .matrix-table th {
+            background-color: var(--surface-subtle) !important;
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-main) !important;
+            border-color: var(--border-subtle);
+        }
+        .matrix-table td {
+            vertical-align: middle;
+            background-color: var(--surface-card) !important;
+            color: var(--text-main) !important;
+            border-color: var(--border-subtle);
+        }
+        .matrix-table tr:hover td {
+            background-color: var(--surface-subtle) !important;
+        }
+        .matrix-table input[type="radio"], input[type="radio"], input[type="checkbox"] {
+            cursor: pointer;
+            accent-color: var(--accent-gold);
+        }
+        .matrix-table input[type="radio"] { width: 17px; height: 17px; }
+
         /* Options Grid */
         .options-grid { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; gap: 10px; margin-bottom: 16px; }
         @media (max-width: 768px) { .options-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -219,16 +392,18 @@
             gap: 8px;
             cursor: pointer;
             font-size: 0.92rem;
-            background: #f8fafc;
+            background: var(--surface-subtle);
+            color: var(--text-main);
             padding: 10px 14px;
             border-radius: 10px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border-subtle);
             transition: all 0.15s;
         }
         .options-grid label:hover {
-            background: #eef2ff;
-            border-color: #a5b4fc;
+            background: var(--accent-gold-soft);
+            border-color: var(--accent-gold);
         }
+
         /* Interactive Simulation Cards */
         .kiosk-sim-card {
             background: #0f172a;
@@ -236,58 +411,57 @@
             border-radius: 14px;
             padding: 22px;
             margin-bottom: 16px;
-            border: 1px solid #334155;
+            border: 1px solid var(--accent-gold-border);
         }
         .shape-piece { cursor: grab; transition: stroke 0.15s, filter 0.15s; }
         .shape-piece:active { cursor: grabbing; }
-        .shape-piece.selected { filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.9)); }
-        .game-canvas { background-color: #0f172a; border-radius: 10px; display: block; margin: 0 auto; touch-action: none; width: 100%; }
+        .shape-piece.selected { filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.9)); }
+        .game-canvas { background-color: #0b0f19; border-radius: 10px; display: block; margin: 0 auto; touch-action: none; width: 100%; }
+
         /* Fixed Bottom Navigation Bar */
         .bottom-stepper-bar {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            border-top: 1px solid #e2e8f0;
+            background: var(--surface-card);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-subtle);
             padding: 12px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
         }
+
         /* Certificate Print Styling */
         .certificate-frame {
-            border: 8px double #1e3a8a;
-            background: #fffdf9;
+            border: 8px double var(--accent-gold);
+            background: var(--surface-subtle);
+            color: var(--text-main);
             padding: 32px;
             border-radius: 14px;
             text-align: center;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            box-shadow: var(--shadow-card);
         }
-        .lang-pill-group {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 4px;
-            border-radius: 999px;
-            display: inline-flex;
-            gap: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
+
+        /* Modal Theme Support */
+        .modal-content {
+            background-color: var(--surface-card);
+            color: var(--text-main);
+            border: 1px solid var(--accent-gold-border);
         }
-        .lang-pill-btn {
-            border: none;
-            border-radius: 999px;
-            padding: 5px 14px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
+        .modal-header {
+            background: var(--brand-gradient) !important;
+            color: #ffffff !important;
+            border-bottom: 1px solid var(--accent-gold);
         }
+
         @media print {
-            .nav-pills, .bottom-stepper-bar, .no-print, .btn, form, .lang-pill-group { display: none !important; }
+            .nav-pills, .bottom-stepper-bar, .no-print, .btn, form, .control-pill-group { display: none !important; }
             #resultsView { display: block !important; }
-            .certificate-frame { border: 4px double #000; box-shadow: none; }
+            .certificate-frame { border: 4px double #000; box-shadow: none; background: #fff !important; color: #000 !important; }
         }
     </style>
 </head>
@@ -298,12 +472,22 @@
     <div class="landing-card">
         <div class="landing-hero-top">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-                <span class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold">
+                <span class="badge badge-gold px-3 py-2 rounded-pill fw-bold">
                     <i class="bi bi-shield-check me-1"></i> Zero-Storage Client-Side Suite
                 </span>
-                <div class="lang-pill-group" role="group" aria-label="Landing Language Switcher">
-                    <button type="button" class="lang-pill-btn" id="btnLandEn" onclick="setAppLanguage('en')">English</button>
-                    <button type="button" class="lang-pill-btn" id="btnLandAr" onclick="setAppLanguage('ar')">العربية</button>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <div class="control-pill-group" role="group" aria-label="Theme Switcher">
+                        <button type="button" class="control-pill-btn active" id="btnLandLight" onclick="setAppTheme('light')" title="Light Mode">
+                            <i class="bi bi-sun-fill"></i>
+                        </button>
+                        <button type="button" class="control-pill-btn" id="btnLandDark" onclick="setAppTheme('dark')" title="Dark Mode">
+                            <i class="bi bi-moon-stars-fill"></i>
+                        </button>
+                    </div>
+                    <div class="control-pill-group" role="group" aria-label="Landing Language Switcher">
+                        <button type="button" class="control-pill-btn active" id="btnLandEn" onclick="setAppLanguage('en')">English</button>
+                        <button type="button" class="control-pill-btn" id="btnLandAr" onclick="setAppLanguage('ar')">العربية</button>
+                    </div>
                 </div>
             </div>
 
@@ -313,24 +497,24 @@
                         Discover Your Ideal University Major & Future Career
                     </h1>
                     <p class="opacity-90 mb-4" style="font-size: 1.05rem; line-height: 1.7;">
-                        Complete an interactive 8-part scientific exploration suite combining <strong>RIASEC Interests</strong>, <strong>Cognitive Ability Tests</strong>, <strong>Hands-On Simulators (T1–T8)</strong>, and <strong>O*NET Occupational Standards</strong> — running 100% locally in your browser with zero data stored.
+                        Complete an interactive 8-part scientific exploration suite combining <strong>RIASEC Interests</strong>, <strong>Cognitive Ability Tests</strong>, <strong>Hands-On Simulators (T1–T8)</strong>, and <strong>O*NET Occupational Standards</strong> — running 100% locally in your browser with zero personal data stored.
                     </p>
                     <div class="d-flex flex-wrap align-items-center gap-3">
-                        <button type="button" class="btn btn-warning btn-lg fw-bold px-4 py-3 text-dark shadow" onclick="enterAssessmentSuite()">
+                        <button type="button" class="btn btn-gold btn-lg px-4 py-3 shadow" onclick="enterAssessmentSuite()">
                             <i class="bi bi-rocket-takeoff-fill me-2"></i>Start Assessment Now
                         </button>
                         <span class="d-inline-flex align-items-center text-white small opacity-90">
-                            <i class="bi bi-wifi-off me-2 fs-5"></i> Works Online & Offline
+                            <i class="bi bi-globe2 text-gold me-2 fs-5"></i> Live Global Counter & Offline Ready
                         </span>
                     </div>
                 </div>
 
-                <!-- CIRCULAR USER COUNTER (STARTS AT 400, ONLINE & OFFLINE) -->
+                <!-- CIRCULAR GLOBAL USER COUNTER (STARTS AT 400, SYNCED ACROSS ALL DEVICES) -->
                 <div class="col-lg-5 text-center">
                     <div class="counter-circle-outer">
                         <div class="counter-circle-inner">
-                            <span class="badge bg-success-subtle text-success mb-1 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
-                                <i class="bi bi-people-fill me-1"></i>Online & Offline
+                            <span class="badge badge-gold mb-1 px-2 py-1 rounded-pill" style="font-size: 0.72rem;" id="counterSyncStatus">
+                                <i class="bi bi-broadcast me-1"></i>Global Live
                             </span>
                             <div class="counter-number" id="usersCounterDisplay">400</div>
                             <small class="text-muted fw-bold mt-1" style="font-size: 0.78rem;">Total Users Tried</small>
@@ -340,32 +524,32 @@
             </div>
         </div>
 
-        <div class="p-4 p-md-5 bg-white">
+        <div class="p-4 p-md-5 landing-body-bottom">
             <div class="row g-3 mb-4">
                 <div class="col-md-4">
                     <div class="feature-pill">
-                        <div class="text-primary fs-3 mb-2"><i class="bi bi-compass"></i></div>
+                        <div class="text-gold fs-3 mb-2"><i class="bi bi-compass"></i></div>
                         <h6 class="fw-bold">RIASEC & Work Values</h6>
                         <p class="text-muted small mb-0">62 activities, 24 academic fields, and 20 core work values mapped to your personality profile.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="feature-pill">
-                        <div class="text-success fs-3 mb-2"><i class="bi bi-cpu"></i></div>
+                        <div class="text-gold fs-3 mb-2"><i class="bi bi-cpu"></i></div>
                         <h6 class="fw-bold">Cognitive & Practical Tasks</h6>
                         <p class="text-muted small mb-0">30 quantitative, verbal, and logical items plus 8 interactive hands-on simulators (T1–T8).</p>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="feature-pill">
-                        <div class="fs-3 mb-2" style="color:#4f46e5;"><i class="bi bi-award"></i></div>
+                        <div class="text-gold fs-3 mb-2"><i class="bi bi-award"></i></div>
                         <h6 class="fw-bold">Instant O*NET Report</h6>
                         <p class="text-muted small mb-0">Immediate printable major recommendations and certificate — zero personal data ever leaves your device.</p>
                     </div>
                 </div>
             </div>
             <div class="text-center text-muted small">
-                <i class="bi bi-lock-fill text-success me-1"></i> No database or server storage is used. All responses are evaluated directly in your browser and cleared upon exit.
+                <i class="bi bi-lock-fill text-gold me-1"></i> No database or personal server storage is used. All responses are evaluated directly in your browser and cleared upon exit.
             </div>
         </div>
     </div>
@@ -381,15 +565,23 @@
                 <h1 class="test-header-title"><i class="bi bi-compass-fill me-2"></i>Major & Career Exploration Suite</h1>
                 <p class="mb-0 opacity-75 small mt-1">AI-Powered Academic Major Alignment & O*NET Career Discovery</p>
             </div>
-            <div class="d-flex align-items-center gap-3 flex-wrap">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
                 <button type="button" class="btn btn-sm btn-outline-light fw-semibold no-print" onclick="returnToLandingPage()">
-                    <i class="bi bi-house-door me-1"></i>Home (<span id="miniCounterBadge">400</span>)
+                    <i class="bi bi-house-door me-1"></i>Home (<span id="miniCounterBadge" class="text-gold fw-bold">400</span>)
                 </button>
-                <div class="lang-pill-group no-print" role="group" aria-label="Language Switcher">
-                    <button type="button" class="lang-pill-btn" id="btnLangEn" onclick="setAppLanguage('en')">English</button>
-                    <button type="button" class="lang-pill-btn" id="btnLangAr" onclick="setAppLanguage('ar')">العربية</button>
+                <div class="control-pill-group no-print" role="group" aria-label="Theme Switcher">
+                    <button type="button" class="control-pill-btn active" id="btnAppLight" onclick="setAppTheme('light')" title="Light Mode">
+                        <i class="bi bi-sun-fill"></i>
+                    </button>
+                    <button type="button" class="control-pill-btn" id="btnAppDark" onclick="setAppTheme('dark')" title="Dark Mode">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </button>
                 </div>
-                <span class="badge bg-white text-primary fs-6 px-3 py-2 rounded-pill fw-bold" id="global-progress-badge">Part 1 of 8</span>
+                <div class="control-pill-group no-print" role="group" aria-label="Language Switcher">
+                    <button type="button" class="control-pill-btn active" id="btnLangEn" onclick="setAppLanguage('en')">English</button>
+                    <button type="button" class="control-pill-btn" id="btnLangAr" onclick="setAppLanguage('ar')">العربية</button>
+                </div>
+                <span class="badge badge-gold fs-6 px-3 py-2 rounded-pill fw-bold" id="global-progress-badge">Part 1 of 8</span>
             </div>
         </div>
     </div>
@@ -399,13 +591,13 @@
         <div class="row g-3 mb-3 align-items-center">
             <div class="col-md-5">
                 <div class="input-group">
-                    <span class="input-group-text fw-semibold bg-light"><i class="bi bi-person me-1"></i> Name / code:</span>
+                    <span class="input-group-text fw-semibold"><i class="bi bi-person me-1"></i> Name / code:</span>
                     <input type="text" id="student_code_input" class="form-control" placeholder="Enter your name or code" required>
                 </div>
             </div>
             <div class="col-md-3">
                 <div class="input-group">
-                    <span class="input-group-text fw-semibold bg-light"><i class="bi bi-bookmark me-1"></i> Grade:</span>
+                    <span class="input-group-text fw-semibold"><i class="bi bi-bookmark me-1"></i> Grade:</span>
                     <select id="grade_select" class="form-select" required>
                         <option value="" disabled selected>-- Select Grade --</option>
                         <option value="Grade 10">Grade 10</option>
@@ -416,7 +608,7 @@
             </div>
             <div class="col-md-4">
                 <div class="input-group">
-                    <span class="input-group-text fw-semibold bg-light"><i class="bi bi-calendar-event me-1"></i> Date:</span>
+                    <span class="input-group-text fw-semibold"><i class="bi bi-calendar-event me-1"></i> Date:</span>
                     <input type="date" id="test_date_input" class="form-control" required>
                 </div>
             </div>
@@ -845,7 +1037,7 @@
             <!-- ================= PART 6: ABILITY TESTS ================= -->
             <div class="tab-pane fade" id="p6" role="tabpanel">
                 <div class="card-custom">
-                    <h5 class="text-primary fw-bold mb-3"><i class="bi bi-patch-check me-2"></i>Part 6 — Official Cognitive Ability Tests (30 Questions)</h5>
+                    <h5 class="text-gold fw-bold mb-3"><i class="bi bi-patch-check me-2"></i>Part 6 — Official Cognitive Ability Tests (30 Questions)</h5>
 
                     <ul class="nav nav-tabs" id="cognitiveSubTabs" role="tablist">
                         <li class="nav-item"><button class="nav-link active" id="sub-q-tab" data-bs-toggle="tab" data-bs-target="#sub-q" type="button">Quantitative (10 Qs)</button></li>
@@ -941,7 +1133,7 @@
                         Complete these short interactive simulations in your browser to evaluate your hands-on technical, spatial, analytical, and creative problem-solving skills.
                     </p>
 
-                    <ul class="nav nav-pills nav-fill mb-4 bg-light p-2 rounded border" id="kioskSubTabs">
+                    <ul class="nav nav-pills nav-fill mb-4 p-2 rounded border" style="background: var(--surface-subtle); border-color: var(--border-subtle) !important;" id="kioskSubTabs">
                         <li class="nav-item"><button type="button" class="nav-link active py-2" data-bs-toggle="pill" data-bs-target="#ktab-t1">T1: Tune Mechanism</button></li>
                         <li class="nav-item"><button type="button" class="nav-link py-2" data-bs-toggle="pill" data-bs-target="#ktab-t2">T2: Assemble Tangram</button></li>
                         <li class="nav-item"><button type="button" class="nav-link py-2" data-bs-toggle="pill" data-bs-target="#ktab-t3">T3: Algo & Debug</button></li>
@@ -1232,7 +1424,7 @@
                     <div class="section-title text-dark">4) Open Feedback</div>
                     <textarea class="form-control mb-4" name="p8_feedback" rows="3" placeholder="Write any thoughts or questions here..."></textarea>
 
-                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm mb-3 py-3"><i class="bi bi-stars me-2"></i>Generate AI & O*NET Career Recommendation Report</button>
+                    <button type="submit" class="btn btn-gold btn-lg w-100 fw-bold shadow-sm mb-3 py-3"><i class="bi bi-stars me-2"></i>Generate AI & O*NET Career Recommendation Report</button>
                 </div>
             </div>
 
@@ -1250,12 +1442,12 @@
             <div id="reportOutput" class="p-2"></div>
 
             <div class="certificate-frame mt-4" id="certificate-area">
-                <div class="text-uppercase text-primary fw-bold mb-2">Career Exploration Completion Certificate</div>
-                <h2 class="fw-bold mb-3" style="color: #1e3a8a;" id="cert-student-name">Student Name</h2>
+                <div class="text-uppercase text-gold fw-bold mb-2">Career Exploration Completion Certificate</div>
+                <h2 class="fw-bold mb-3" style="color: var(--text-main);" id="cert-student-name">Student Name</h2>
                 <p class="lead mb-4 fs-6">Has completed the 8-Part <strong>Major & Career Exploration Assessment</strong>, evaluated through RIASEC interest profiling, cognitive testing, and O*NET occupational standards.</p>
                 <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
                     <div class="text-start"><small class="text-muted d-block">Assessment Date</small><strong id="cert-date"></strong></div>
-                    <div class="text-center"><i class="bi bi-award-fill fs-2 text-primary"></i></div>
+                    <div class="text-center"><i class="bi bi-award-fill fs-2 text-gold"></i></div>
                     <div class="text-end"><small class="text-muted d-block">Platform</small><strong>AI & O*NET Career Suite</strong></div>
                 </div>
             </div>
@@ -1271,7 +1463,7 @@
     <div class="bottom-stepper-bar no-print">
         <button type="button" class="btn btn-outline-secondary fw-semibold" id="prevStepBtn" onclick="navigateStep(-1)" disabled><i class="bi bi-arrow-left me-1"></i> Previous Part</button>
         <span class="text-muted small fw-bold" id="stepIndicator">Part 1 of 8</span>
-        <button type="button" class="btn btn-primary fw-semibold px-4" id="nextStepBtn" onclick="navigateStep(1)">Next Part <i class="bi bi-arrow-right ms-1"></i></button>
+        <button type="button" class="btn btn-gold fw-semibold px-4" id="nextStepBtn" onclick="navigateStep(1)">Next Part <i class="bi bi-arrow-right ms-1"></i></button>
     </div>
 
 </div>
@@ -1294,30 +1486,105 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-    // ================= LANDING PAGE GATE & USER COUNTER (INITIAL = 400, ONLINE & OFFLINE) =================
-    const INITIAL_USERS_COUNT = 400;
-    const USER_COUNTER_STORAGE_KEY = 'career_suite_total_tries_offset';
+    // ================= LIGHT / DARK LUXURY THEME ENGINE (60-30-10) =================
+    const THEME_STORAGE_KEY = 'career_suite_luxury_theme';
 
-    function getTotalUsersCount() {
-        let extra = 0;
-        try {
-            extra = parseInt(localStorage.getItem(USER_COUNTER_STORAGE_KEY) || '0', 10) || 0;
-        } catch (e) {
-            extra = 0;
-        }
-        return INITIAL_USERS_COUNT + extra;
+    function setAppTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem(THEME_STORAGE_KEY, theme); } catch (e) {}
+
+        const pairs = [
+            ['btnLandLight', 'btnLandDark'],
+            ['btnAppLight', 'btnAppDark']
+        ];
+        pairs.forEach(([lightId, darkId]) => {
+            const lBtn = document.getElementById(lightId);
+            const dBtn = document.getElementById(darkId);
+            if (lBtn && dBtn) {
+                lBtn.classList.toggle('active', theme === 'light');
+                dBtn.classList.toggle('active', theme === 'dark');
+            }
+        });
     }
 
-    function incrementTotalUsersCount() {
+    (function initThemeEarly() {
+        let savedTheme = 'light';
         try {
-            const currentExtra = parseInt(localStorage.getItem(USER_COUNTER_STORAGE_KEY) || '0', 10) || 0;
-            localStorage.setItem(USER_COUNTER_STORAGE_KEY, String(currentExtra + 1));
+            savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
         } catch (e) {}
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+
+    // ================= GLOBAL CROSS-DEVICE USER COUNTER (STARTS AT 400 + ONLINE SYNC) =================
+    const INITIAL_USERS_COUNT = 400;
+    const USER_COUNTER_CACHE_KEY = 'career_suite_global_count_cache';
+    const COUNTER_API_BASE = 'https://api.counterapi.dev/v1/kerlossyousef11-major-suite/total-tries';
+
+    let currentGlobalCount = (() => {
+        try {
+            const cached = parseInt(localStorage.getItem(USER_COUNTER_CACHE_KEY) || '0', 10);
+            return cached >= INITIAL_USERS_COUNT ? cached : INITIAL_USERS_COUNT;
+        } catch (e) {
+            return INITIAL_USERS_COUNT;
+        }
+    })();
+
+    function saveCachedCount(val) {
+        if (typeof val === 'number' && !Number.isNaN(val) && val >= INITIAL_USERS_COUNT) {
+            currentGlobalCount = val;
+            try { localStorage.setItem(USER_COUNTER_CACHE_KEY, String(val)); } catch (e) {}
+        }
+    }
+
+    async function fetchGlobalUsersCount(animate = true) {
+        renderUsersCounterCircle(animate);
+        try {
+            const res = await fetch(`${COUNTER_API_BASE}`, { cache: 'no-store' });
+            if (res.ok) {
+                const data = await res.json();
+                const remoteCount = Number(data.count || 0);
+                // Ensure baseline starts at 400 across all devices
+                const syncedTotal = remoteCount < INITIAL_USERS_COUNT ? (INITIAL_USERS_COUNT + remoteCount) : remoteCount;
+                saveCachedCount(syncedTotal);
+                renderUsersCounterCircle(false);
+            }
+        } catch (e) {
+            // Offline fallback automatically uses cached/400 count
+        }
+    }
+
+    async function incrementTotalUsersCount() {
+        // Optimistic UI increment immediately
+        saveCachedCount(currentGlobalCount + 1);
         renderUsersCounterCircle(false);
+
+        try {
+            const res = await fetch(`${COUNTER_API_BASE}/up`, { cache: 'no-store' });
+            if (res.ok) {
+                const data = await res.json();
+                const remoteCount = Number(data.count || 0);
+                if (remoteCount < INITIAL_USERS_COUNT) {
+                    // Initialize remote counter to 401 so all other devices see 401+ immediately
+                    const targetInit = INITIAL_USERS_COUNT + remoteCount;
+                    const setRes = await fetch(`${COUNTER_API_BASE}/set?count=${targetInit}`, { cache: 'no-store' });
+                    if (setRes.ok) {
+                        const setData = await setRes.json();
+                        saveCachedCount(Number(setData.count || targetInit));
+                    } else {
+                        saveCachedCount(targetInit);
+                    }
+                } else {
+                    saveCachedCount(remoteCount);
+                }
+                renderUsersCounterCircle(false);
+            }
+        } catch (e) {
+            // Works seamlessly offline even if network is unreachable
+        }
     }
 
     function renderUsersCounterCircle(animate = true) {
-        const target = getTotalUsersCount();
+        const target = currentGlobalCount;
         const displayEl = document.getElementById('usersCounterDisplay');
         const miniBadge = document.getElementById('miniCounterBadge');
         if (miniBadge) miniBadge.innerText = target;
@@ -1350,7 +1617,7 @@
     function returnToLandingPage() {
         document.getElementById('assessmentMainWrapper').style.display = 'none';
         document.getElementById('landingPage').style.display = 'flex';
-        renderUsersCounterCircle(false);
+        fetchGlobalUsersCount(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1358,13 +1625,31 @@
     window.APP_LANG = 'en';
 
     const AR_TRANSLATIONS = [
+        // Landing Page & Header
+        ["Zero-Storage Client-Side Suite", "منصة تعمل محلياً بالكامل بدون تخزين بيانات"],
         ["Discover Your Ideal University Major & Future Career", "اكتشف تخصصك الجامعي المثالي ومسارك المهني المستقبلي"],
+        ["Complete an interactive 8-part scientific exploration suite combining", "أكمل رحلة استكشاف علمية تفاعلية مكونة من 8 أجزاء تجمع بين"],
+        ["RIASEC Interests", "الميول المهنية RIASEC"],
+        ["Cognitive Ability Tests", "اختبارات القدرات المعرفية"],
+        ["Hands-On Simulators (T1–T8)", "المحاكيات العملية التفاعلية (T1–T8)"],
+        ["O*NET Occupational Standards", "معايير المهن العالمية O*NET"],
+        ["— running 100% locally in your browser with zero personal data stored.", "— وتعمل بنسبة 100% داخل متصفحك دون تخزين أي بيانات شخصية."],
         ["Start Assessment Now", "ابدأ التقييم الآن"],
-        ["Works Online & Offline", "يعمل أونلاين وأوفلاين بدون إنترنت"],
-        ["Online & Offline", "أونلاين وأوفلاين"],
+        ["Live Global Counter & Offline Ready", "عدّاد عالمي مباشر ويعمل أوفلاين بدون إنترنت"],
+        ["Global Live", "مباشر عالمياً"],
         ["Total Users Tried", "إجمالي من جربوا التقييم"],
+        ["RIASEC & Work Values", "الميول المهنية RIASEC وقيم العمل"],
+        ["62 activities, 24 academic fields, and 20 core work values mapped to your personality profile.", "62 نشاطاً، و24 مجالاً أكاديمياً، و20 قيمة عمل أساسية لتحليل شخصيتك بدقة."],
+        ["Cognitive & Practical Tasks", "القدرات المعرفية والمهام العملية"],
+        ["30 quantitative, verbal, and logical items plus 8 interactive hands-on simulators (T1–T8).", "30 سؤالاً كمياً ولفظياً ومنطقياً بالإضافة إلى 8 محاكيات عملية تفاعلية (T1–T8)."],
+        ["Instant O*NET Report", "تقرير O*NET الفوري"],
+        ["Immediate printable major recommendations and certificate — zero personal data ever leaves your device.", "ترشيحات فورية للتخصصات الجامعية وشهادة قابلة للطباعة — دون مغادرة أي بيانات لجهازك."],
+        ["No database or personal server storage is used. All responses are evaluated directly in your browser and cleared upon exit.", "لا يتم استخدام أي قاعدة بيانات أو تخزين على الخوادم. يتم تقييم جميع الإجابات مباشرة في متصفحك ومسحها عند الخروج."],
         ["Major & Career Exploration Suite", "منصة استكشاف التخصصات الجامعية والمسارات المهنية"],
         ["AI-Powered Academic Major Alignment & O*NET Career Discovery", "تحديد التخصص الجامعي الأنسب باستخدام الذكاء الاصطناعي ومعايير O*NET"],
+        ["Home (", "الرئيسية ("],
+
+        // Top Student Metadata & Instructions
         ["Name / code:", "الاسم أو الكود:"],
         ["Grade:", "الصف:"],
         ["Date:", "التاريخ:"],
@@ -1374,6 +1659,8 @@
         ["Grade 12", "الصف الثالث الثانوي"],
         ["There are no right or wrong answers in Parts 1–5 and 7–8; answer in the way that truly describes you. Part 6 (ability tests) has correct answers with no penalty for guessing. Results are strictly for career guidance and nothing is stored on any server.", "لا توجد إجابات صحيحة أو خاطئة في الأجزاء 1–5 و 7–8؛ أجب بما يعبر عن شخصيتك الحقيقية. الجزء السادس (اختبارات القدرات) له إجابات محددة ولا يوجد خصم على التخمين. النتائج مخصصة للإرشاد الأكاديمي فقط ولا يتم تخزين أي بيانات على أي سيرفر."],
         ["Clear Form", "مسح الإجابات"],
+
+        // Navigation Tabs
         ["Part 1: About You", "الجزء 1: بياناتك"],
         ["Part 2: Activities", "الجزء 2: الأنشطة"],
         ["Part 3: Values", "الجزء 3: القيم"],
@@ -1382,6 +1669,11 @@
         ["Part 6: Ability", "الجزء 6: القدرات"],
         ["Part 7: Tasks", "الجزء 7: المهام"],
         ["Part 8: Results", "الجزء 8: النتائج"],
+        ["Session A", "الجلسة أ"],
+        ["Session C", "الجلسة ج"],
+        ["Final Step", "الخطوة النهائية"],
+
+        // Part 1
         ["Part 1 — About you and your decision", "الجزء الأول — بياناتك وقرارك الدراسي الحالي"],
         ["1) Consent", "1) الموافقة على المشاركة"],
         ["This activity is part of a research project to help students explore majors. There are no right or wrong answers, and the results will not be used for any grading or admission. No personal data is stored on any external server.", "هذا النشاط جزء من مشروع بحثي لمساعدة الطلاب على استكشاف التخصصات الجامعية. لا توجد إجابات صحيحة أو خاطئة، ولن تُستخدم النتائج في التقييم الدراسي أو القبول الجامعي، ولا يتم تخزين أي بيانات شخصية على أي سيرفر خارجي."],
@@ -1404,10 +1696,11 @@
         ["International", "دولي"],
         ["Private", "خاص"],
         ["3) Your decision right now", "3) قرارك الجامعي في الوقت الحالي"],
-        ["Q1. Choose up to three majors or faculties you are considering now (tick the boxes).", "س1. اختر حتى ثلاثة تخصصات أو كليات تفكر فيها حالياً:"],
+        ["Q1. Choose up to three majors or faculties you are considering now (tick the boxes).", "س1. اختر حتى ثلاثة تخصصات أو كليات تفكر فيها حالياً (ضع علامة في المربعات):"],
         ["Human Medicine", "الطب البشري"],
         ["Pharmacy", "الصيدلة"],
         ["Nursing", "التمريض"],
+        ["Engineering (branch:", "الهندسة (التخصص:"],
         ["Computer Science and AI", "علوم الحاسب والذكاء الاصطناعي"],
         ["Basic Sciences (physics, chemistry, biology, math, geology)", "العلوم الأساسية (فيزياء، كيمياء، أحياء، رياضيات، جيولوجيا)"],
         ["Economics and Political Science", "الاقتصاد والعلوم السياسية"],
@@ -1425,16 +1718,30 @@
         ["Media", "الإعلام"],
         ["Languages (Al-Alsun)", "الألسن واللغات"],
         ["Fine and Applied Arts", "الفنون الجميلة والتطبيقية"],
+        ["Other:", "أخرى:"],
         ["Q2. Distribute 100 points over your choices according to how likely you are to actually study each one (total = 100).", "س2. وزّع 100 نقطة على اختياراتك حسب احتمالية دراستك الفعلية لكل تخصص (المجموع = 100):"],
         ["Choice 1:", "الاختيار الأول:"],
         ["Choice 2:", "الاختيار الثاني:"],
         ["Choice 3:", "الاختيار الثالث:"],
+        ["Choice 1", "الاختيار الأول"],
+        ["Choice 2", "الاختيار الثاني"],
+        ["Choice 3", "الاختيار الثالث"],
+        ["Choice", "الاختيار"],
         ["Points:", "النقاط:"],
         ["Total Points:", "مجموع النقاط:"],
         ["Q3. How clear is your decision now? (0 = not clear at all ... 10 = completely clear)", "س3. ما مدى وضوح قرارك الجامعي الآن؟ (0 = غير واضح إطلاقاً ... 10 = واضح تماماً)"],
         ["How confident are you that your first choice is suitable? (0 to 100):", "ما مدى ثقتك بأن اختيارك الأول مناسب لك؟ (من 0 إلى 100):"],
+        ["Q4. For each choice: how well do you know what its study involves and the work that follows? (1 = I know nothing ... 5 = I know it well)", "س4. لكل اختيار: ما مدى معرفتك بطبيعة الدراسة فيه ومجالات العمل بعد التخرج؟ (1 = لا أعرف شيئاً ... 5 = أعرفه جيداً)"],
+        ["Q5. Distribute 100 points over the sources of influence on your decision (total = 100).", "س5. وزّع 100 نقطة على مصادر التأثير في قرارك الجامعي (المجموع = 100):"],
+        ["Me", "أنا بنفسي"],
+        ["Family", "الأسرة"],
+        ["Teachers", "المعلمون"],
+        ["Friends", "الأصدقاء"],
+        ["High-school total", "مجموع الثانوية العامة"],
+        ["Expected income", "الدخل المتوقع"],
         ["4) Family and your decision", "4) الأسرة وقرارك الدراسي"],
         ["1 = strongly disagree · 2 = disagree · 3 = neutral · 4 = agree · 5 = strongly agree", "1 = أعارض بشدة · 2 = أعارض · 3 = محايد · 4 = أوافق · 5 = أوافق بشدة"],
+        ["Statement", "العبارة"],
         ["1. My family prefers a particular major for me.", "1. تفضل عائلتي تخصصاً جامعياً معيناً لي."],
         ["2. I feel that choosing something other than what my family wants would cause a major conflict.", "2. أشعر أن اختيار تخصص غير الذي تريده عائلتي قد يسبب خلافاً كبيراً."],
         ["3. I prefer my parents to decide for me because they know better than I do.", "3. أفضل أن يختار والداي التخصص لي لأنهما أدرى بمصلحتي."],
@@ -1450,22 +1757,429 @@
         ["A small business project", "مشروع تجاري صغير"],
         ["Drawing or design", "الرسم أو التصميم"],
         ["Repair and electrical workshops", "ورش الصيانة والكهرباء"],
+
+        // Part 2: Activities & Fields
         ["Part 2 — Activities and fields", "الجزء الثاني — الأنشطة والمجالات الدراسية"],
+        ["Imagine you have the chance to try each of the following activities. Rate how much you would like it, regardless of how good you are at it, the income it brings, or what your family thinks of it.", "تخيل أن لديك الفرصة لتجربة كل نشاط من الأنشطة التالية. قيّم مدى حبك للقيام به، بغض النظر عن مدى مهارتك فيه أو الدخل الذي يحققه أو رأي عائلتك."],
+        ["1 = I strongly dislike it · 2 = I dislike it · 3 = neutral · 4 = I like it · 5 = I strongly like it", "1 = أكرهه بشدة · 2 = أكرهه · 3 = محايد · 4 = أحبه · 5 = أحبه بشدة"],
         ["A) Activities (62 Items)", "أ) الأنشطة (62 نشاطاً)"],
+        ["Activity Description", "وصف النشاط"],
         ["B) Fields of study (24 Fields)", "ب) مجالات الدراسة والعمل (24 مجالاً)"],
+        ["How much would you like to study, and then work in...", "ما مدى رغبتك في دراسة ثم العمل في مجال..."],
+        ["Field of Study", "مجال الدراسة"],
+
+        // All 62 Activities
+        ["Leading a student-union election campaign or an initiative", "قيادة حملة انتخابية لاتحاد الطلاب أو مبادرة طلابية"],
+        ["Building professional relationships with influential people", "بناء علاقات مهنية مع أشخاص مؤثرين"],
+        ["Assembling a piece of furniture or a model from separate parts", "تجميع قطعة أثاث أو مجسم من أجزاء منفصلة"],
+        ["Curating an art exhibition or a visual display", "تنظيم معرض فني أو عرض بصري"],
+        ["Writing reports in a set template", "كتابة تقارير وفق قالب ونموذج محدد"],
+        ["Working outdoors (farming, field projects)", "العمل في الهواء الطلق (الزراعة، المشاريع الميدانية)"],
+        ["Caring for children, the elderly, or the sick", "رعاية الأطفال أو كبار السن أو المرضى"],
+        ["Starting a small business and selling a product", "بدء مشروع تجاري صغير وبيع منتج"],
+        ["Training a group in a new skill", "تدريب مجموعة على مهارة جديدة"],
+        ["Taking apart an engine or a bicycle to understand how its parts work", "فك محرك أو دراجة لفهم كيفية عمل أجزائها"],
+        ["Negotiating a price or an agreement", "التفاوض على سعر أو اتفاقية"],
+        ["Designing a game or cartoon characters", "تصميم لعبة إلكترونية أو شخصيات كرتونية"],
+        ["Taking photos or videos and editing them", "التقاط الصور أو الفيديو وعمل المونتاج لها"],
+        ["Tracing the cause of a fault or an error systematically", "تتبع سبب عطل أو خطأ بطريقة منهجية"],
+        ["Following a precise schedule and appointments", "الالتزام بجدول زمني ومواعيد دقيقة"],
+        ["Designing the decor of a room or the facade of a building", "تصميم ديكور غرفة أو واجهة مبنى"],
+        ["Maintaining a car or household tools", "صيانة سيارة أو أدوات منزلية"],
+        ["Competing in debates or contests", "المنافسة في المناظرات أو المسابقات"],
+        ["Writing a program that solves a complex problem", "كتابة برنامج حاسوبي يحل مشكلة معقدة"],
+        ["Writing a story, an article, or a poem", "كتابة قصة أو مقال أو قصيدة"],
+        ["To show that you are reading the items, choose option 2 for this item.", "للتأكد من قراءتك للبنود بعناية، اختر رقم 2 لهذا البند."],
+        ["Running a scientific experiment and recording the results precisely", "إجراء تجربة علمية وتسجيل نتائجها بدقة"],
+        ["Using workshop tools and machines (such as a drill and a saw)", "استخدام أدوات وماكينات الورش (مثل المثقاب والمنشار)"],
+        ["Using spreadsheet software to organize information", "استخدام برامج الجداول الحسابية (Excel) لتنظيم المعلومات"],
+        ["Studying astronomy, geology, or chemistry", "دراسة علم الفلك أو الجيولوجيا أو الكيمياء"],
+        ["Composing music, or playing or singing", "تأليف الموسيقى أو العزف أو الغناء"],
+        ["Explaining a lesson to classmates who did not understand it", "شرح درس لزملائك الذين لم يفهموه"],
+        ["Acting or directing in theater", "التمثيل أو الإخراج المسرحي"],
+        ["Making decisions that involve calculated risk for profit", "اتخاذ قرارات تتضمن مخاطرة محسوبة لتحقيق الربح"],
+        ["Studying how organs and cells work", "دراسة كيفية عمل أعضاء الجسم والخلايا"],
+        ["Building a robot or a mechanical model that moves", "بناء روبوت أو نموذج ميكانيكي متحرك"],
+        ["Analyzing data to find a pattern or an explanation", "تحليل البيانات لاكتشاف نمط أو تفسير معين"],
+        ["Solving hard math problems that take time and thought", "حل مسائل رياضية صعبة تتطلب وقتاً وتفكيراً"],
+        ["Keeping records and updating them regularly", "حفظ السجلات وتحديثها بانتظام"],
+        ["Managing a team and assigning tasks to it", "إدارة فريق عمل وتوزيع المهام عليه"],
+        ["Reviewing documents to make sure they are free of errors", "مراجعة المستندات للتأكد من خلوها من الأخطاء"],
+        ["Organizing a marketing or advertising campaign", "تنظيم حملة تسويقية أو إعلانية"],
+        ["Managing a budget or accounts", "إدارة ميزانية أو حسابات مالية"],
+        ["Designing a study to test a hypothesis (does factor X affect Y?)", "تصميم دراسة لاختبار فرضية (هل يؤثر العامل س على ص؟)"],
+        ["Arranging a library or a warehouse according to a classification system", "ترتيب مكتبة أو مخزن وفق نظام تصنيف محدد"],
+        ["Making a part with a 3D printer or hand tools", "تصنيع قطعة باستخدام طابعة ثلاثية الأبعاد أو أدوات يدوية"],
+        ["Checking numbers and calculations to make sure they are right", "تدقيق الأرقام والحسابات للتأكد من صحتها"],
+        ["Repairing a broken electrical or electronic device", "إصلاح جهاز كهربائي أو إلكتروني معطل"],
+        ["Finding the cause of a puzzling phenomenon (why did an experiment fail?)", "اكتشاف سبب ظاهرة محيرة (لماذا فشلت تجربة ما؟)"],
+        ["Editing or translating texts in a literary style", "تحرير أو ترجمة النصوص بأسلوب أدبي"],
+        ["Giving first aid in an emergency", "تقديم الإسعافات الأولية في حالات الطوارئ"],
+        ["Choose option 5 for this item.", "اختر رقم 5 لهذا البند."],
+        ["Listening to someone who is upset and helping them think of a solution", "الاستماع لشخص منزعج ومساعدته في التفكير في حل"],
+        ["Giving a presentation to persuade a committee or investors", "تقديم عرض تقديمي لإقناع لجنة أو مستثمرين"],
+        ["Organizing files and data in tidy tables", "تنظيم الملفات والبيانات في جداول مرتبة"],
+        ["Helping new students settle in", "مساعدة الطلاب الجدد على التأقلم"],
+        ["Inventing new designs for products or clothes", "ابتكار تصميمات جديدة للمنتجات أو الملابس"],
+        ["Mediating to settle a dispute between two people", "التوسط لحل نزاع بين شخصين"],
+        ["Mentoring a student younger than you in their studies", "توجيه وإرشاد طالب أصغر منك في دراسته"],
+        ["Working with different kinds of people to solve a community problem", "العمل مع فئات متنوعة من الناس لحل مشكلة مجتمعية"],
+        ["Reading new scientific research and discussing its results", "قراءة الأبحاث العلمية الحديثة ومناقشة نتائجها"],
+        ["Wiring a simple electric circuit or lighting network", "توصيل دائرة كهربائية بسيطة أو شبكة إضاءة"],
+        ["Persuading a group of your idea and leading it toward a goal", "إقناع مجموعة بفكرتك وقيادتها نحو تحقيق هدف"],
+        ["Following set procedures and rules precisely to get a job done", "اتباع الإجراءات والقواعد المحددة بدقة لإنجاز العمل"],
+        ["Volunteering in an initiative that serves people", "التطوع في مبادرة لخدمة الناس"],
+        ["Drawing or designing logos and posters", "رسم أو تصميم الشعارات والملصقات الإعلانية"],
+        ["Operating equipment or vehicles (such as a drone or a small crane)", "تشغيل المعدات أو المركبات (مثل طائرة درون أو رافعة صغيرة)"],
+
+        // All 24 Fields
+        ["Planning and carrying out construction projects (bridges, roads, plants)", "تخطيط وتنفيذ مشاريع البناء والتشييد (جسور، طرق، مصانع)"],
+        ["Launching a new product and marketing it", "إطلاق منتج جديد وتسويقه"],
+        ["Analyzing legal texts and defending a position with arguments", "تحليل النصوص القانونية والدفاع عن موقف بالحجج والبراهين"],
+        ["Working in a testing lab or a molecular biology lab", "العمل في مختبر تحاليل أو مختبر أحياء جزيئية"],
+        ["Journalistic writing and creating media content", "الكتابة الصحفية وصناعة المحتوى الإعلامي"],
+        ["Proving mathematical theorems or solving abstract problems", "إثبات النظريات الرياضية أو حل المسائل المجردة"],
+        ["Studying the human body and diagnosing and treating diseases", "دراسة جسم الإنسان وتشخيص الأمراض وعلاجها"],
+        ["Training AI systems to learn from data", "تدريب أنظمة الذكاء الاصطناعي على التعلم من البيانات"],
+        ["Studying the laws of motion, energy, light and the universe", "دراسة قوانين الحركة والطاقة والضوء والكون"],
+        ["Developing materials that are stronger, lighter, or cleaner for the environment", "تطوير مواد أقوى أو أخف وزناً أو أنظف للبيئة"],
+        ["Working in a hospital or clinic with patients every day", "العمل في مستشفى أو عيادة والتعامل مع المرضى يومياً"],
+        ["Studying how drugs affect the body and developing new treatments", "دراسة تأثير الأدوية على الجسم وتطوير علاجات جديدة"],
+        ["Designing machines, electrical circuits, or control systems", "تصميم الآلات أو الدوائر الكهربائية أو أنظمة التحكم"],
+        ["Building mathematical and statistical models to explain real-world data", "بناء نماذج رياضية وإحصائية لتفسير بيانات الواقع"],
+        ["Designing programs and applications and solving problems with code", "تصميم البرامج والتطبيقات وحل المشكلات بالبرمجة"],
+        ["Drawing plans and building 3D models", "رسم المخططات الهندسية وبناء نماذج ثلاثية الأبعاد"],
+        ["Designing physics experiments to test a theory", "تصميم تجارب فيزيائية لاختبار نظرية علمية"],
+        ["Studying how materials react and preparing new compounds", "دراسة تفاعلات المواد وتحضير مركبات كيميائية جديدة"],
+        ["Managing an organization and organizing a team", "إدارة مؤسسة وتنظيم فريق عمل"],
+        ["Analyzing prices, markets, and the decisions of states and companies", "تحليل الأسعار والأسواق وقرارات الدول والشركات"],
+        ["Studying political systems and international relations", "دراسة النظم السياسية والعلاقات الدولية"],
+        ["Teaching a subject, simplifying it for pupils and following their progress", "تدريس مادة علمية وتبسيطها للطلاب ومتابعة تقدمهم"],
+        ["Studying investment, banking, and securities", "دراسة الاستثمار والبنوك والأوراق المالية"],
+        ["Designing buildings and architectural spaces", "تصميم المباني والمساحات المعمارية"],
+
+        // Part 3: Work Values
         ["Part 3 — What matters to you in work", "الجزء الثالث — القيم المهمة لك في العمل"],
+        ["Imagine you are looking for your future job. How important is each of the following in your choice? It is important to me to...", "تخيل أنك تبحث عن وظيفتك المستقبلية. ما مدى أهمية كل مما يلي في اختيارك؟ من المهم بالنسبة لي أن..."],
+        ["1 = not important at all · 2 = slightly important · 3 = moderately important · 4 = important · 5 = very important", "1 = غير مهم إطلاقاً · 2 = مهم قليلاً · 3 = متوسط الأهمية · 4 = مهم · 5 = مهم جداً"],
+        ["Work Value Statement", "قيمة العمل"],
+        ["decide for myself how I do my work", "أقرر بنفسي كيفية أداء عملي"],
+        ["take on leadership responsibilities and advance", "أتولى مسؤوليات قيادية وأتقدم وظيفياً"],
+        ["work without close supervision", "أعمل دون إشراف لصيق ومباشر"],
+        ["try new ideas and innovate", "أجرب أفكاراً جديدة وأبتكر"],
+        ["be treated fairly and respectfully by my boss", "أُعامل بعدالة واحترام من قبل مديري"],
+        ["have enough time for my family and personal life", "يتوفر لي وقت كافٍ لعائلتي وحياتي الشخصية"],
+        ["work in a comfortable environment with flexible place and time", "أعمل في بيئة مريحة بمرونة في المكان والوقت"],
+        ["see a tangible result of what I do", "أرى نتيجة ملموسة لما أقوم به"],
+        ["face hard problems that challenge my thinking", "أواجه مشكلات صعبة تتحدى تفكيري"],
+        ["earn a high income", "أحصل على دخل مالي مرتفع"],
+        ["work with friendly, cooperative colleagues", "أعمل مع زملاء ودودين ومتعاونين"],
+        ["keep learning new skills", "أستمر في تعلم مهارات جديدة"],
+        ["work in a field with a big impact on society", "أعمل في مجال له تأثير كبير على المجتمع"],
+        ["have my work appreciated by others", "يحظى عملي بتقدير الآخرين"],
+        ["be supported and trained by my employer", "أحصل على الدعم والتدريب من جهة عملي"],
+        ["use the best of my abilities and skills", "أستغل أفضل قدراتي ومهاراتي"],
+        ["have a stable and secure job", "أحظى بوظيفة مستقرة وآمنة"],
+        ["help people directly", "أساعد الناس بشكل مباشر"],
+        ["have a respected social standing", "أتمتع بمكانة اجتماعية مرموقة"],
+        ["have opportunities to work or study outside Egypt", "تتوفر لي فرص للعمل أو الدراسة خارج مصر"],
+        ["Rank your top five core values", "رتب أهم خمس قيم أساسية بالنسبة لك"],
+        ["Choose five items from the list and rank them from the most important (1) to the fifth, writing the item number.", "اختر خمسة بنود من القائمة أعلاه ورتبها من الأكثر أهمية (1) إلى الخامس (5) بكتابة رقم البند:"],
+        ["Rank 1", "الترتيب 1"],
+        ["Rank 2", "الترتيب 2"],
+        ["Rank 3", "الترتيب 3"],
+        ["Rank 4", "الترتيب 4"],
+        ["Rank 5", "الترتيب 5"],
+        ["Item number:", "رقم البند:"],
+
+        // Part 4: Style & Expectations
         ["Part 4 — Your style and expectations", "الجزء الرابع — أسلوبك وتوقعاتك الدراسية"],
+        ["A) How you prefer to work and study (8 Bipolar Pairs)", "أ) كيف تفضل العمل والدراسة (8 أزواج متقابلة)"],
+        ["Mark the circle that describes you between the two statements (1 = I lean completely to the first statement, 7 = I lean completely to the second statement).", "اختر الدائرة التي تصفك بين العبارتين (1 = أميل تماماً للعبارة الأولى، 7 = أميل تماماً للعبارة الثانية):"],
+        ["Statement 1", "العبارة الأولى"],
+        ["Statement 2", "العبارة الثانية"],
+        ["I prefer working with things, devices and tools", "أفضل العمل مع الأشياء والأجهزة والأدوات"],
+        ["I prefer working with people (patients, students, clients)", "أفضل العمل مع الناس (مرضى، طلاب، عملاء)"],
+        ["I prefer dealing with data, numbers and set procedures", "أفضل التعامل مع البيانات والأرقام والإجراءات المحددة"],
+        ["I prefer dealing with ideas, theories and abstractions", "أفضل التعامل مع الأفكار والنظريات والمفاهيم المجردة"],
+        ["I prefer theoretical and analytical study", "أفضل الدراسة النظرية والتحليلية"],
+        ["I prefer practical and applied study", "أفضل الدراسة العملية والتطبيقية"],
+        ["I prefer to work alone", "أفضل العمل بمفردي"],
+        ["I prefer to work in a team", "أفضل العمل ضمن فريق"],
+        ["I prefer an environment with clear rules and steps", "أفضل بيئة ذات قواعد وخطوات واضحة"],
+        ["I prefer an open, ambiguous environment that allows innovation", "أفضل بيئة مفتوحة تسمح بالابتكار والتجديد"],
+        ["I prefer a stable, guaranteed income", "أفضل دخلاً ثابتاً ومضموناً"],
+        ["I prefer a big opportunity with risk", "أفضل فرصة كبيرة حتى لو تضمنت مخاطرة"],
+        ["I prefer my work to be inside an office or lab", "أفضل أن يكون عملي داخل مكتب أو مختبر"],
+        ["I prefer my work to be in the field and between sites", "أفضل أن يكون عملي ميدانياً وبين المواقع"],
+        ["I prefer a fixed routine", "أفضل روتيناً ثابتاً ومحدداً"],
+        ["I prefer constant variety and change", "أفضل التنوع والتغيير المستمر"],
+
+        ["B) Statements about your style (11 Items)", "ب) عبارات حول أسلوبك الشخصي (11 بنداً)"],
+        ["I make a plan before starting a big task.", "أضع خطة قبل البدء في أي مهمة كبيرة."],
+        ["I forget my appointments or lose my tools and papers.", "أنسى مواعيدي أو أضيع أدواتي وأوراقي."],
+        ["I enjoy thinking about problems that take mental effort.", "أستمتع بالتفكير في المشكلات التي تتطلب مجهوداً ذهنياً."],
+        ["I finish my assignments on time without being reminded.", "أنهي واجباتي في وقتها دون الحاجة لتذكيري."],
+        ["I feel relieved when I avoid thinking about complicated matters.", "أشعر بالراحة عندما أتجنب التفكير في الأمور المعقدة."],
+        ["I leave many tasks unfinished.", "أترك العديد من المهام دون إكمالها."],
+        ["I prefer complex tasks to simple ones.", "أفضل المهام المعقدة على المهام البسيطة."],
+        ["I review my work to make sure it has no mistakes.", "أراجع عملي للتأكد من خلوه من الأخطاء."],
+        ["Thinking deeply about a new topic is enjoyable for me.", "التفكير بعمق في موضوع جديد أمر ممتع بالنسبة لي."],
+        ["I prefer someone to tell me the answer rather than think about it for long.", "أفضل أن يخبرني أحد بالإجابة بدلاً من التفكير فيها طويلاً."],
+        ["I keep going with a hard task even when I feel bored.", "أواصل العمل على مهمة صعبة حتى عندما أشعر بالملل."],
+
+        ["C) Your grade expectations", "ج) توقعاتك للدرجات الدراسية"],
+        ["What percentage score do you expect to get in the Thanaweya Amma in each subject?", "ما النسبة المئوية التي تتوقع الحصول عليها في الثانوية العامة في كل مادة؟"],
+        ["Physics", "الفيزياء"],
+        ["Chemistry", "الكيمياء"],
+        ["Biology", "الأحياء"],
+        ["Arabic", "اللغة العربية"],
+        ["English", "اللغة الإنجليزية"],
+
+        ["D) Your confidence in each field (12 Fields)", "د) مدى ثقتك في النجاح في كل مجال (12 مجالاً)"],
+        ["If you enrolled in the study of this field, how confident are you (0 to 100) that you would succeed in it and finish it?", "إذا التحقت بدراسة هذا المجال، ما مدى ثقتك (من 0 إلى 100) بأنك ستنجح فيه وتكمله؟"],
+        ["Medicine and health care", "الطب والرعاية الصحية"],
+        ["Pharmacy and life sciences", "الصيدلة وعلوم الحياة"],
+        ["Physics and astronomy", "الفيزياء وعلم الفلك"],
+        ["Chemistry and materials", "الكيمياء وعلوم المواد"],
+        ["Mathematics and statistics", "الرياضيات والإحصاء"],
+        ["Computing and AI", "الحوسبة والذكاء الاصطناعي"],
+        ["Engineering", "الهندسة"],
+        ["Architecture and design", "العمارة والتصميم"],
+        ["Economics and finance", "الاقتصاد والتمويل"],
+        ["Business and entrepreneurship", "إدارة الأعمال وريادة الأعمال"],
+        ["Law and political science", "القانون والعلوم السياسية"],
+        ["Languages, media and education", "اللغات والإعلام والتربية"],
+
+        // Part 5: Academic Record
         ["Part 5 — Your academic record", "الجزء الخامس — سجلك الأكاديمي"],
+        ["Enter your details as they appear in your latest school record.", "أدخل بياناتك كما تظهر في أحدث شهادة مدرسية رسمية لك."],
+        ["Total or percentage in the last official school year:", "المجموع أو النسبة المئوية في آخر عام دراسي رسمي:"],
+        ["Score in each subject (percent of the maximum)", "درجتك في كل مادة (نسبة مئوية من النهاية العظمى)"],
+        ["Your approximate rank in the class:", "ترتيبك التقريبي في الفصل / الدفعة:"],
+        ["Top 10%", "أعلى 10%"],
+        ["10–25%", "من 10% إلى 25%"],
+        ["25–50%", "من 25% إلى 50%"],
+        ["Below 50%", "أقل من 50%"],
+
+        // Part 6: Cognitive Ability Tests (All 30 Questions)
         ["Part 6 — Official Cognitive Ability Tests (30 Questions)", "الجزء السادس — اختبارات القدرات المعرفية (30 سؤالاً)"],
         ["Quantitative (10 Qs)", "القدرات الكمية (10 أسئلة)"],
         ["Verbal (10 Qs)", "القدرات اللفظية (10 أسئلة)"],
         ["Logical (10 Qs)", "الاستدلال المنطقي (10 أسئلة)"],
-        ["Part 7 — Interactive Practical Tasks (Simulators T1 to T8)", "الجزء السابع — المهام العملية التفاعلية (T1 إلى T8)"],
+        ["1. 3 notebooks cost 18 EGP. Price of 8 notebooks?", "1. سعر 3 دفاتر هو 18 جنيهاً. كم سعر 8 دفاتر؟"],
+        ["2. Price rose 25% to 150 EGP. Original price?", "2. ارتفع سعر سلعة بنسبة 25% ليصبح 150 جنيهاً. ما السعر الأصلي؟"],
+        ["3. Train covers 180 km in 2.5 hours. Distance in 4 hours?", "3. يقطع قطار مسافة 180 كم في ساعتين ونصف. كم يقطع في 4 ساعات؟"],
+        ["4. 3 consecutive integers sum to 72. Largest integer?", "4. مجموع 3 أعداد صحيحة متتالية يساوي 72. ما هو العدد الأكبر؟"],
+        ["5. Boys:girls ratio is 3:5 in a class of 40. Number of girls?", "5. نسبة البنين إلى البنات هي 3 : 5 في فصل به 40 طالباً. ما عدد البنات؟"],
+        ["6. Sequence: 2, 5, 11, 23, ... Next term?", "6. المتتالية: 2، 5، 11، 23، ... ما الحد التالي؟"],
+        ["7. Tap A fills tank in 6h, Tap B in 3h. Both together?", "7. صنبور (أ) يملأ خزاناً في 6 ساعات، وصنبور (ب) يملؤه في 3 ساعات. كم ساعة يستغرقان معاً؟"],
+        ["8. Price rose 20%, then fell 20%. Final relative to original?", "8. ارتفع سعر بنسبة 20% ثم انخفض بنسبة 20%. كيف يصبح السعر النهائي مقارنة بالأصلي؟"],
+        ["(A) 4% lower", "(أ) أقل بنسبة 4%"],
+        ["(B) Same", "(ب) نفس السعر"],
+        ["(C) 4% higher", "(ج) أعلى بنسبة 4%"],
+        ["(D) 2% lower", "(د) أقل بنسبة 2%"],
+        ["9. Mean of 5 numbers is 12. Remove one, mean of 4 is 10. Removed number?", "9. المتوسط الحسابي لـ 5 أعداد هو 12. إذا حذفنا عدداً أصبح متوسط الأربعة 10. ما العدد المحذوف؟"],
+        ["10. 4 red, 6 blue balls. Draw 2 w/o replacement. Both red?", "10. صندوق به 4 كرات حمراء و6 زرقاء. سُحبت كرتان دون إرجاع. ما احتمال أن تكونا حمراوين؟"],
+
+        ["1. pen : writing :: scissors : ?", "1. قلم : كتابة :: مقص : ؟"],
+        ["(A) paper", "(أ) ورق"],
+        ["(B) sewing", "(ب) خياطة"],
+        ["(C) cutting", "(ج) قص"],
+        ["(D) hand", "(د) يد"],
+        ["2. ruler : length :: scale : ?", "2. مسطرة : طول :: ميزان : ؟"],
+        ["(A) weight", "(أ) وزن"],
+        ["(B) gold", "(ب) ذهب"],
+        ["(C) justice", "(ج) عدالة"],
+        ["(D) price", "(د) سعر"],
+        ["3. neglect : failure :: diligence : ?", "3. إهمال : فشل :: اجتهاد : ؟"],
+        ["(A) rest", "(أ) راحة"],
+        ["(B) laziness", "(ب) كسل"],
+        ["(C) the exam", "(ج) الامتحان"],
+        ["(D) success", "(د) نجاح"],
+        ["4. wheel : car :: window : ?", "4. عجلة : سيارة :: نافذة : ؟"],
+        ["(A) glass", "(أ) زجاج"],
+        ["(B) house", "(ب) منزل"],
+        ["(C) air", "(ج) هواء"],
+        ["(D) curtain", "(د) ستارة"],
+        ["5. Although initial results seemed ___, careful examination showed error.", "5. على الرغم من أن النتائج الأولية بدت ___، إلا أن الفحص الدقيق أظهر وجود خطأ."],
+        ["(A) impossible", "(أ) مستحيلة"],
+        ["(B) old", "(ب) قديمة"],
+        ["(C) expensive", "(ج) مكلفة"],
+        ["(D) promising", "(د) مبشرة"],
+        ["6. His decision was not ___; came after long study.", "6. لم يكن قراره ___؛ بل جاء بعد دراسة طويلة."],
+        ["(A) hasty", "(أ) متسرعاً"],
+        ["(B) well-considered", "(ب) مدروساً"],
+        ["(C) correct", "(ج) صحيحاً"],
+        ["(D) final", "(د) نهائياً"],
+        ["7. The more a person's ___ grows, the less they hesitate.", "7. كلما زادت ___ الشخص، قلّ تردده."],
+        ["(A) doubts", "(أ) شكوك"],
+        ["(B) fears", "(ب) مخاوف"],
+        ["(C) confidence", "(ج) ثقة"],
+        ["(D) mistakes", "(د) أخطاء"],
+        ["8. Active students get higher grades; study doesn't prove cause. Reason?", "8. الطلاب النشيطون يحصلون على درجات أعلى؛ لكن الدراسة لا تثبت السببية. ما السبب؟"],
+        ["(A) Large sample", "(أ) كبر حجم العينة"],
+        ["(B) Correlation != causation", "(ب) الارتباط لا يعني السببية"],
+        ["(C) Exercise harms study", "(ج) الرياضة تضر بالدراسة"],
+        ["9. Device "saves up to 40%". Which conclusion CANNOT be confirmed?", "9. جهاز «يوفر حتى 40% من الكهرباء». أي استنتاج لا يمكن تأكيده؟"],
+        ["(A) May save under 40%", "(أ) قد يوفر أقل من 40%"],
+        ["(B) 40% is max", "(ب) 40% هو الحد الأقصى"],
+        ["(C) Will save 40% for everyone", "(ج) سيوفر 40% للجميع دائماً"],
+        ["10. Only those scoring 70%+ qualify. Layla qualified. True statement?", "10. يتأهل فقط من يحصل على 70% فأكثر. تأهلت ليلى. أي عبارة صحيحة؟"],
+        ["(A) Layla came first", "(أ) حصلت ليلى على المركز الأول"],
+        ["(B) Everyone qualified", "(ب) تأهل الجميع"],
+        ["(C) Took second test only", "(ج) خاضت الاختبار الثاني فقط"],
+        ["(D) Layla scored 70%+", "(د) حصلت ليلى على 70% فأكثر"],
+
+        ["1. Sequence: 3, 4, 6, 10, 18, ?", "1. المتتالية: 3، 4، 6، 10، 18، ؟"],
+        ["2. Sequence: 2, 10, 4, 8, 6, 6, 8, ?", "2. المتتالية: 2، 10، 4، 8، 6، 6، 8، ؟"],
+        ["3. All engineers good at math. Some good at math like physics. Conclusion?", "3. كل المهندسين بارعون في الرياضيات. بعض البارعين في الرياضيات يحبون الفيزياء. الاستنتاج؟"],
+        ["(A) All engineers like physics", "(أ) كل المهندسين يحبون الفيزياء"],
+        ["(B) None necessarily follows", "(ب) لا شيء مما سبق يلزم بالضرورة"],
+        ["(C) Some engineers like physics", "(ج) بعض المهندسين يحبون الفيزياء"],
+        ["4. If Sami passes, he travels. Sami did not travel. Conclusion?", "4. إذا نجح سامي فسيسافر. لم يسافر سامي. الاستنتاج؟"],
+        ["(A) Sami passed", "(أ) نجح سامي"],
+        ["(B) Sami travels later", "(ب) سيسافر سامي لاحقاً"],
+        ["(C) Sami did not pass", "(ج) لم ينجح سامي"],
+        ["5. Layla > Mona, Hind < Mona, Nour > Layla. Correct order (Oldest to Youngest)?", "5. ليلى أكبر من منى، هند أصغر من منى، نور أكبر من ليلى. الترتيب الصحيح من الأكبر للأصغر؟"],
+        ["(A) Layla, Nour, Mona, Hind", "(أ) ليلى، نور، منى، هند"],
+        ["(B) Nour, Layla, Mona, Hind", "(ب) نور، ليلى، منى، هند"],
+        ["7. Rule: "If Vowel -> Even Number". Cards: E, K, 4, 7. Minimum cards to flip?", "7. القاعدة: «إذا كان الحرف متحركاً فالرقم زوجي». البطاقات: E, K, 4, 7. أقل بطاقات يجب قلبها؟"],
+        ["(A) E only", "(أ) بطاقة E فقط"],
+        ["(B) E and 4", "(ب) بطاقتا E و 4"],
+        ["(C) E and 7", "(ج) بطاقتا E و 7"],
+        ["(D) All", "(د) جميع البطاقات"],
+        ["8. Matrix: R1 (2,6,12), R2 (3,9,?), R3 (4,12,24). Missing number?", "8. المصفوفة: صف1 (2، 6، 12)، صف2 (3، 9، ؟)، صف3 (4، 12، 24). العدد المفقود؟"],
+        ["9. Ahmed: "Bilal broke it", Bilal: "Jamal broke it", Jamal: "I didn't". 1 liar. Who broke it?", "9. أحمد: «بلال كسرها»، بلال: «جمال كسرها»، جمال: «لم أكسرها». هناك كاذب واحد فقط. من كسرها؟"],
+        ["(A) Ahmed", "(أ) أحمد"],
+        ["(B) Jamal", "(ب) جمال"],
+        ["(C) Undetermined", "(ج) غير محدد"],
+        ["(D) Bilal", "(د) بلال"],
+        ["10. 30 total: 18 like Math, 15 Physics, 5 neither. How many like both?", "10. إجمالي 30 طالباً: 18 يحبون الرياضيات، 15 الفيزياء، و5 لا يحبون أياً منهما. كم طالباً يحب المادتين معاً؟"],
+
+        // Part 7: Practical Tasks T1-T8
+        ["Part 7 — Interactive Practical Tasks (Simulators T1 to T8)", "الجزء السابع — المهام العملية التفاعلية (المحاكيات T1 إلى T8)"],
+        ["Complete these short interactive simulations in your browser to evaluate your hands-on technical, spatial, analytical, and creative problem-solving skills.", "أكمل هذه المحاكيات التفاعلية القصيرة في متصفحك لتقييم مهاراتك العملية والتقنية والمكانية والتحليلية."],
+        ["T1: Tune Mechanism", "T1: معايرة الآلية"],
+        ["T2: Assemble Tangram", "T2: تركيب التانجرام"],
+        ["T3: Algo & Debug", "T3: الخوارزميات والروبوت"],
+        ["T4: Shop Sim", "T4: محاكاة المتجر"],
+        ["T5: Explain Aloud", "T5: الشرح الصوتي"],
+        ["T6: Diagnosis Sim", "T6: التشخيص الطبي"],
+        ["T7: Design Challenge", "T7: تحدي التصميم"],
+        ["T8: Steady Hand", "T8: ثبات اليد"],
+        ["T1 — Tune the Mechanism (Gear Ratio Calibration)", "T1 — معايرة الآلية ونسبة التروس"],
+        ["Level 1 (1:1)", "المستوى 1 (1:1)"],
+        ["Level 2 (1:2)", "المستوى 2 (1:2)"],
+        ["Level 3 (Variable)", "المستوى 3 (متغير)"],
+        ["Adjust the slider to align the orange pointer with the green target marker.", "حرّك شريط التمرير لمحاذاة المؤشر البرتقالي مع العلامة الخضراء المستهدفة."],
+        ["Control Angle:", "زاوية التحكم:"],
+        ["Target Output Angle:", "زاوية الخرج المستهدفة:"],
+        ["Current Output Angle:", "زاوية الخرج الحالية:"],
+        ["Verify Calibration", "التحقق من المعايرة"],
+        ["T2 — Assemble the Shape (Tangram Puzzle)", "T2 — تجميع الأشكال الهندسية (التانجرام)"],
+        ["Drag and rotate the geometric shapes into the target silhouette.", "اسحب الأشكال الهندسية وقم بتدويرها داخل الإطار المستهدف."],
+        ["Moves:", "الحركات:"],
+        ["Reset", "إعادة ضبط"],
+        ["Selected Piece:", "القطعة المحددة:"],
+        ["None", "لا يوجد"],
+        ["Rotate -45°", "تدوير -45°"],
+        ["Rotate +45°", "تدوير +45°"],
+        ["Check Tangram Alignment", "التحقق من تطابق الأشكال"],
+        ["T3 — Algorithm & Robot Pathing", "T3 — برمجة مسار الروبوت والخوارزميات"],
+        ["Interactive Logic", "منطق تفاعلي"],
+        ["Navigation Commands", "أوامر التوجيه"],
+        ["FORWARD", "تحرك للأمام"],
+        ["TURN RIGHT", "استدر يميناً"],
+        ["TURN LEFT", "استدر يساراً"],
+        ["Run Program", "تشغيل البرنامج"],
+        ["T4 — Decision by Numbers (Virtual Shop)", "T4 — اتخاذ القرار بالأرقام (المتجر الافتراضي)"],
+        ["Round", "الجولة"],
+        ["of 6", "من 6"],
+        ["Selling Price ($):", "سعر البيع ($):"],
+        ["Production Quantity (Units):", "كمية الإنتاج (وحدة):"],
+        ["Execute Decisions", "تنفيذ القرار"],
+        ["Market Demanded Units:", "الطلب في السوق (وحدة):"],
+        ["Units Sold:", "الوحدات المباعة:"],
+        ["Round Net Profit:", "صافي ربح الجولة:"],
+        ["Cumulative Bank Balance:", "الرصيد التراكمي:"],
+        ["T5 — Explain Aloud & Communication", "T5 — الشرح الصوتي ومهارات التواصل"],
+        ["Explain a technical concept or everyday phenomenon clearly in 1 minute.", "اشرح مفهوماً تقنياً أو ظاهرة يومية بوضوح خلال دقيقة واحدة."],
+        ["Record Audio", "بدء التسجيل الصوتي"],
+        ["T6 — Clinical Diagnosis Case", "T6 — حالة التشخيص الإكلينيكي"],
+        ["Diagnostic Budget", "ميزانية الفحوصات"],
+        ["Remaining", "متبقي"],
+        ["Patient Case:", "حالة المريض:"],
+        ["45-year-old male presenting with sudden chest pain and shortness of breath. Reveal tests strategically.", "رجل يبلغ من العمر 45 عاماً يعاني من ألم مفاجئ في الصدر وضيق في التنفس. اطلب الفحوصات بذكاء وفق الميزانية."],
+        ["Patient History ($10)", "التاريخ المرضي ($10)"],
+        ["Vital Signs ($10)", "العلامات الحيوية ($10)"],
+        ["12-Lead ECG ($25)", "تخطيط القلب ECG ($25)"],
+        ["Click a diagnostic test above to reveal patient data...", "اضغط على أحد الفحوصات أعلاه لإظهار بيانات المريض..."],
+        ["Select Most Probable Diagnosis:", "اختر التشخيص الأكثر احتمالاً:"],
+        ["-- Select Diagnosis --", "-- اختر التشخيص --"],
+        ["Acute Coronary Syndrome (STEMI)", "متلازمة الشريان التاجي الحادة (STEMI)"],
+        ["Gastroesophageal Reflux (GERD)", "ارتجاع المريء (GERD)"],
+        ["Acute Pericarditis", "التهاب التامور الحاد"],
+        ["Submit Diagnostic Decision", "إرسال قرار التشخيص"],
+        ["T7 — Spatial & Resource Design Challenge", "T7 — تحدي التصميم المكاني وإدارة الموارد"],
+        ["Budget ($)", "الميزانية ($)"],
+        ["Area (m²)", "المساحة (م²)"],
+        ["Lighting Units", "وحدات الإضاءة"],
+        ["Status", "الحالة"],
+        ["Within Constraints", "ضمن الحدود المسموحة"],
+        ["Folding Study Desk Unit", "وحدة مكتب دراسة قابل للطي"],
+        ["Solar Skylight & Vent", "فتحة إضاءة وتهوية شمسية"],
+        ["Storage Partition Wall", "جدار تقسيم وتخزين"],
+        ["Window Unit", "وحدة نافذة إضاءة"],
+        ["Water & Utility Station", "محطة مياه ومرافق"],
+        ["+ Add", "+ إضافة"],
+        ["Submit Design Challenge", "إرسال التصميم"],
+        ["T8 — Steady Hand & Precision Tracking", "T8 — اختبار ثبات اليد والدقة الحركية"],
+        ["Attempt 1 of 2", "المحاولة 1 من 2"],
+        ["Time Remaining", "الوقت المتبقي"],
+        ["Live Precision", "الدقة المباشرة"],
+        ["Ready", "جاهز"],
+        ["PRESS & HOLD FORCE PAD", "اضغط مع الاستمرار للتحكم"],
+        ["Start 10s Test", "بدء اختبار 10 ثوانٍ"],
+
+        // Part 8: Final Reflection & Results
         ["Part 8 — Final Reflection & AI Career Diagnosis", "الجزء الثامن — التقييم النهائي والتشخيص المهني بالذكاء الاصطناعي"],
+        ["1) Your choices now (Post-Assessment Update)", "1) اختياراتك الجامعية الآن (بعد إتمام التقييم)"],
+        ["Q2. How clear is your decision now? (0 = not clear at all ... 10 = completely clear)", "س2. ما مدى وضوح قرارك الجامعي الآن؟ (0 = غير واضح إطلاقاً ... 10 = واضح تماماً)"],
+        ["2) Your evaluation of the assessment experience", "2) تقييمك لتجربة الاختبار"],
+        ["I now know more about what studying the options I am considering involves.", "أصبحت أعرف الآن أكثر عما تتضمنه دراسة التخصصات التي أفكر فيها."],
+        ["I understand my interests, abilities and values more clearly.", "أفهم ميولي وقدراتي وقيمي المهنية بشكل أوضح الآن."],
+        ["I feel more confident in my ability to make a suitable decision.", "أشعر بثقة أكبر في قدرتي على اتخاذ قرار دراسي مناسب."],
+        ["The result I saw was understandable.", "كانت النتيجة والتوضيحات مفهومة بالنسبة لي."],
+        ["I understood why the system suggested these paths.", "فهمت الأسباب التي جعلت النظام يقترح هذه المسارات."],
+        ["I trust that the recommendations suit me.", "أثق أن هذه الترشيحات تناسب شخصيتي وقدراتي."],
+        ["The results changed the order of my choices.", "غيّرت النتائج ترتيب اختياراتي الجامعية."],
+        ["I will discuss the result with my family or teacher.", "سأناقش هذه النتيجة مع عائلتي أو معلمي."],
+        ["3) Remaining difficulties", "3) الصعوبات المتبقية"],
+        ["I still do not know what studying these majors involves.", "ما زلت لا أعرف طبيعة الدراسة في هذه التخصصات."],
+        ["I still do not know how to compare my options.", "ما زلت لا أعرف كيف أقارن بين خياراتي المتاحة."],
+        ["I feel my decision will be affected by other people's opinions more than by my own.", "أشعر أن قراري سيتأثر بآراء الآخرين أكثر من رأيي الشخصي."],
+        ["I have contradictory information about the same major.", "لدي معلومات متضاربة حول نفس التخصص."],
+        ["4) Open Feedback", "4) ملاحظاتك ومقترحاتك المفتوحة"],
         ["Generate AI & O*NET Career Recommendation Report", "إصدار تقرير الترشيح الجامعي والمهني (AI & O*NET)"],
+
+        // Report, Certificate & Bottom Bar
+        ["Recommended Majors & O*NET Career Assessment Report", "تقرير التخصصات الجامعية الموصى بها والمسارات المهنية (O*NET)"],
+        ["Official Report", "تقرير رسمي"],
+        ["Career Exploration Completion Certificate", "شهادة إتمام برنامج استكشاف التخصصات والمسارات المهنية"],
+        ["Has completed the 8-Part", "أتم بنجاح التقييم الشامل المكون من 8 أجزاء في"],
+        ["Major & Career Exploration Assessment", "منصة استكشاف التخصصات الجامعية والمسارات المهنية"],
+        [", evaluated through RIASEC interest profiling, cognitive testing, and O*NET occupational standards.", "، والذي تم تقييمه وفق تحليل الميول المهنية RIASEC واختبارات القدرات المعرفية ومعايير O*NET العالمية."],
+        ["Assessment Date", "تاريخ التقييم"],
+        ["Platform", "المنصة"],
+        ["AI & O*NET Career Suite", "منصة الذكاء الاصطناعي ومعايير O*NET"],
+        ["Print / Export PDF", "طباعة / حفظ بصيغة PDF"],
+        ["Start New Assessment", "بدء تقييم جديد"],
         ["Previous Part", "الجزء السابق"],
         ["Next Part", "الجزء التالي"],
-        ["Submit Assessment", "إرسال التقييم والحصول على التوصيات"]
+        ["Submit Assessment", "إرسال التقييم والحصول على التوصيات"],
+        ["Notification", "تنبيه"],
+        ["OK", "حسناً"]
     ];
 
     function translateString(text, toAr) {
@@ -1486,10 +2200,8 @@
             const btnEn = document.getElementById(enId);
             const btnAr = document.getElementById(arId);
             if (btnEn && btnAr) {
-                btnEn.style.background = lang === 'en' ? '#ffffff' : 'transparent';
-                btnEn.style.color = lang === 'en' ? '#1e3a8a' : '#ffffff';
-                btnAr.style.background = lang === 'ar' ? '#ffffff' : 'transparent';
-                btnAr.style.color = lang === 'ar' ? '#1e3a8a' : '#ffffff';
+                btnEn.classList.toggle('active', lang === 'en');
+                btnAr.classList.toggle('active', lang === 'ar');
             }
         });
 
@@ -1500,6 +2212,29 @@
             if (!node._origText) node._origText = node.nodeValue;
             node.nodeValue = lang === 'ar' ? translateString(node._origText, true) : node._origText;
         }
+        const PLACEHOLDER_MAP = {
+            "Enter your name or code": "أدخل اسمك أو الكود الخاص بك",
+            "Type student signature": "اكتب اسم الطالب للتوقيع",
+            "Type guardian signature": "اكتب اسم ولي الأمر للتوقيع",
+            "e.g. Cairo, Giza": "مثال: القاهرة، الجيزة",
+            "Branch": "التخصص",
+            "First choice": "الاختيار الأول",
+            "Second choice": "الاختيار الثاني",
+            "Third choice": "الاختيار الثالث",
+            "e.g. 25": "مثال: 25",
+            "e.g. 100": "مثال: 100",
+            "Or type your summary explanation here...": "أو اكتب ملخص شرحك هنا...",
+            "Write any thoughts or questions here...": "اكتب أي أفكار أو أسئلة هنا..."
+        };
+        document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+            if (!el._origPlaceholder) el._origPlaceholder = el.getAttribute('placeholder');
+            if (lang === 'ar' && PLACEHOLDER_MAP[el._origPlaceholder]) {
+                el.setAttribute('placeholder', PLACEHOLDER_MAP[el._origPlaceholder]);
+            } else {
+                el.setAttribute('placeholder', el._origPlaceholder);
+            }
+        });
+
         setActiveTab(currentActivePart, false);
     }
 
@@ -1710,7 +2445,8 @@
     ];
 
     window.addEventListener('DOMContentLoaded', () => {
-        renderUsersCounterCircle(true);
+        setAppTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        fetchGlobalUsersCount(true);
 
         const actTbody = document.getElementById('activitiesTableBody');
         activitiesData.forEach(act => {
@@ -2307,10 +3043,10 @@
 
             return `
                 <div class="col-md-4">
-                    <div class="border rounded-3 p-3 h-100 ${idx === 0 ? 'border-primary bg-primary bg-opacity-10' : 'bg-white'}">
+                    <div class="rounded-3 p-3 h-100" style="background: ${idx === 0 ? 'var(--accent-gold-soft)' : 'var(--surface-subtle)'}; border: 1.5px solid ${idx === 0 ? 'var(--accent-gold)' : 'var(--border-subtle)'};">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="badge ${idx === 0 ? 'bg-primary' : 'bg-secondary'}">#${idx + 1}</span>
-                            <span class="fw-bold text-primary">${rec.confidence}%</span>
+                            <span class="badge ${idx === 0 ? 'btn-gold' : 'bg-secondary'}">#${idx + 1}</span>
+                            <span class="fw-bold text-gold">${rec.confidence}%</span>
                         </div>
                         <h6 class="fw-bold mb-2">${displayMajor}</h6>
                         <p class="small text-secondary mb-2">${reasonText}</p>
@@ -2323,10 +3059,10 @@
 
         report.innerHTML = `
             <div class="row g-3 mb-3 text-center">
-                <div class="col-md-3"><div class="bg-light p-3 rounded-3 border"><small class="text-muted d-block fw-bold">${isAr ? 'نسبة التوافق' : 'Overall Fit'}</small><span class="fs-3 fw-bold text-primary">${topRec.confidence}%</span></div></div>
-                <div class="col-md-3"><div class="bg-light p-3 rounded-3 border"><small class="text-muted d-block fw-bold">${isAr ? 'القدرات المعرفية' : 'Cognitive Score'}</small><span class="fs-3 fw-bold text-success">${totalCog} / 30</span><small class="text-muted d-block">M:${quantScore} | V:${verbalScore} | L:${logicScore}</small></div></div>
-                <div class="col-md-3"><div class="bg-light p-3 rounded-3 border"><small class="text-muted d-block fw-bold">${isAr ? 'كود الميول RIASEC' : 'RIASEC Code'}</small><span class="fs-3 fw-bold text-primary">${riasecCode}</span></div></div>
-                <div class="col-md-3"><div class="bg-light p-3 rounded-3 border"><small class="text-muted d-block fw-bold">${isAr ? 'التخصص الأنسب' : 'Top Major Match'}</small><span class="fs-6 fw-bold text-primary">${(isAr && topRec.majorAr) ? topRec.majorAr : topRec.major}</span></div></div>
+                <div class="col-md-3"><div class="p-3 rounded-3 border" style="background: var(--surface-subtle); border-color: var(--border-subtle) !important;"><small class="text-muted d-block fw-bold">${isAr ? 'نسبة التوافق' : 'Overall Fit'}</small><span class="fs-3 fw-bold text-gold">${topRec.confidence}%</span></div></div>
+                <div class="col-md-3"><div class="p-3 rounded-3 border" style="background: var(--surface-subtle); border-color: var(--border-subtle) !important;"><small class="text-muted d-block fw-bold">${isAr ? 'القدرات المعرفية' : 'Cognitive Score'}</small><span class="fs-3 fw-bold text-success">${totalCog} / 30</span><small class="text-muted d-block">M:${quantScore} | V:${verbalScore} | L:${logicScore}</small></div></div>
+                <div class="col-md-3"><div class="p-3 rounded-3 border" style="background: var(--surface-subtle); border-color: var(--border-subtle) !important;"><small class="text-muted d-block fw-bold">${isAr ? 'كود الميول RIASEC' : 'RIASEC Code'}</small><span class="fs-3 fw-bold text-gold">${riasecCode}</span></div></div>
+                <div class="col-md-3"><div class="p-3 rounded-3 border" style="background: var(--surface-subtle); border-color: var(--border-subtle) !important;"><small class="text-muted d-block fw-bold">${isAr ? 'التخصص الأنسب' : 'Top Major Match'}</small><span class="fs-6 fw-bold text-gold">${(isAr && topRec.majorAr) ? topRec.majorAr : topRec.major}</span></div></div>
             </div>
             <h5 class="fw-bold mt-4 mb-3">${isAr ? 'أفضل 3 تخصصات جامعية ومسارات مهنية (O*NET)' : 'Top 3 Recommended Majors & O*NET Career Pathways'}</h5>
             <div class="row g-3">${rankedCardsHtml}</div>
