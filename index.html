@@ -1427,12 +1427,13 @@
         document.documentElement.setAttribute('data-theme', savedTheme);
     })();
 
-    // ================= GLOBAL CROSS-DEVICE USER COUNTER (STARTS AT 400 + ONLINE SYNC) =================
+    // ================= GLOBAL CROSS-DEVICE USER COUNTER (ABACUS CLOUD SYNC) =================
     const INITIAL_USERS_COUNT = 400;
-    const USER_COUNTER_CACHE_KEY = 'career_suite_global_count_v2';
-    const COUNTER_NAMESPACE = 'major-selection-web-app-2026';
-    const COUNTER_KEY = 'completed-assessments';
-    const COUNTER_API_BASE = `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
+    const USER_COUNTER_CACHE_KEY = 'career_suite_global_count_v3';
+    const COUNTER_NAMESPACE = 'kerlossyousef11-major-suite-2026';
+    const COUNTER_KEY = 'submitted-trials';
+    const ABACUS_GET_URL = `https://abacus.jasoncameron.dev/get/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
+    const ABACUS_HIT_URL = `https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
 
     let currentGlobalCount = (() => {
         try {
@@ -1452,48 +1453,50 @@
 
     async function fetchGlobalUsersCount(animate = true) {
         renderUsersCounterCircle(animate);
+        const statusEl = document.getElementById('counterSyncStatus');
         try {
-            const res = await fetch(`${COUNTER_API_BASE}`, {
+            const res = await fetch(`${ABACUS_GET_URL}?t=${Date.now()}`, {
                 method: 'GET',
-                mode: 'cors',
                 cache: 'no-store'
             });
             if (res.ok) {
                 const data = await res.json();
-                const remoteCount = Number(data.count || 0);
+                const remoteCount = Number(data.value || 0);
                 const syncedTotal = INITIAL_USERS_COUNT + remoteCount;
                 saveCachedCount(syncedTotal);
                 renderUsersCounterCircle(false);
-            } else if (res.status === 404 || res.status === 400) {
-                await fetch(`${COUNTER_API_BASE}/up`, { method: 'GET', mode: 'cors', cache: 'no-store' });
-                saveCachedCount(INITIAL_USERS_COUNT + 1);
+                if (statusEl) statusEl.innerHTML = '<i class="bi bi-broadcast me-1"></i>Global Live';
+            } else if (res.status === 404) {
+                saveCachedCount(INITIAL_USERS_COUNT);
                 renderUsersCounterCircle(false);
+                if (statusEl) statusEl.innerHTML = '<i class="bi bi-broadcast me-1"></i>Global Live';
             }
         } catch (e) {
-            // Offline fallback automatically uses cached/400 count
+            if (statusEl) statusEl.innerHTML = '<i class="bi bi-wifi-off me-1"></i>Offline Mode';
         }
     }
 
     async function incrementTotalUsersCount() {
-        saveCachedCount(currentGlobalCount + 1);
-        renderUsersCounterCircle(false);
-
+        const statusEl = document.getElementById('counterSyncStatus');
         try {
-            const res = await fetch(`${COUNTER_API_BASE}/up`, {
+            const res = await fetch(`${ABACUS_HIT_URL}?t=${Date.now()}`, {
                 method: 'GET',
-                mode: 'cors',
                 cache: 'no-store'
             });
             if (res.ok) {
                 const data = await res.json();
-                const remoteCount = Number(data.count || 0);
+                const remoteCount = Number(data.value || 0);
                 const syncedTotal = INITIAL_USERS_COUNT + remoteCount;
                 saveCachedCount(syncedTotal);
                 renderUsersCounterCircle(false);
+                if (statusEl) statusEl.innerHTML = '<i class="bi bi-broadcast me-1"></i>Global Live';
+                return;
             }
         } catch (e) {
-            // Works seamlessly offline even if network is unreachable
+            if (statusEl) statusEl.innerHTML = '<i class="bi bi-wifi-off me-1"></i>Offline Mode';
         }
+        saveCachedCount(currentGlobalCount + 1);
+        renderUsersCounterCircle(false);
     }
 
     function renderUsersCounterCircle(animate = true) {
@@ -1549,6 +1552,7 @@
         ["Start Assessment Now", "ابدأ التقييم الآن"],
         ["Live Global Counter & Offline Ready", "عدّاد عالمي مباشر ويعمل أوفلاين بدون إنترنت"],
         ["Global Live", "مباشر عالمياً"],
+        ["Offline Mode", "وضع أوفلاين"],
         ["Total Users Tried", "إجمالي من جربوا التقييم"],
         ["RIASEC & Work Values", "الميول المهنية RIASEC وقيم العمل"],
         ["62 activities, 24 academic fields, and 20 core work values mapped to your personality profile.", "62 نشاطاً، و24 مجالاً أكاديمياً، و20 قيمة عمل أساسية لتحليل شخصيتك بدقة."],
@@ -2754,6 +2758,43 @@
         loop();
     }
 
+    // ================= OPTIONAL LIVE O*NET & GEMINI API CONNECTORS =================
+    const ONET_API_USER = ''; // Optional: O*NET Web Services username
+    const ONET_API_PASS = ''; // Optional: O*NET Web Services password
+    const GEMINI_PROXY_URL = ''; // Optional: Cloudflare Worker / Apps Script proxy URL for Gemini API
+
+    async function fetchLiveOnetDetails(onetCode) {
+        if (!ONET_API_USER || !ONET_API_PASS) return null;
+        try {
+            const auth = btoa(`${ONET_API_USER}:${ONET_API_PASS}`);
+            const res = await fetch(`https://services.onetcenter.org/ws/online/occupations/${onetCode}`, {
+                headers: { 'Authorization': `Basic ${auth}`, 'Accept': 'application/json' }
+            });
+            return res.ok ? await res.json() : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    async function generateGeminiCareerInsight(profile, isAr) {
+        if (!GEMINI_PROXY_URL) return null;
+        const prompt = isAr
+            ? `أنت مستشار أكاديمي ومهني. بناءً على كود RIASEC (${profile.riasecCode})، ودرجة القدرات (${profile.totalCog}/30)، والتخصص الأنسب (${profile.topMajor})، اكتب نصيحة عملية من 3 نقاط قصيرة للطالب حول خطواته القادمة.`
+            : `You are an academic & career advisor. Based on RIASEC code (${profile.riasecCode}), cognitive score (${profile.totalCog}/30), and top major match (${profile.topMajor}), write 3 concise actionable next steps for the student.`;
+        try {
+            const res = await fetch(GEMINI_PROXY_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ prompt })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                return data.text || data.candidates?.[0]?.content?.parts?.[0]?.text || null;
+            }
+        } catch (e) {}
+        return null;
+    }
+
     // ================= 100% CLIENT-SIDE EVALUATION ENGINE (NO SERVER / NO DATABASE) =================
     const COGNITIVE_KEYS = {
         q1:'B', q2:'A', q3:'C', q4:'C', q5:'D', q6:'D', q7:'B', q8:'A', q9:'C', q10:'B',
@@ -2830,7 +2871,7 @@
         }
     ];
 
-    function runMLAssessment() {
+    async function runMLAssessment() {
         const isAr = window.APP_LANG === 'ar';
 
         // 1. Validate Student Metadata & Minimum Required Questions
@@ -2963,10 +3004,24 @@
             </div>
             <h5 class="fw-bold mt-4 mb-3">${isAr ? 'أفضل 3 تخصصات جامعية ومسارات مهنية (O*NET)' : 'Top 3 Recommended Majors & O*NET Career Pathways'}</h5>
             <div class="row g-3">${rankedCardsHtml}</div>
+            <div id="aiCareerAdvisorBox" class="mt-3"></div>
         `;
 
         // 5. Increment Global Counter upon completed assessment submission
         incrementTotalUsersCount();
+
+        // 6. Optional Live Gemini Insight if Proxy URL is configured
+        const aiText = await generateGeminiCareerInsight({
+            riasecCode,
+            totalCog,
+            topMajor: isAr ? topRec.majorAr : topRec.major
+        }, isAr);
+        if (aiText) {
+            const box = document.getElementById('aiCareerAdvisorBox');
+            if (box) {
+                box.innerHTML = `<div class="instruction-box mt-3"><strong><i class="bi bi-stars text-gold me-1"></i>${isAr ? 'توصية المستشار الذكي (Gemini AI):' : 'Gemini AI Advisor Insight:'}</strong><div class="mt-1">${aiText.replace(/\n/g, '<br>')}</div></div>`;
+            }
+        }
     }
 </script>
 
