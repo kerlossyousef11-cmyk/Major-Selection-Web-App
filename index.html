@@ -421,6 +421,7 @@
                     </div>
                 </div>
 
+                <!-- CIRCULAR GLOBAL USER COUNTER (STARTS AT 400, SYNCED ACROSS ALL DEVICES) -->
                 <div class="col-lg-5 text-center">
                     <div class="counter-circle-outer">
                         <div class="counter-circle-inner">
@@ -469,6 +470,7 @@
 <!-- ==================== 2. ASSESSMENT CONTAINER ==================== -->
 <div id="assessmentMainWrapper" class="container py-4" style="max-width: 1040px; display: none; padding-bottom: 90px;">
 
+    <!-- HERO HEADER & BILINGUAL SWITCHER -->
     <div class="hero-banner">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-2">
             <div>
@@ -496,6 +498,7 @@
         </div>
     </div>
 
+    <!-- STUDENT METADATA CARD -->
     <div class="card-custom py-3 mb-4">
         <div class="row g-3 mb-3 align-items-center">
             <div class="col-md-5">
@@ -529,6 +532,7 @@
         </div>
     </div>
 
+    <!-- MAIN TABS FOR ALL 8 PARTS -->
     <ul class="nav nav-pills nav-fill mb-4 card-custom p-2 flex-nowrap overflow-x-auto no-print" id="mainTabs" role="tablist">
         <li class="nav-item"><button class="nav-link active" id="tab-p1" data-bs-toggle="pill" data-bs-target="#p1" onclick="setActiveTab(1)"><i class="bi bi-person me-1"></i>Part 1: About You</button></li>
         <li class="nav-item"><button class="nav-link" id="tab-p2" data-bs-toggle="pill" data-bs-target="#p2" onclick="setActiveTab(2)"><i class="bi bi-grid-3x3 me-1"></i>Part 2: Activities</button></li>
@@ -543,7 +547,7 @@
     <form id="capstoneForm" onsubmit="event.preventDefault(); runMLAssessment();">
         <div class="tab-content" id="mainTabsContent">
 
-            <!-- ================= PART 1 ================= -->
+            <!-- ================= PART 1: ABOUT YOU AND YOUR DECISION ================= -->
             <div class="tab-pane fade show active" id="p1" role="tabpanel">
                 <div class="card-custom">
                     <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
@@ -725,7 +729,7 @@
                 </div>
             </div>
 
-            <!-- ================= PART 2 ================= -->
+            <!-- ================= PART 2: ACTIVITIES AND FIELDS ================= -->
             <div class="tab-pane fade" id="p2" role="tabpanel">
                 <div class="card-custom">
                     <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
@@ -784,7 +788,7 @@
                 </div>
             </div>
 
-            <!-- ================= PART 3 ================= -->
+            <!-- ================= PART 3: WHAT MATTERS TO YOU IN WORK ================= -->
             <div class="tab-pane fade" id="p3" role="tabpanel">
                 <div class="card-custom">
                     <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
@@ -832,7 +836,7 @@
                 </div>
             </div>
 
-            <!-- ================= PART 4 ================= -->
+            <!-- ================= PART 4: YOUR STYLE AND EXPECTATIONS ================= -->
             <div class="tab-pane fade" id="p4" role="tabpanel">
                 <div class="card-custom">
                     <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
@@ -896,7 +900,7 @@
                 </div>
             </div>
 
-            <!-- ================= PART 5 ================= -->
+            <!-- ================= PART 5: YOUR ACADEMIC RECORD ================= -->
             <div class="tab-pane fade" id="p5" role="tabpanel">
                 <div class="card-custom">
                     <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
@@ -942,7 +946,7 @@
                 </div>
             </div>
 
-            <!-- ================= PART 6 ================= -->
+            <!-- ================= PART 6: ABILITY TESTS ================= -->
             <div class="tab-pane fade" id="p6" role="tabpanel">
                 <div class="card-custom">
                     <h5 class="text-gold fw-bold mb-3"><i class="bi bi-patch-check me-2"></i>Part 6 — Official Cognitive Ability Tests (30 Questions)</h5>
@@ -1029,7 +1033,7 @@
                 </div>
             </div>
 
-            <!-- ================= PART 7 ================= -->
+            <!-- ================= PART 7: PRACTICAL INTERACTIVE TASKS (T1 TO T8) ================= -->
             <div class="tab-pane fade" id="p7" role="tabpanel">
                 <div class="card-custom">
                     <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
@@ -1292,7 +1296,7 @@
                 </div>
             </div>
 
-            <!-- ================= PART 8 ================= -->
+            <!-- ================= PART 8: FINAL REVIEW & SUBMIT ================= -->
             <div class="tab-pane fade" id="p8" role="tabpanel">
                 <div class="card-custom">
                     <div class="part-header-banner d-flex justify-content-between align-items-center mb-4">
@@ -1367,6 +1371,7 @@
         </div>
     </div>
 
+    <!-- FIXED BOTTOM NAVIGATION STEPPER BAR -->
     <div class="bottom-stepper-bar no-print">
         <button type="button" class="btn btn-outline-secondary fw-semibold" id="prevStepBtn" onclick="navigateStep(-1)" disabled><i class="bi bi-arrow-left me-1"></i> Previous Part</button>
         <span class="text-muted small fw-bold" id="stepIndicator">Part 1 of 8</span>
@@ -1375,6 +1380,7 @@
 
 </div>
 
+<!-- CUSTOM BOOTSTRAP MODAL POPUP -->
 <div class="modal fade" id="customModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -1388,10 +1394,11 @@
     </div>
 </div>
 
+<!-- BOOTSTRAP JS BUNDLE -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-    // ================= LIGHT / DARK LUXURY THEME ENGINE =================
+    // ================= LIGHT / DARK LUXURY THEME ENGINE (60-30-10) =================
     const THEME_STORAGE_KEY = 'career_suite_luxury_theme';
 
     function setAppTheme(theme) {
@@ -1420,10 +1427,12 @@
         document.documentElement.setAttribute('data-theme', savedTheme);
     })();
 
-    // ================= GLOBAL CROSS-DEVICE USER COUNTER =================
+    // ================= GLOBAL CROSS-DEVICE USER COUNTER (STARTS AT 400 + ONLINE SYNC) =================
     const INITIAL_USERS_COUNT = 400;
-    const USER_COUNTER_CACHE_KEY = 'career_suite_global_count_cache';
-    const COUNTER_API_BASE = 'https://api.counterapi.dev/v1/kerlossyousef11-major-suite/total-tries';
+    const USER_COUNTER_CACHE_KEY = 'career_suite_global_count_v2';
+    const COUNTER_NAMESPACE = 'major-selection-web-app-2026';
+    const COUNTER_KEY = 'completed-assessments';
+    const COUNTER_API_BASE = `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
 
     let currentGlobalCount = (() => {
         try {
@@ -1444,15 +1453,25 @@
     async function fetchGlobalUsersCount(animate = true) {
         renderUsersCounterCircle(animate);
         try {
-            const res = await fetch(`${COUNTER_API_BASE}`, { cache: 'no-store' });
+            const res = await fetch(`${COUNTER_API_BASE}`, {
+                method: 'GET',
+                mode: 'cors',
+                cache: 'no-store'
+            });
             if (res.ok) {
                 const data = await res.json();
                 const remoteCount = Number(data.count || 0);
-                const syncedTotal = remoteCount < INITIAL_USERS_COUNT ? (INITIAL_USERS_COUNT + remoteCount) : remoteCount;
+                const syncedTotal = INITIAL_USERS_COUNT + remoteCount;
                 saveCachedCount(syncedTotal);
                 renderUsersCounterCircle(false);
+            } else if (res.status === 404 || res.status === 400) {
+                await fetch(`${COUNTER_API_BASE}/up`, { method: 'GET', mode: 'cors', cache: 'no-store' });
+                saveCachedCount(INITIAL_USERS_COUNT + 1);
+                renderUsersCounterCircle(false);
             }
-        } catch (e) {}
+        } catch (e) {
+            // Offline fallback automatically uses cached/400 count
+        }
     }
 
     async function incrementTotalUsersCount() {
@@ -1460,25 +1479,21 @@
         renderUsersCounterCircle(false);
 
         try {
-            const res = await fetch(`${COUNTER_API_BASE}/up`, { cache: 'no-store' });
+            const res = await fetch(`${COUNTER_API_BASE}/up`, {
+                method: 'GET',
+                mode: 'cors',
+                cache: 'no-store'
+            });
             if (res.ok) {
                 const data = await res.json();
                 const remoteCount = Number(data.count || 0);
-                if (remoteCount < INITIAL_USERS_COUNT) {
-                    const targetInit = INITIAL_USERS_COUNT + remoteCount;
-                    const setRes = await fetch(`${COUNTER_API_BASE}/set?count=${targetInit}`, { cache: 'no-store' });
-                    if (setRes.ok) {
-                        const setData = await setRes.json();
-                        saveCachedCount(Number(setData.count || targetInit));
-                    } else {
-                        saveCachedCount(targetInit);
-                    }
-                } else {
-                    saveCachedCount(remoteCount);
-                }
+                const syncedTotal = INITIAL_USERS_COUNT + remoteCount;
+                saveCachedCount(syncedTotal);
                 renderUsersCounterCircle(false);
             }
-        } catch (e) {}
+        } catch (e) {
+            // Works seamlessly offline even if network is unreachable
+        }
     }
 
     function renderUsersCounterCircle(animate = true) {
@@ -1506,7 +1521,6 @@
     }
 
     function enterAssessmentSuite() {
-        incrementTotalUsersCount();
         document.getElementById('landingPage').style.display = 'none';
         document.getElementById('assessmentMainWrapper').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1519,10 +1533,11 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ================= FULL BILINGUAL ENGINE =================
+    // ================= FULL BILINGUAL ENGINE (ENGLISH / ARABIC) =================
     window.APP_LANG = 'en';
 
     const AR_TRANSLATIONS = [
+        // Landing & Header
         ["Zero-Storage Client-Side Suite", "منصة تعمل محلياً بالكامل بدون تخزين بيانات"],
         ["Discover Your Ideal University Major & Future Career", "اكتشف تخصصك الجامعي المثالي ومسارك المهني المستقبلي"],
         ["Complete an interactive 8-part scientific exploration suite combining", "أكمل رحلة استكشاف علمية تفاعلية مكونة من 8 أجزاء تجمع بين"],
@@ -1565,6 +1580,8 @@
         ["Session A", "الجلسة أ"],
         ["Session C", "الجلسة ج"],
         ["Final Step", "الخطوة النهائية"],
+
+        // Part 1
         ["Part 1 — About you and your decision", "الجزء الأول — بياناتك وقرارك الدراسي الحالي"],
         ["1) Consent", "1) الموافقة على المشاركة"],
         ["This activity is part of a research project to help students explore majors. There are no right or wrong answers, and the results will not be used for any grading or admission. No personal data is stored on any external server.", "هذا النشاط جزء من مشروع بحثي لمساعدة الطلاب على استكشاف التخصصات الجامعية. لا توجد إجابات صحيحة أو خاطئة، ولن تُستخدم النتائج في التقييم الدراسي أو القبول الجامعي، ولا يتم تخزين أي بيانات شخصية على أي سيرفر خارجي."],
@@ -1648,6 +1665,8 @@
         ["A small business project", "مشروع تجاري صغير"],
         ["Drawing or design", "الرسم أو التصميم"],
         ["Repair and electrical workshops", "ورش الصيانة والكهرباء"],
+
+        // Part 2
         ["Part 2 — Activities and fields", "الجزء الثاني — الأنشطة والمجالات الدراسية"],
         ["Imagine you have the chance to try each of the following activities. Rate how much you would like it, regardless of how good you are at it, the income it brings, or what your family thinks of it.", "تخيل أن لديك الفرصة لتجربة كل نشاط من الأنشطة التالية. قيّم مدى حبك للقيام به، بغض النظر عن مدى مهارتك فيه أو الدخل الذي يحققه أو رأي عائلتك."],
         ["1 = I strongly dislike it · 2 = I dislike it · 3 = neutral · 4 = I like it · 5 = I strongly like it", "1 = أكرهه بشدة · 2 = أكرهه · 3 = محايد · 4 = أحبه · 5 = أحبه بشدة"],
@@ -1742,6 +1761,8 @@
         ["Teaching a subject, simplifying it for pupils and following their progress", "تدريس مادة علمية وتبسيطها للطلاب ومتابعة تقدمهم"],
         ["Studying investment, banking, and securities", "دراسة الاستثمار والبنوك والأوراق المالية"],
         ["Designing buildings and architectural spaces", "تصميم المباني والمساحات المعمارية"],
+
+        // Part 3
         ["Part 3 — What matters to you in work", "الجزء الثالث — القيم المهمة لك في العمل"],
         ["Imagine you are looking for your future job. How important is each of the following in your choice? It is important to me to...", "تخيل أنك تبحث عن وظيفتك المستقبلية. ما مدى أهمية كل مما يلي في اختيارك؟ من المهم بالنسبة لي أن..."],
         ["1 = not important at all · 2 = slightly important · 3 = moderately important · 4 = important · 5 = very important", "1 = غير مهم إطلاقاً · 2 = مهم قليلاً · 3 = متوسط الأهمية · 4 = مهم · 5 = مهم جداً"],
@@ -1774,6 +1795,8 @@
         ["Rank 4", "الترتيب 4"],
         ["Rank 5", "الترتيب 5"],
         ["Item number:", "رقم البند:"],
+
+        // Part 4
         ["Part 4 — Your style and expectations", "الجزء الرابع — أسلوبك وتوقعاتك الدراسية"],
         ["A) How you prefer to work and study (8 Bipolar Pairs)", "أ) كيف تفضل العمل والدراسة (8 أزواج متقابلة)"],
         ["Mark the circle that describes you between the two statements (1 = I lean completely to the first statement, 7 = I lean completely to the second statement).", "اختر الدائرة التي تصفك بين العبارتين (1 = أميل تماماً للعبارة الأولى، 7 = أميل تماماً للعبارة الثانية):"],
@@ -1828,6 +1851,8 @@
         ["Business and entrepreneurship", "إدارة الأعمال وريادة الأعمال"],
         ["Law and political science", "القانون والعلوم السياسية"],
         ["Languages, media and education", "اللغات والإعلام والتربية"],
+
+        // Part 5
         ["Part 5 — Your academic record", "الجزء الخامس — سجلك الأكاديمي"],
         ["Enter your details as they appear in your latest school record.", "أدخل بياناتك كما تظهر في أحدث شهادة مدرسية رسمية لك."],
         ["Total or percentage in the last official school year:", "المجموع أو النسبة المئوية في آخر عام دراسي رسمي:"],
@@ -1837,6 +1862,8 @@
         ["10–25%", "من 10% إلى 25%"],
         ["25–50%", "من 25% إلى 50%"],
         ["Below 50%", "أقل من 50%"],
+
+        // Part 6
         ["Part 6 — Official Cognitive Ability Tests (30 Questions)", "الجزء السادس — اختبارات القدرات المعرفية (30 سؤالاً)"],
         ["Quantitative (10 Qs)", "القدرات الكمية (10 أسئلة)"],
         ["Verbal (10 Qs)", "القدرات اللفظية (10 أسئلة)"],
@@ -1928,6 +1955,8 @@
         ["(C) Undetermined", "(ج) غير محدد"],
         ["(D) Bilal", "(د) بلال"],
         ["10. 30 total: 18 like Math, 15 Physics, 5 neither. How many like both?", "10. إجمالي 30 طالباً: 18 يحبون الرياضيات، 15 الفيزياء، و5 لا يحبون أياً منهما. كم طالباً يحب المادتين معاً؟"],
+
+        // Part 7
         ["Part 7 — Interactive Practical Tasks (Simulators T1 to T8)", "الجزء السابع — المهام العملية التفاعلية (المحاكيات T1 إلى T8)"],
         ["Complete these short interactive simulations in your browser to evaluate your hands-on technical, spatial, analytical, and creative problem-solving skills.", "أكمل هذه المحاكيات التفاعلية القصيرة في متصفحك لتقييم مهاراتك العملية والتقنية والمكانية والتحليلية."],
         ["T1: Tune Mechanism", "T1: معايرة الآلية"],
@@ -2011,6 +2040,8 @@
         ["Ready", "جاهز"],
         ["PRESS & HOLD FORCE PAD", "اضغط مع الاستمرار للتحكم"],
         ["Start 10s Test", "بدء اختبار 10 ثوانٍ"],
+
+        // Part 8 & Results
         ["Part 8 — Final Reflection & AI Career Diagnosis", "الجزء الثامن — التقييم النهائي والتشخيص المهني بالذكاء الاصطناعي"],
         ["1) Your choices now (Post-Assessment Update)", "1) اختياراتك الجامعية الآن (بعد إتمام التقييم)"],
         ["Q2. How clear is your decision now? (0 = not clear at all ... 10 = completely clear)", "س2. ما مدى وضوح قرارك الجامعي الآن؟ (0 = غير واضح إطلاقاً ... 10 = واضح تماماً)"],
@@ -2121,6 +2152,7 @@
         setActiveTab(1);
     }
 
+    // ================= NAVIGATION & STEPPER =================
     let currentActivePart = 1;
 
     function setActiveTab(partNum, shouldScroll = true) {
@@ -2169,6 +2201,7 @@
         badge.className = (sum === 100) ? "badge bg-success fs-6" : "badge bg-danger fs-6";
     }
 
+    // ================= DATA TABLES (BLANK DEFAULTS) =================
     const activitiesData = [
         { id: 1, text: 'Leading a student-union election campaign or an initiative' },
         { id: 2, text: 'Building professional relationships with influential people' },
@@ -2721,7 +2754,7 @@
         loop();
     }
 
-    // ================= 100% CLIENT-SIDE EVALUATION ENGINE =================
+    // ================= 100% CLIENT-SIDE EVALUATION ENGINE (NO SERVER / NO DATABASE) =================
     const COGNITIVE_KEYS = {
         q1:'B', q2:'A', q3:'C', q4:'C', q5:'D', q6:'D', q7:'B', q8:'A', q9:'C', q10:'B',
         v1:'C', v2:'A', v3:'D', v4:'B', v5:'D', v6:'A', v7:'C', v8:'B', v9:'C', v10:'D',
@@ -2800,6 +2833,7 @@
     function runMLAssessment() {
         const isAr = window.APP_LANG === 'ar';
 
+        // 1. Validate Student Metadata & Minimum Required Questions
         const studentNameCheck = document.getElementById('student_code_input')?.value.trim();
         const gradeCheck = document.getElementById('grade_select')?.value;
         const activitiesAnswered = document.querySelectorAll('#activitiesTableBody input[type="radio"]:checked').length;
@@ -2839,6 +2873,7 @@
         document.getElementById('resultsView').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
+        // 2. Compute RIASEC Profile directly in Browser
         const buckets = { r: [], i: [], a: [], s: [], e: [], c: [] };
         const classifyTextToRiasec = (text) => {
             const t = text.toLowerCase();
@@ -2869,6 +2904,7 @@
 
         const riasecCode = Object.entries(riasec).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k.toUpperCase()).join('');
 
+        // 3. Score Cognitive Ability Tests (30 Qs)
         let quantScore = 0, verbalScore = 0, logicScore = 0;
         Object.entries(COGNITIVE_KEYS).forEach(([qName, correctAns]) => {
             const selected = document.querySelector(`#capstoneForm input[name="${qName}"]:checked`)?.value?.toUpperCase();
@@ -2880,6 +2916,7 @@
         });
         const totalCog = quantScore + verbalScore + logicScore;
 
+        // 4. Rank Top 3 Majors & O*NET Pathways
         const recs = MAJOR_PATHWAYS.map(m => {
             const riasecAvg = m.riasec.reduce((sum, l) => sum + (riasec[l] || 3), 0) / m.riasec.length;
             const cogWeight = (totalCog / 30) * 16;
@@ -2927,9 +2964,13 @@
             <h5 class="fw-bold mt-4 mb-3">${isAr ? 'أفضل 3 تخصصات جامعية ومسارات مهنية (O*NET)' : 'Top 3 Recommended Majors & O*NET Career Pathways'}</h5>
             <div class="row g-3">${rankedCardsHtml}</div>
         `;
+
+        // 5. Increment Global Counter upon completed assessment submission
+        incrementTotalUsersCount();
     }
 </script>
 
+<!-- O*NET Attribution Footer -->
 <footer style="margin: 2.5rem auto 1.5rem; max-width: 900px; padding: 1rem; text-align: center; font-size: 0.85rem; color: #64748b; border-top: 1px solid #e2e8f0;">
   This application incorporates information from
   <a href="https://services.onetcenter.org/" target="_blank" rel="noopener" style="color: #2563eb; text-decoration: underline;">O*NET Web Services</a>
